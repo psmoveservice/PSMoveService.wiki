@@ -11,11 +11,13 @@ The application implementation has relevant member variables (initialized in thi
     * `ServerNetworkManager` `m_network_manager(&m_io_service, PSMOVE_SERVER_PORT, &m_request_handler)`
 
 During application `startup()`:
+
     * `m_network_manager.startup()`
     * `m_device_manager.startup()`
     * `m_request_handler.startup()`
 
 During application `update()` in application loop:
+
     * `m_request_handler.update()`
     * `m_device_manager.update()`
     * `m_network_manager.update()`
@@ -25,6 +27,7 @@ During application `shutdown()`, `.shutdown()` on each manager/handler is called
 ### DeviceManager
 
 Relevant DeviceManager member variables, instantiated by constructor:
+
     * `ControllerManager m_controller_manager`
     * `TrackerManager m_tracker_manager`
     * `HMDManager m_hmd_manager`
