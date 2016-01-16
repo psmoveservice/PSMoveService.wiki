@@ -5,6 +5,7 @@ This document provides an overview of how the PSMoveService works and how commun
 ## PSMoveService
 
 The application implementation has relevant member variables (initialized in this order):
+
     * `DeviceManager` `m_device_manager()`
     * `ServerRequestHandler` `m_request_handler(&m_device_manager)`
     * `ServerNetworkManager` `m_network_manager(&m_io_service, PSMOVE_SERVER_PORT, &m_request_handler)`
