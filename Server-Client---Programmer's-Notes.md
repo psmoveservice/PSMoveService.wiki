@@ -83,8 +83,15 @@ Calls `poll_devices()` and `update_connected_devices()` if sufficient time has e
 
 ## ClientPSMoveAPI
 
-The client application starts by calling `ClientPSMoveAPI::startup()` passing a host address, a port, a callback, and callback userdata.
-The `ClientPSMoveAPIImpl` has a `m_request_manager`, `m_network_manager` that uses the host and port, `m_event_callback` that registers the callback, `m_event_callback_userdata` that keeps a reference to the callback userdata, and `m_controller_view_map`.
+The client application starts by calling `ClientPSMoveAPI::startup()` passing a host address, a port, a callback, and callback userdata. `ClientPSMoveAPI` uses the "PImpl Idiom" and its `m_implementation_ptr` is instantiated during `::startup()`, passing the arguments along.
+
+Importantly, `ClientPSMoveAPIImpl` inherits from `IDataFrameListener`, `INotificationListener`, and `IClientNetworkEventListener`. During its instantiation, it initializes its `m_request_manager`, `m_network_manager`, `m_event_callback`, `m_event_callback_userdata`, and `m_controller_view_map`.
+
+During initialization of `m_network_manager`, an instance of `ClientNetworkManager`, it passes in itself as the `IDataFrameListener`, `INotificationListener`, and `IClientNetworkEventListener`. `m_request_manager` is passed in as the `IResonseListener`.
+
+Then `ClientPSMoveAPIImpl::startup()` is called which in turn calls `m_network_manager.startup()`.
+
+
 
 On each loop of the client application, it calls `ClientPSMoveAPI::update()` and maybe `controller_view->GetDataFrameFPS()`.
 `ClientPSMoveAPI::update()` calls `m_network_manager.update()`, and that's it.
