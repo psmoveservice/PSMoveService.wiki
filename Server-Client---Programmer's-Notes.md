@@ -93,17 +93,19 @@ During initialization of `m_network_manager` (an instance of `ClientNetworkManag
 
 Then `ClientPSMoveAPIImpl::startup()` is called which in turn calls `ClientNetworkManager::startup()` which calls `ClientNetworkManagerImpl::start()`. This resolves the host&port and calls `start_tcp_connect` on the endpoint. `start_tcp_connect` creates a tcp connection and passes in `ClientNetworkManagerImpl::handle_tcp_connect` as the connection handler which is called when the connect operation completes.
 
-Assuming everything goes smoothly, we get the corresponding `m_udp_server_endpoint` then we call `start_tcp_read_response_header()`. This does an async tcp read into m_response_read_buffer and handles the response with the `handle_tcp_read_response_header` handler, which calls `start_tcp_read_response_body()`.
+Assuming everything goes smoothly, we get the corresponding `m_udp_server_endpoint` then we call `start_tcp_read_response_header()`. This does an async tcp read into `m_response_read_buffer` and handles the response with the `handle_tcp_read_response_header` handler, which calls `start_tcp_read_response_body()`.
 
 `start_tcp_read_response_body` does an async read and handles the response with `handle_tcp_read_response_body`. This calls `handle_tcp_response_received()` and then restarts the cycle over by calling `start_tcp_read_response_header()`.
 
-`handle_tcp_response_received()` will call either `m_response_listener->handle_response(response)` if the response has a request id, else `handle_tcp_connection_info_notification` or `m_notification_listener->handle_notification(response)`.
+`handle_tcp_response_received()` will call either `m_response_listener->handle_response(response)` if the response has a request id, else `handle_tcp_connection_info_notification` (if `Response_ResponseType_CONNECTION_INFO`) or `m_notification_listener->handle_notification(response)`.
 
-`ClientRequestManagerImpl::handle_response`
+`ClientRequestManagerImpl::handle_response` gets the context then calls the context.callback.
 
-`handle_tcp_connection_info_notification`
+`ClientPSMoveAPIImpl::handle_notification` calls `m_event_callback`. The first argument to `m_event_callback` is the `ClientPSMoveAPI::eClientPSMoveAPIEvent` eventType. Currently the only specific eventTypes handled is `Response_ResponseType_CONTROLLER_LIST_UPDATED`. **TODO:** Different event types for different devices. Here, `m_event_callback` is the one defined by the app (e.g., this might trigger a `request_controller_list()`).
 
-`ClientPSMoveAPIImpl::handle_notification`
+`handle_tcp_connection_info_notification` calls `send_udp_connection_id()`, which does an async send over `m_udp_socket` with handler `ClientNetworkManagerImpl::handle_udp_write_connection_id`. This handler reads the buffer with handler `ClientNetworkManagerImpl::handle_udp_read_connection_result`. This calls `start_udp_read_data_frame()`, `start_tcp_write_request()`, and `m_netEventListener->handle_server_connection_opened()`.
+
+`start_udp_read_data_frame()` does an async receive from UDP with handler `ClientNetworkManagerImpl::handle_udp_read_data_frame`. This handler calls `handle_udp_data_frame_received()` then goes back to `start_udp_read_data_frame()` to read the next frame. `handle_udp_data_frame_received()` gets the data frame then passes it off to `ClientPSMoveAPIPImpl::handle_data_frame`. Currently this assumes the return of the data `.get_msg()` is `ControllerDataFramePtr`. **TODO:** Check for data frame type, get the correct type, then call overloaded `handle_data_frame`.
 
 On each loop of the client application, it calls `ClientPSMoveAPI::update()` and maybe `controller_view->GetDataFrameFPS()`.
 `ClientPSMoveAPI::update()` calls `m_network_manager.update()`, and that's it.
