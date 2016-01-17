@@ -87,13 +87,21 @@ The client application starts by calling `ClientPSMoveAPI::startup()` passing a 
 
 Importantly, `ClientPSMoveAPIImpl` inherits from `IDataFrameListener`, `INotificationListener`, and `IClientNetworkEventListener`. During its instantiation, it initializes its `m_request_manager`, `m_network_manager`, `m_event_callback`, `m_event_callback_userdata`, and `m_controller_view_map`.
 
-During initialization of `m_network_manager`, an instance of `ClientNetworkManager`, it passes in itself as the `IDataFrameListener`, `INotificationListener`, and `IClientNetworkEventListener`. `m_request_manager` is passed in as the `IResonseListener`.
+During initialization of `m_network_manager` (an instance of `ClientNetworkManager`) it passes in itself as the `IDataFrameListener`, `INotificationListener`, and `IClientNetworkEventListener`. `m_request_manager` is passed in as the `IResonseListener`.
 
 `ClientNetworkManager` also uses the PImpl Idiom. During instantiation of `ClientNetworkManagerImpl`, we initialize `m_data_frame_listener`, `m_notification_listener`, `m_response_listener`, and `m_netEventListener`, among many others.
 
-Then `ClientPSMoveAPIImpl::startup()` is called which in turn calls `ClientNetworkManager::startup()` which calls `ClientNetworkManagerImpl::start()`. This resolves the host&port and calls `start_tcp_connect` on the endpoint. `start_tcp_connect` creates a tcp connection and passes in `ClientNetworkManagerImpl::handle_tcp_connect` as the connection handler.
+Then `ClientPSMoveAPIImpl::startup()` is called which in turn calls `ClientNetworkManager::startup()` which calls `ClientNetworkManagerImpl::start()`. This resolves the host&port and calls `start_tcp_connect` on the endpoint. `start_tcp_connect` creates a tcp connection and passes in `ClientNetworkManagerImpl::handle_tcp_connect` as the connection handler which is called when the connect operation completes.
 
+Assuming everything goes smoothly, we get the corresponding `m_udp_server_endpoint` then we call `start_tcp_read_response_header()`. This does an async tcp read into m_response_read_buffer and handles the response with the `handle_tcp_read_response_header` handler, which calls `start_tcp_read_response_body()`.
 
+`start_tcp_read_response_body` does an async read and handles the response with `handle_tcp_read_response_body`. This calls `handle_tcp_response_received()` and then restarts the cycle over by calling `start_tcp_read_response_header()`.
+
+`handle_tcp_response_received()` will call either `m_response_listener->handle_response(response)` if the response has a request id or `m_notification_listener->handle_notification(response)` if it does not.
+
+`ClientRequestManagerImpl::handle_response`
+
+`ClientPSMoveAPIImpl::handle_notification`
 
 On each loop of the client application, it calls `ClientPSMoveAPI::update()` and maybe `controller_view->GetDataFrameFPS()`.
 `ClientPSMoveAPI::update()` calls `m_network_manager.update()`, and that's it.
