@@ -97,9 +97,11 @@ Assuming everything goes smoothly, we get the corresponding `m_udp_server_endpoi
 
 `start_tcp_read_response_body` does an async read and handles the response with `handle_tcp_read_response_body`. This calls `handle_tcp_response_received()` and then restarts the cycle over by calling `start_tcp_read_response_header()`.
 
-`handle_tcp_response_received()` will call either `m_response_listener->handle_response(response)` if the response has a request id or `m_notification_listener->handle_notification(response)` if it does not.
+`handle_tcp_response_received()` will call either `m_response_listener->handle_response(response)` if the response has a request id, else `handle_tcp_connection_info_notification` or `m_notification_listener->handle_notification(response)`.
 
 `ClientRequestManagerImpl::handle_response`
+
+`handle_tcp_connection_info_notification`
 
 `ClientPSMoveAPIImpl::handle_notification`
 
