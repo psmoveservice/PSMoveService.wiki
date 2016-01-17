@@ -89,7 +89,9 @@ Importantly, `ClientPSMoveAPIImpl` inherits from `IDataFrameListener`, `INotific
 
 During initialization of `m_network_manager`, an instance of `ClientNetworkManager`, it passes in itself as the `IDataFrameListener`, `INotificationListener`, and `IClientNetworkEventListener`. `m_request_manager` is passed in as the `IResonseListener`.
 
-Then `ClientPSMoveAPIImpl::startup()` is called which in turn calls `m_network_manager.startup()`.
+`ClientNetworkManager` also uses the PImpl Idiom. During instantiation of `ClientNetworkManagerImpl`, we initialize `m_data_frame_listener`, `m_notification_listener`, `m_response_listener`, and `m_netEventListener`, among many others.
+
+Then `ClientPSMoveAPIImpl::startup()` is called which in turn calls `ClientNetworkManager::startup()` which calls `ClientNetworkManagerImpl::start()`. This resolves the host&port and calls `start_tcp_connect` on the endpoint. `start_tcp_connect` creates a tcp connection and passes in `ClientNetworkManagerImpl::handle_tcp_connect` as the connection handler.
 
 
 
