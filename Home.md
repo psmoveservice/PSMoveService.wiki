@@ -4,6 +4,6 @@ Welcome to the PSMoveService wiki!
 
 PSMoveService
 
-ClientPSMoveAPI
+[ClientPSMoveAPI:-Programmer's-notes]
 
 PSMoveProtocol
