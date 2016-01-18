@@ -83,6 +83,8 @@ Calls `poll_devices()` and `update_connected_devices()` if sufficient time has e
 
 ## ClientPSMoveAPI
 
+### Startup
+
 The client application starts by calling `ClientPSMoveAPI::startup()` passing a host address, a port, a callback, and callback userdata. `ClientPSMoveAPI` uses the "PImpl Idiom" and its `m_implementation_ptr` is instantiated during `::startup()`, passing the arguments along.
 
 Importantly, `ClientPSMoveAPIImpl` inherits from `IDataFrameListener`, `INotificationListener`, and `IClientNetworkEventListener`. During its instantiation, it initializes its `m_request_manager`, `m_network_manager`, `m_event_callback`, `m_event_callback_userdata`, and `m_controller_view_map`.
@@ -106,6 +108,8 @@ Assuming everything goes smoothly, we get the corresponding `m_udp_server_endpoi
 `handle_tcp_connection_info_notification` calls `send_udp_connection_id()`, which does an async send over `m_udp_socket` with handler `ClientNetworkManagerImpl::handle_udp_write_connection_id`. This handler reads the buffer with handler `ClientNetworkManagerImpl::handle_udp_read_connection_result`. This calls `start_udp_read_data_frame()`, `start_tcp_write_request()`, and `m_netEventListener->handle_server_connection_opened()`.
 
 `start_udp_read_data_frame()` does an async receive from UDP with handler `ClientNetworkManagerImpl::handle_udp_read_data_frame`. This handler calls `handle_udp_data_frame_received()` then goes back to `start_udp_read_data_frame()` to read the next frame. `handle_udp_data_frame_received()` gets the data frame then passes it off to `ClientPSMoveAPIPImpl::handle_data_frame`. Currently this assumes the return of the data `.get_msg()` is `ControllerDataFramePtr`. **TODO:** Check for data frame type, get the correct type, then call overloaded `handle_data_frame`.
+
+### Update
 
 On each loop of the client application, it calls `ClientPSMoveAPI::update()` and maybe `controller_view->GetDataFrameFPS()`.
 `ClientPSMoveAPI::update()` calls `m_network_manager.update()`, and that's it.
