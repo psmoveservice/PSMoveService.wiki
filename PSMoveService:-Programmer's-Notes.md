@@ -1,12 +1,18 @@
+## Overview
+
+PSMoveService is an application that runs on the computer connected to the PSMove and the camera (e.g., PSEye). This application handles management of the devices, and it serves data from the devices via UDP to any registered clients. It also accepts commands from registered clients via TCP (e.g., pair controller, change controller LED colour, rumble).
+
 ## PSMoveService
 
-The application implementation has relevant member variables (initialized in this order):
+The only thing in the EntryPoint's main is the instantiation of a `PSMoveService app` object and a call to `app.exec()`. `app.exec()` handles the command-line arguments and then instantiates and "launches" a `PSMoveServiceImpl` object.
+
+`PSMoveServiceImpl` has relevant member variables (initialized in this order):
 
     * `DeviceManager` `m_device_manager()`
     * `ServerRequestHandler` `m_request_handler(&m_device_manager)`
     * `ServerNetworkManager` `m_network_manager(&m_io_service, PSMOVE_SERVER_PORT, &m_request_handler)`
 
-During application `startup()`:
+The service is launched through `PSMoveServiceImpl`'s '()' operator. One of the first things that happens is `startup()`:
 
     * `m_network_manager.startup()`
     * `m_device_manager.startup()`
@@ -19,6 +25,8 @@ During application `update()` in application loop:
     * `m_network_manager.update()`
 
 During application `shutdown()`, `.shutdown()` on each manager/handler is called in reverse order to startup.
+
+Let's look at the initialization of member variables.
 
 ### DeviceManager
 
