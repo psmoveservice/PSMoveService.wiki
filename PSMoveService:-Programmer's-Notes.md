@@ -1,10 +1,12 @@
 ## Overview
 
-PSMoveService is an application that runs on the computer connected to the PSMove and the camera (e.g., PSEye). This application handles management of the devices, and it serves data from the devices via UDP to any registered clients. It also accepts commands from registered clients via TCP (e.g., pair controller, change controller LED colour, rumble).
+PSMoveService is an application that runs on the computer connected to the PSMove controller and the camera (e.g., PSEye). This application handles management of the devices, and it serves data from the devices via UDP to any registered clients. It also accepts commands from registered clients via TCP (e.g., pair controller, change controller LED colour, rumble).
 
 ## PSMoveService
 
-The only thing in the EntryPoint's main is the instantiation of a `PSMoveService app` object and a call to `app.exec()`. `app.exec()` handles the command-line arguments and then instantiates and "launches" a `PSMoveServiceImpl` object.
+The only thing in the EntryPoint's main is the instantiation of a `PSMoveService app` object and a call to `app.exec()`. `app.exec()` handles the command-line arguments and then instantiates and "launches" a `PSMoveServiceImpl` object. "Launching" happens through `PSMoveServiceImpl`'s '()' operator, which starts with a call to `startup()`, then in the application loop it calls `update()`, and finally `shutdown()`. Let's look at each step from initialization to shutdown.
+
+### Initialize `PSMoveServiceImpl` object.
 
 `PSMoveServiceImpl` has relevant member variables (initialized in this order):
 
@@ -12,23 +14,7 @@ The only thing in the EntryPoint's main is the instantiation of a `PSMoveService
     * `ServerRequestHandler` `m_request_handler(&m_device_manager)`
     * `ServerNetworkManager` `m_network_manager(&m_io_service, PSMOVE_SERVER_PORT, &m_request_handler)`
 
-The service is launched through `PSMoveServiceImpl`'s '()' operator. One of the first things that happens is `startup()`:
-
-    * `m_network_manager.startup()`
-    * `m_device_manager.startup()`
-    * `m_request_handler.startup()`
-
-During application `update()` in application loop:
-
-    * `m_request_handler.update()`
-    * `m_device_manager.update()`
-    * `m_network_manager.update()`
-
-During application `shutdown()`, `.shutdown()` on each manager/handler is called in reverse order to startup.
-
-Let's look at the initialization of member variables.
-
-### DeviceManager
+#### m_device_manager via DeviceManager::DeviceManager()
 
 Relevant DeviceManager member variables, instantiated by constructor:
 
@@ -36,7 +22,45 @@ Relevant DeviceManager member variables, instantiated by constructor:
     * `TrackerManager m_tracker_manager`
     * `HMDManager m_hmd_manager`
 
+Each of these device-type managers is a child of `DeviceTypeManager`. Their constructors allocate an array of `Server<device>ViewPtr`s in `m_devices`. See the descriptions of `ServerControllerView`, `ServerTrackerView`, and `ServerHMDView` below.
+
+#### m_request_handler via ServerRequestHandler::ServerRequestHandler(DeviceManager *m_device_manager)
+
+`ServerRequestHandler` uses the PImpl idiom. `ServerRequestHandlerImpl::ServerRequestHandlerImpl` retains a reference to the device manager and initializes a `t_connection_state_map m_connection_state_map`. The `m_connection_state_map` maintains a list of connection states, one for each registered client. The connection state `RequestConnectionState` includes which device streams the connection is tracking, and the stream info for those streams.  **TODO:** `TrackerStreamInfo` and `HMDStreamInfo`
+
+#### m_network_manager via ServerNetworkManager::ServerNetworkManager(boost::asio::io_service *io_service, unsigned port, ServerRequestHandler *request_handler)
+
+`ServerNetworkManager` also uses the PImpl idiom and has singleton access. `ServerNetworkManagerImpl::ServerNetworkManagerImpl([...])` maintains a reference to the request_handler, m_io_service, tcp and udp connection information, and a `t_client_connection_map` named `m_connections`. `m_connections` maps ints to an instance of `ClientConnection`, one for each connected client. `ClientConnection` maintains TCP and UDP connection state to a single client, handles async socket callbacks on the connection, and routes requests through the request handler. **TODO:** `ClientConnection` needs tracker and hmd data_frames.
+
+### `PSMoveServiceImpl::startup()`
+
+    * `m_network_manager.startup()`
+    * `m_device_manager.startup()`
+    * `m_request_handler.startup()`
+
+#### `m_network_manager.startup()` -> ServerNetworkManagerImpl::start_connection_accept()
+
+`ClientConnection::create` then add the id-connection mapping to `m_connections`. Then use `m_tcp_acceptor` to async get new tcp client with handler `ServerNetworkManagerImpl::handle_tcp_accept`. Call `start_udp_receive_connection_id()` which uses `m_udp_socket` to start an async read with handler `ServerNetworkManagerImpl::handle_udp_read_connection_id`.
+
+`ServerNetworkManagerImpl::handle_tcp_accept`
+
+`ServerNetworkManagerImpl::handle_udp_read_connection_id`
+
 `DeviceManager::startup()` calls each specific manager's `.startup()`. This should initialize any hardware communication services required.
+
+### `PSMoveServiceImpl::update()` in application loop:
+
+    * `m_request_handler.update()`
+    * `m_device_manager.update()`
+    * `m_network_manager.update()`
+
+
+
+
+
+
+
+
 
 `DeviceManager::update()` calls each specific manager's `.poll()`, `.updateStateAndPredict()`, and `.publish()` in a specific order. These methods are described in more detail in the next section.
 
