@@ -43,17 +43,17 @@ Each of these device-type managers is a child of `DeviceTypeManager`. Their cons
 `ServerNetworkManagerImpl::start_connection_accept()`
 `ClientConnection::create` then add the id-connection mapping to `m_connections`. Then use `m_tcp_acceptor` to async get new tcp client with handler `ServerNetworkManagerImpl::handle_tcp_accept`. Call `start_udp_receive_connection_id()` which uses `m_udp_socket` to start an async read with handler `ServerNetworkManagerImpl::handle_udp_read_connection_id`.
 
-`ServerNetworkManagerImpl::handle_tcp_accept`
+`ServerNetworkManagerImpl::handle_tcp_accept(ClientConnectionPtr connection, const boost::system::error_code& error)` should always be called before `handle_udp_read_connection_id` because the client should always make a tcp connection before a udp connection. This tells the tcp `connection->start()` and `start_connection_accept()` again to accept another client.
 
-`ServerNetworkManagerImpl::handle_udp_read_connection_id`
+`ServerNetworkManagerImpl::handle_udp_read_connection_id(...)` binds the remote endpoint to the UDP connection map. Then this sends an async result to the remote endpoint with handler `ServerNetworkManagerImpl::handle_udp_write_connection_result`, which eventually calls `start_udp_receive_connection_id()` to look for the next UDP client.
 
 #### `m_device_manager.startup()`
 
-`DeviceManager::startup()` calls each specific manager's `.startup()`. This should initialize any hardware communication services required.
+`DeviceManager::startup()` calls each specific manager's `.startup()`. This should initialize any hardware communication services required. **TODO:** Implement `TrackerManager::startup` and `HMDManager::startup()` if needed.
 
 #### `ServerRequestHandler` `m_request_handler.startup()`
 
-**TODO:** Create Tracker-specific `publish_tracker_data_frame()` and callback type. This will call `ServerNetworkManager::get_instance()->send_tracker_data_frame(connection_id, data_frame);`
+This doesn't appear to do much.
 
 ### `PSMoveServiceImpl::update()` in application loop:
 
@@ -63,12 +63,15 @@ Each of these device-type managers is a child of `DeviceTypeManager`. Their cons
 
 #### `m_request_handler.update()`
 
+---- fell asleep here ----
+
+**TODO:** Create Tracker-specific `publish_tracker_data_frame()` and callback type. This will call `ServerNetworkManager::get_instance()->send_tracker_data_frame(connection_id, data_frame);`
+
 #### `m_device_manager.update()`
 
 `DeviceManager::update()` calls each specific manager's `.poll()`, `.updateStateAndPredict()`, and `.publish()` in a specific order. These methods are described in more detail in the next section.
 
 #### `m_network_manager.update()`
-
 
 
 
