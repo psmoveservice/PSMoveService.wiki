@@ -78,7 +78,7 @@ Process incoming/outgoing networking requests.
 
 ### `PSMoveServiceImpl::shutdown()`
 
-This is not very interesting. Skip this for now.
+This is not very interesting. Skip documentation for now.
 
 ### DeviceTypeManagers
 
@@ -104,17 +104,23 @@ Each m_<type>_manager is an instance of the respective Device<Type>Manager, whic
 
 Each m_<type>_manager.poll() is handled by the parent class method.
 
-This calls `poll_devices()` and `update_connected_devices()` if sufficient time has elapsed (`poll_interval` and `reconnect_interval`). `update_connected_devices()` adds/removes devices to the `m_devices` list; this is device-type-specific. `poll_devices()` simply iterates through each device in `m_devices` and calls its `poll()`. Each m_device is a pointer to a ServerDeviceView (see below).
+This calls `poll_devices()` and `update_connected_devices()` if sufficient time has elapsed (`poll_interval` and `reconnect_interval`). `poll_devices()` simply iterates through each device in `m_devices` and calls its `poll()`. Each m_device is a pointer to a ServerDeviceView (see below). `update_connected_devices()` adds/removes devices to the `m_devices` list; this is device-type-specific.
 
-`DeviceTypeManager::updateStateAndPredict()` will derive a state from the data and update a model that allows prediction. This is purely virtual and must be implemented by each type's Manager. See below.
+#### `DeviceTypeManager::updateStateAndPredict()`
 
-`DeviceTypeManager::publish()` simply iterates through each device in `m_devices` and calls its `publish()`.
+This will derive a state from the data and update a model that allows prediction. This is purely virtual and must be implemented by each type's Manager. See below.
+
+#### `DeviceTypeManager::publish()`
+
+This simply iterates through each device in `m_devices` and calls its `publish()`.
 
 Let's look at the `update_connected_devices()` and `updateStateAndPredict()` methods for each specific device manager.
 
 #### ControllerManager
 
-This is mostly done but I need to fill in the docs.
+##### `update_connected_devices()`
+
+##### `updateStateAndPredict()`
 
 #### TrackerManager
 
@@ -124,36 +130,64 @@ This is mostly done but I need to fill in the docs.
 
 #### HMDManager
 
-Lots to do.
+**TODO:** `HMDManager::update_connected_devices()`
+
+**TODO:** `HMDManager::updateStateAndPredict()`
 
 ### ServerDeviceView
 
-`DeviceTypeManager::poll_devices()` iterates through each device in `m_devices` and calls its `poll()`. Each device in `m_devices` is a pointer to a `Server<Type>View : public ServerDeviceView`, but they are upcast to a ServerDeviceView when being called in `DeviceTypeManager::poll_devices()`, so we need to look at `ServerDeviceView::poll()` next.
+Next we will look at the `poll()` and `publish()` methods of of the devices which are called during `DeviceTypeManager::poll_devices()` and `DeviceTypeManager::publish()`, respectively. These are called on the upcast form of the device so we call the generic `ServerDeviceView` parent class methods.
 
-#### `ServerDeviceView::poll()`
+##### `ServerDeviceView::poll()`
 
-Gets the (upcast) `*IDeviceInterface` with `getDevice()` then calls its `->poll()` method. If polling was successful, then we mark the device as having an unpublished state.
+This gets the (upcast) `*IDeviceInterface` with `getDevice()` then calls its `->poll()` method. If polling was successful, then we mark the device as having an unpublished state. `IDeviceInterface::poll()` is virtual and must be implemented by each specific <DeviceType>Interface (see below for details of the devices).
 
-`IDeviceInterface::poll()` is virtual and must be implemented by each specific <DeviceType>Interface. 
+##### `ServerDeviceView::publish()`
+
+A wrapper around `ServerDeviceView::publish_device_data_frame()`. This is device specific and is implemented by the child class. It will tell the instance of the `ServerRequestHandler` to `publish_<type>_data_frame` with a type-specific callback (e.g., `&ServerControllerView::generate_controller_data_frame_for_stream`) that is called for each listening connection.
+
+Let's look at the device-specific implementations.
+
+### Devices
+
+#### Controller
+
+##### `ServerControllerView::publish_device_data_frame()`
+
+`ServerRequestHandler::get_instance()->publish_controller_data_frame(...)`. For each connection id,state , get a new ControllerDataFramePtr and send it with the ServerControllerView through the callback to build the frame, then `ServerNetworkManager::get_instance()->send_controller_data_frame(connection_id, data_frame)` to send it across the network.
+
+Callback: `ServerControllerView::generate_controller_data_frame_for_stream` calls `generate_psmove_data_frame_for_stream` (or alternative for navi). This does all the work of actually filling out the data_frame to be transmitted with the current state information pulled from the hardware.
+
+`ServerNetworkManagerImpl::send_controller_data_frame(connection_id, data_frame)` finds the right connection, then `connection->add_controller_data_frame_to_write_queue(data_frame)` which simply calls `m_pending_dataframes.push_back(data_frame)`, and finally `start_udp_queued_data_frame_write()` which we mentioned above.
+
+#### `PSMoveController::poll()`
+
+This does all the work in communicating with the hardware and copying information to a state.
+
+#### Tracker
+
+##### `ServerTrackerView::publish_device_data_frame()`
+
+**TODO:** Implement `ServerRequestHandler::get_instance()->publish_tracker_data_frame(...)`. This will call `ServerNetworkManager::get_instance()->send_tracker_data_frame(connection_id, data_frame);` **TODO:** TrackerDataFramePtr.
+
+**TODO:** Implement `ServerNetworkManager::send_tracker_data_frame`. Adds the frame to the write queue and starts the UDP write. Does this have to be device-type-specific? What about just overloading using the data_frame argument type?
+
+**TODO:** Implement `ServerTrackerView::generate_tracker_data_frame_for_stream`
+
+##### `PSMoveTracker::poll()`
+
 **TODO:** Implement PSMoveTracker in PSMoveTracker.cpp, including `poll()`.
 
-`ServerDeviceView::publish()` is a wrapper around `ServerDeviceView::publish_device_data_frame()`. This is device specific and is implemented by the child class. It will tell the instance of the `ServerRequestHandler` to `publish_<type>_data_frame` with a type-specific callback that is called for each listening connection.
+#### HMD
 
-**TODO:** implement `ServerTrackerView::publish_device_data_frame()`.
+##### `ServerHMDView::publish_device_data_frame()`
 
-**TODO:** Implement the callback `generate_tracker_data_frame_for_stream`. This fills out the data frame passed in by reference.
+**TODO:** Implement `ServerRequestHandler::get_instance()->publish_tracker_data_frame(...)`. This will call `ServerNetworkManager::get_instance()->send_hmd_data_frame(connection_id, data_frame);`
 
+**TODO:** Implement `ServerNetworkManager::send_hmd_data_frame`.
 
+**TODO:** Implement `ServerTrackerView::generate_hmd_data_frame_for_stream`
 
-### ServerNetworkManager
+##### `PSMoveHMD::poll()`
 
-**TODO:** Implement `ServerNetworkManager::send_controller_data_frame`. Adds the frame to the write queue and starts the UDP write. Does this have to be device-type-specific? What about just overloading using the data_frame argument type?
-
-### Other
-
-**TODO:** Create tracker-specific entries in PSMoveProtocol.
-
-
-
-
-**TODO:** Create Tracker-specific `publish_tracker_data_frame()` and callback type. This will call `ServerNetworkManager::get_instance()->send_tracker_data_frame(connection_id, data_frame);`
+**TODO:** Implement PSMoveHMD in PSMoveHMD.cpp, including `poll()`.
