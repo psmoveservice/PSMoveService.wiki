@@ -63,7 +63,7 @@ This doesn't appear to do much.
 
 #### `m_request_handler.update()`
 
-Update an async requests still waiting to complete. Iterate through `m_connection_state_map`. If the connection state has a pending bluetooth request then update that. **TODO:** As pending bluetooth requests are unique to the controller, we may need to add functionality here for tracker and HMD.
+Update any async requests still waiting to complete. Iterate through `m_connection_state_map`. If the connection state has a pending bluetooth request then update that. **TODO:** As pending bluetooth requests are unique to the controller, we may need to add functionality here for tracker and HMD.
 
 #### `m_device_manager.update()`
 
@@ -75,6 +75,10 @@ Process incoming/outgoing networking requests.
 `ServerNetworkManagerImpl::poll()` calls `start_udp_queued_data_frame_write()` (see below) and `m_io_service.poll()` to handle the callbacks. This continues as long as `has_queued_controller_data_frames_ready_to_start()`. **TODO:** Keep polling as long as there are ANY data frames ready to start, not just controller.
 
 `start_udp_queued_data_frame_write()` iterates through `m_connections`, calling `start_udp_write_queued_controller_data_frame()` on each one. **TODO:** start ALL device data frames.
+
+`ServerNetworkManagerImpl::start_udp_write_queued_controller_data_frame()` checks `m_pending_dataframes` (currently device-specific) and if not empty, pulls out a `ControllerDataFramePtr`, packs it, and sends it to async udp write with callback `&ClientConnection::handle_udp_write_controller_data_frame_complete`. This just pops the frame from the queue if completed.
+
+The `ControllerDataFramePtr` gets added to the queue below (see `add_controller_data_frame_to_write_queue(...)`). `ControllerDataFramePtr` is a std::shared_ptr of `PSMoveProtocol::ControllerDataFrame`, which is created by protobuf. See the wiki page about [[PSMoveProtocol]].
 
 ### `PSMoveServiceImpl::shutdown()`
 
@@ -163,7 +167,7 @@ Currently does nothing. **TODO:** Update state space model.
 
 `ServerRequestHandler::get_instance()->publish_controller_data_frame(...)`. For each connection id,state , get a new ControllerDataFramePtr and send it with the ServerControllerView through the callback to build the frame, then `ServerNetworkManager::get_instance()->send_controller_data_frame(connection_id, data_frame)` to send it across the network.
 
-Callback: `ServerControllerView::generate_controller_data_frame_for_stream` calls `generate_psmove_data_frame_for_stream` (or alternative for navi). This does all the work of actually filling out the data_frame to be transmitted with the current state information pulled from the hardware.
+Callback: `ServerControllerView::generate_controller_data_frame_for_stream` calls `generate_psmove_data_frame_for_stream` (or alternative for navi). This does all the work of actually filling out the data_frame to be transmitted with the current state information pulled from the hardware. This makes heavy use of [[PSMoveProtocol]].
 
 `ServerNetworkManagerImpl::send_controller_data_frame(connection_id, data_frame)` finds the right connection, then `connection->add_controller_data_frame_to_write_queue(data_frame)` which simply calls `m_pending_dataframes.push_back(data_frame)`, and finally `start_udp_queued_data_frame_write()` which we mentioned above.
 
