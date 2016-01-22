@@ -26,7 +26,7 @@ Each of these device-type managers is a child of `DeviceTypeManager`. Their cons
 
 #### `m_request_handler` via `ServerRequestHandler::ServerRequestHandler(DeviceManager *m_device_manager)`
 
-`ServerRequestHandler` uses the PImpl idiom. `ServerRequestHandlerImpl::ServerRequestHandlerImpl` retains a reference to the device manager and initializes a `t_connection_state_map m_connection_state_map`. The `m_connection_state_map` maintains a list of connection states, one for each registered client. The connection state `RequestConnectionState` includes which device streams the connection is tracking, and the stream info for those streams.  **TODO:** `TrackerStreamInfo` and `HMDStreamInfo`
+`ServerRequestHandler` uses the PImpl idiom. `ServerRequestHandlerImpl::ServerRequestHandlerImpl` retains a reference to the device manager and initializes a `t_connection_state_map m_connection_state_map`. The `m_connection_state_map` maintains a list of connection states, one for each registered client. The connection state `RequestConnectionState` includes which device streams the client is tracking, and the stream info for those streams.  **TODO:** `TrackerStreamInfo` and `HMDStreamInfo`
 
 #### `m_network_manager` via `ServerNetworkManager::ServerNetworkManager(boost::asio::io_service *io_service, unsigned port, ServerRequestHandler *request_handler)`
 
@@ -63,32 +63,58 @@ This doesn't appear to do much.
 
 #### `m_request_handler.update()`
 
----- fell asleep here ----
-
-**TODO:** Create Tracker-specific `publish_tracker_data_frame()` and callback type. This will call `ServerNetworkManager::get_instance()->send_tracker_data_frame(connection_id, data_frame);`
+Update an async requests still waiting to complete. Iterate through `m_connection_state_map`. If the connection state has a pending bluetooth request then update that. **TODO:** As pending bluetooth requests are unique to the controller, we may need to add functionality here for tracker and HMD.
 
 #### `m_device_manager.update()`
 
-`DeviceManager::update()` calls each specific manager's `.poll()`, `.updateStateAndPredict()`, and `.publish()` in a specific order. These methods are described in more detail in the next section.
+`DeviceManager::update()` calls each specific manager's `.poll()`, `.updateStateAndPredict()`, and `.publish()` in a specific order. These methods are described in more detail in the sections below about the `Device<Type>Manager`s.
 
 #### `m_network_manager.update()`
 
+Process incoming/outgoing networking requests.
+`ServerNetworkManagerImpl::poll()` calls `start_udp_queued_data_frame_write()` (see below) and `m_io_service.poll()` to handle the callbacks. This continues as long as `has_queued_controller_data_frames_ready_to_start()`. **TODO:** Keep polling as long as there are ANY data frames ready to start, not just controller.
 
+`start_udp_queued_data_frame_write()` iterates through `m_connections`, calling `start_udp_write_queued_controller_data_frame()` on each one. **TODO:** start ALL device data frames.
 
+### `PSMoveServiceImpl::shutdown()`
 
+This is not very interesting. Skip this for now.
 
+### DeviceTypeManagers
 
+During the application loop we call `m_device_manager.update()`. We glossed over this above but we will go into more detail here. This function has the following contents.
 
+```C++
+    m_controller_manager.poll(); // Update controller counts and poll button/IMU state
+    m_tracker_manager.poll(); // Update tracker count and poll video frames
+    m_hmd_manager.poll(); // Update HMD count and poll position/orientation state
 
-### DeviceTypeManager
+    m_tracker_manager.updateStateAndPredict(); // Get controller colors and update tracking blob positions/predictions
+    m_controller_manager.updateStateAndPredict(); // Compute pose/prediction of tracking blob+IMU state
+    m_hmd_manager.updateStateAndPredict(); // Get the pose + prediction for HMD
 
-`DeviceTypeManager::poll()`
+    m_controller_manager.publish(); // publish controller state to any listening clients  (common case)
+    m_tracker_manager.publish(); // publish tracker state to any listening clients (probably only used by ConfigTool)
+    m_hmd_manager.publish(); // publish hmd state to any listening clients (probably only used by ConfigTool)
+```
 
-Calls `poll_devices()` and `update_connected_devices()` if sufficient time has elapsed (`poll_interval` and `reconnect_interval`). `update_connected_devices()` adds/removes devices to the `m_devices` list; this is device-type-specific. `poll_devices()` simply iterates through each device in `m_devices` and calls its `poll()`. Each m_device is a pointer to a ServerDeviceView.
+Each m_<type>_manager is an instance of the respective Device<Type>Manager, which is a child of `DeviceTypeManager`.
+
+##### `DeviceTypeManager::poll()`
+
+Each m_<type>_manager.poll() is handled by the parent class method.
+
+This calls `poll_devices()` and `update_connected_devices()` if sufficient time has elapsed (`poll_interval` and `reconnect_interval`). `update_connected_devices()` adds/removes devices to the `m_devices` list; this is device-type-specific. `poll_devices()` simply iterates through each device in `m_devices` and calls its `poll()`. Each m_device is a pointer to a ServerDeviceView (see below).
 
 `DeviceTypeManager::updateStateAndPredict()` will derive a state from the data and update a model that allows prediction. This is purely virtual and must be implemented by each type's Manager. See below.
 
 `DeviceTypeManager::publish()` simply iterates through each device in `m_devices` and calls its `publish()`.
+
+Let's look at the `update_connected_devices()` and `updateStateAndPredict()` methods for each specific device manager.
+
+#### ControllerManager
+
+This is mostly done but I need to fill in the docs.
 
 #### TrackerManager
 
@@ -96,14 +122,20 @@ Calls `poll_devices()` and `update_connected_devices()` if sufficient time has e
 
 **TODO:** `TrackerManager::updateStateAndPredict()` to update the state model from the data.
 
+#### HMDManager
+
+Lots to do.
+
 ### ServerDeviceView
 
 `DeviceTypeManager::poll_devices()` iterates through each device in `m_devices` and calls its `poll()`. Each device in `m_devices` is a pointer to a `Server<Type>View : public ServerDeviceView`, but they are upcast to a ServerDeviceView when being called in `DeviceTypeManager::poll_devices()`, so we need to look at `ServerDeviceView::poll()` next.
 
-`ServerDeviceView::poll()` gets the (upcast) `*IDeviceInterface` with `getDevice()` then calls its `->poll()` method. If polling was successful, then we mark the device as having an unpublished state.
+#### `ServerDeviceView::poll()`
+
+Gets the (upcast) `*IDeviceInterface` with `getDevice()` then calls its `->poll()` method. If polling was successful, then we mark the device as having an unpublished state.
 
 `IDeviceInterface::poll()` is virtual and must be implemented by each specific <DeviceType>Interface. 
-**TODO:** Define `ITrackerInterface` in DeviceInterface.h and implement in PSMoveTracker.cpp, including `poll()`.
+**TODO:** Implement PSMoveTracker in PSMoveTracker.cpp, including `poll()`.
 
 `ServerDeviceView::publish()` is a wrapper around `ServerDeviceView::publish_device_data_frame()`. This is device specific and is implemented by the child class. It will tell the instance of the `ServerRequestHandler` to `publish_<type>_data_frame` with a type-specific callback that is called for each listening connection.
 
@@ -120,3 +152,8 @@ Calls `poll_devices()` and `update_connected_devices()` if sufficient time has e
 ### Other
 
 **TODO:** Create tracker-specific entries in PSMoveProtocol.
+
+
+
+
+**TODO:** Create Tracker-specific `publish_tracker_data_frame()` and callback type. This will call `ServerNetworkManager::get_instance()->send_tracker_data_frame(connection_id, data_frame);`
