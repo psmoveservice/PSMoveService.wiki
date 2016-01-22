@@ -108,35 +108,38 @@ This calls `poll_devices()` and `update_connected_devices()` if sufficient time 
 
 #### `DeviceTypeManager::updateStateAndPredict()`
 
-This will derive a state from the data and update a model that allows prediction. This is purely virtual and must be implemented by each type's Manager. See below.
+This will derive a state from the data and update a model that allows prediction. This is just a wrapper around the (ServerDeviceViewPtr) `device->updateStateAndPredict()` which is purely virtual and implemented by the device-specific views.
 
 #### `DeviceTypeManager::publish()`
 
 This simply iterates through each device in `m_devices` and calls its `publish()`.
 
-Let's look at the `update_connected_devices()` and `updateStateAndPredict()` methods for each specific device manager.
+Let's look at the `update_connected_devices()` method for each specific device manager.
 
 #### ControllerManager
 
 ##### `update_connected_devices()`
 
-##### `updateStateAndPredict()`
+1. _
+    * See if any controllers shuffled order OR if any new controllers were attached.
+    * Migrate open controllers to a new temp list in the order that they appear in the device enumerator.
+2. _
+    * Close any remaining open controllers not listed in the device enumerator.
+    * Copy over any closed controllers to the temp.
+3. Copy the temp controller list back over top the original list.
+    * `send_device_list_changed_notification()` is device_type-agnostic.
 
 #### TrackerManager
 
 **TODO:** `TrackerManager::update_connected_devices()` to update the list of trackers in m_devices, adding and removing as necessary.
 
-**TODO:** `TrackerManager::updateStateAndPredict()` to update the state model from the data.
-
 #### HMDManager
 
 **TODO:** `HMDManager::update_connected_devices()`
 
-**TODO:** `HMDManager::updateStateAndPredict()`
-
 ### ServerDeviceView
 
-Next we will look at the `poll()` and `publish()` methods of of the devices which are called during `DeviceTypeManager::poll_devices()` and `DeviceTypeManager::publish()`, respectively. These are called on the upcast form of the device so we call the generic `ServerDeviceView` parent class methods.
+Next we will look at the device `poll()` and `publish()` methods of of the devices which are called during `DeviceTypeManager::poll_devices()` and `DeviceTypeManager::publish()`, respectively. These are called on the upcast form of the device so we call the generic `ServerDeviceView` parent class methods.
 
 ##### `ServerDeviceView::poll()`
 
@@ -146,11 +149,15 @@ This gets the (upcast) `*IDeviceInterface` with `getDevice()` then calls its `->
 
 A wrapper around `ServerDeviceView::publish_device_data_frame()`. This is device specific and is implemented by the child class. It will tell the instance of the `ServerRequestHandler` to `publish_<type>_data_frame` with a type-specific callback (e.g., `&ServerControllerView::generate_controller_data_frame_for_stream`) that is called for each listening connection.
 
-Let's look at the device-specific implementations.
+Let's look at the device-specific implementations, including `updateStateAndPredict()` called during `DeviceTypeManager::updateStateAndPredict()`.
 
 ### Devices
 
 #### Controller
+
+##### `ServerControllerView::updateStateAndPredict()`
+
+Currently does nothing. **TODO:** Update state space model.
 
 ##### `ServerControllerView::publish_device_data_frame()`
 
@@ -166,6 +173,10 @@ This does all the work in communicating with the hardware and copying informatio
 
 #### Tracker
 
+##### `ServerTrackerView::updateStateAndPredict()`
+
+Currently does nothing.
+
 ##### `ServerTrackerView::publish_device_data_frame()`
 
 **TODO:** Implement `ServerRequestHandler::get_instance()->publish_tracker_data_frame(...)`. This will call `ServerNetworkManager::get_instance()->send_tracker_data_frame(connection_id, data_frame);` **TODO:** TrackerDataFramePtr.
@@ -179,6 +190,10 @@ This does all the work in communicating with the hardware and copying informatio
 **TODO:** Implement PSMoveTracker in PSMoveTracker.cpp, including `poll()`.
 
 #### HMD
+
+##### `ServerHMDView::updateStateAndPredict()`
+
+Currently does nothing.
 
 ##### `ServerHMDView::publish_device_data_frame()`
 
