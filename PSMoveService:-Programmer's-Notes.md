@@ -114,32 +114,37 @@ This calls `poll_devices()` and `update_connected_devices()` if sufficient time 
 
 This will derive a state from the data and update a model that allows prediction. This is just a wrapper around the (ServerDeviceViewPtr) `device->updateStateAndPredict()` which is purely virtual and implemented by the device-specific views.
 
+##### `update_connected_devices()`
+
+1. Allocate a `DeviceEnumerator` (specific enumerator allocated by derived `DeviceTypeManager`)
+2. Process device shuffling or attachments
+    * See if any devices shuffled order OR if any new devices were attached.
+    * Migrate open devices to a new temp list in the order that they appear in the device enumerator.
+3. Process device removal
+    * Close any remaining open controllers not listed in the device enumerator.
+    * Copy over any closed controllers to the temp.
+4. Copy the temp controller list back over top the original list.
+    * `send_device_list_changed_notification()` is device_type-agnostic.
+5. Free the device enumerator
+6. Send notification to connected clients if the device list changed
+
 #### `DeviceTypeManager::publish()`
 
 This simply iterates through each device in `m_devices` and calls its `publish()`.
 
-Let's look at the `update_connected_devices()` method for each specific device manager.
+Let's look at each derived DeviceTypeManager.
 
 #### ControllerManager
 
-##### `update_connected_devices()`
-
-1. _
-    * See if any controllers shuffled order OR if any new controllers were attached.
-    * Migrate open controllers to a new temp list in the order that they appear in the device enumerator.
-2. _
-    * Close any remaining open controllers not listed in the device enumerator.
-    * Copy over any closed controllers to the temp.
-3. Copy the temp controller list back over top the original list.
-    * `send_device_list_changed_notification()` is device_type-agnostic.
+Derived DeviceTypeManager that manages all connected controller types. Creates a `ControllerDeviceEnumerator` when scanning for connected controllers. Specific controller views can be accessed from this manager. Currently the only supported controller type is the PSMoveController.
 
 #### TrackerManager
 
-**TODO:** `TrackerManager::update_connected_devices()` to update the list of trackers in m_devices, adding and removing as necessary.
+Derived DeviceTypeManager that manages all connected camera types. Creates a `TrackerDeviceEnumerator` when scanning for connected camera. Specific tracker views can be accessed from this manager. Controller connections can't be updated while a controller pairing request is running. Currently the only supported tracker type is the PS3EyeTracker.
 
 #### HMDManager
 
-**TODO:** `HMDManager::update_connected_devices()`
+Derived DeviceTypeManager that manages all connected HMD types. Creates a `HMDDeviceEnumerator` when scanning for connected HMDs. Specific tracker views can be accessed from this manager. Currently the only supported tracker type is the DK2.
 
 ### ServerDeviceView
 
@@ -210,3 +215,22 @@ Currently does nothing.
 ##### `PSMoveHMD::poll()`
 
 **TODO:** Implement PSMoveHMD in PSMoveHMD.cpp, including `poll()`.
+
+### Device Enumerators
+The `DeviceEnumerator` is a simple iterator that walks over all connected devices of a specified device class that match a USB VendorID and ProductID. DeviceManagers that derive from `DeviceTypeMangager` allocate enumerators derived from `DeviceEnumerator`.
+
+#### ControllerDeviceEnumerator
+Iterates over connected HID controllers of the following types using HIDAPI:
+
+* VID:0x054c/PID:0x03d4 (Vendor:Sony, Product:PSMove)
+* VID:0x054c/PID:0x042f (Vendor:Sony, Product:PSNavi)
+
+#### TrackerDeviceEnumerator
+Iterates over connected cameras of the following types using LIBUSB:
+
+* VID:0x1415/PID:0x2000 (Vendor:Sony, Product:PS3EYE)
+
+#### HMDDeviceEnumerator
+Iterates over connected HMDs of the following types using HIDAPI:
+
+* VID:0x2833/PID:0x0021 (Vendor:Oculus, Product:DK2)
