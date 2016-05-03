@@ -35,7 +35,7 @@ By moving the the filtering and prediction functionality to the client, the majo
 ## PSMoveClient
 Despite the the fusion work happening on the client, the public facing client API should remaining largely the same. The one major change I want to make is to get rid of the callback functions for the async requests and instead switch to a result polling model similar to how OpenVR.
 
-  * Remove callbacks from client API
+  * Remove callbacks from client API, [Issue #20](https://github.com/cboulay/PSMoveService/issues/20)
      + Switch all async event callback functions over to poll_next_event() style
      + This is more thread safe for clients and is easier to Marshal into C#
      
