@@ -103,7 +103,7 @@ Y_cm = L_cm * Y_px / L_px;
 
 # Cone fitting
 
-[Click for image.](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/cone_fit.png)
+[Click for image.](https://github.com/cboulay/PSMoveService/blob/master/docs/cone_fit.png)
 TODO: Embed image when repo goes public.
 
 The PSMove sphere can be thought of as the base of a cone nappe with its apex at the camera's focal point (0, 0, 0). Let B (b_x, b_y, b_z) be the vector from the camera focal point to the middle of the sphere. B' is the unit vector parallel to B.
