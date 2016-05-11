@@ -1,6 +1,6 @@
 # Outline
 
-The PSMove sphere relative position can be determined using one of several different techniques. This Wiki page describes some of those techniques.
+The PSMove sphere position relative to the camera(s) can be determined using one of several different techniques. This Wiki page describes some of those techniques.
 
 1. [Common Steps](Optical-Tracker-Algorithms#common-steps)
 1. [Analytic solution after ellipse fitting](Optical-Tracker-Algorithms#analytic-solution-after-ellipse-fitting)
@@ -102,6 +102,14 @@ Y_cm = L_cm * Y_px / L_px;
 ```
 
 # Cone fitting
+
+The PSMove sphere can be thought of as the base of a cone nappe with its apex at the camera's focal point (0, 0, 0). Let B (b_x, b_y, b_z) be the vector from the camera focal point to the middle of the sphere.
+
+The PSMove sphere appears as a blob on the camera image. This blob can be thought of as a slice through the cone. Every point on the contour of the blob is an end point of a vector, A (a_x, a_y, a_z), from the origin, that lies on the surface of the cone. a_z = the camera's focal length. a_x and a_y are obtained from a point on the contour.
+
+Let theta = the angle between B and A. This is half the opening angle of the cone.
+
+From there we have to estimate the parameters for the equation of the cone (theta, b_x, b_y; or B) provided all of the measured values of A using least squares. I haven't found the best equation of the cone for this yet.
 
 # 2 or more cameras with overlapping frustums
 
