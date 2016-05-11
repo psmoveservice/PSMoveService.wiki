@@ -16,25 +16,6 @@ The PSMove sphere relative position can be determined using one of several diffe
 
 # 2 or more cameras with overlapping frustums
 
-
-
-
-
-
-
-
-
-
-# X
-
-
-
-
-
-
-
-
-
 # Other Information
 
 TODO: Links to sensor fusion
