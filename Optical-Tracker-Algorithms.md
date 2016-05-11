@@ -17,6 +17,89 @@ This is the algorithm I used in [my fork](https://github.com/cboulay/psmoveapi) 
 ![Tracker Algorithm - Position from ellipse](https://raw.githubusercontent.com/cboulay/psmove-ue4/master/wiki_pics/MoveTracker.png)
 TODO: Update [image link](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/MoveTracker.png) after PSMoveService goes public.
 
+```C++
+// TODO: OpenCV3 C++ synatx
+
+// Fit an ellipse to our blob
+CvBox2D ellipse = cvFitEllipse2(blob);
+
+// Fill in known variables
+f_px = camera_focal_length;
+X_px = ellipse.center.x;
+Y_px = ellipse.center.y;
+A_px = ellipse.size.width / 2;
+
+// If we are using a region of interest, correct for its offset.
+X_px += roi_x;
+Y_px += roi_y;
+
+// Change image origin from top-left to middle-middle
+X_px -= frame_width / 2;
+Y_px = frame_height - Y_px;
+
+// Derived values
+
+// The length of the line from image centre to ellipse centre.
+L_px = sqrt(X_px*X_px + Y_px*Y_px);
+
+// The green triangle goes from the camera pinhole (at origin)
+// to 0,0,f_px (centerpoint on focal plane),
+// to the center of the sphere on the focal plane (x_px, y_px, f_px)
+// The orange triangle extends the green triangle to go from pinhole,
+// to the middle of the sensor image, to the far edge of the ellipse (i.e. L_px + a_px)
+        
+// Theta, the angle in the green triangle from the pinhole
+// to the center of the sphere on the image, off the focal axis:
+// theta = atan(k), where
+k = L_px / f_px;
+        
+// theta + alpha, the angle in the green+orange triangle
+// from the pinhole to the far edge of the ellipse, off the focal axis:
+// theta + alpha = atan( j ), where
+float j = (L_px + A_px) / f_px;
+        
+// Re-arranging for alpha:
+// alpha = atan(j) - atan(k);
+// Difference of atans (See 5.2.9 here:
+// http://www.mathamazement.com/Lessons/Pre-Calculus/05_Analytic-Trigonometry/sum-and-difference-formulas.html )
+// atan(j) - atan(k) = atan(l), where
+float l = (j - k) / (1 + j*k);
+        
+// Thus, alpha = atan(l)
+        
+// The red+purple+orange triangle goes from camera pinhole,
+// to the edge of the sphere, to the center of the sphere.
+// sin(alpha) = R_cm / D_cm;
+// sin(atan(l)) = R_cm / D_cm;
+// sin of arctan (http://www.rapidtables.com/math/trigonometry/arctan/sin-of-arctan.htm )
+// sin(atan(l)) = l / sqrt( 1 + l*l )
+// R_cm / D_cm = l / sqrt( 1 + l*l )
+// Solve for D:
+float D_cm = SPHERE_RADIUS_CM * sqrt(1 + l*l) / l;
+        
+// We can now use another pair of similar (nested) triangles.
+// The outer triangle (blue+purple+orange) has base L_cm, side Z_cm, and hypotenuse D_cm.
+// The inner triangle (blue + some orange) has base L_px, size f_px, and hypotenuse D_px.
+// From the larger triangle, we get sin(gamma) = Z_cm / D_cm;
+// From the smaller triangle, we get tan(gamma) = f_px / L_px,
+// or gamma = atan( f_px / L_px );
+// then sin(gamma) = sin( atan( f_px / L_px ) ) = Z_cm / D_cm;
+// Again, using the sin-of-arctan identity
+// sin( atan( f_px / L_px ) ) = fl / sqrt( 1 + fl*fl ) = Z_cm / D_cm, where
+float fl = f_px / L_px; // used several times.
+// Solve for Z_cm
+Z_cm = D_cm * fl / sqrt( 1 + fl*fl);
+
+// Use a pair of similar triangles to find L_cm
+// 1: blue + purple + orange; tan(beta) = z_cm / L_cm
+// 2: inner blue + some orange; tan(beta) = f_px / L_px
+// Solve for L_cm
+float L_cm = Z_cm * k;
+
+// We can now use the pair of gray triangles on the x-y plane to find x_cm and y_cm
+X_cm = L_cm * Y_px / L_px;
+Y_cm = L_cm * Y_px / L_px;
+```
 
 # Cone fitting
 
