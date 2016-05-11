@@ -103,13 +103,31 @@ Y_cm = L_cm * Y_px / L_px;
 
 # Cone fitting
 
-The PSMove sphere can be thought of as the base of a cone nappe with its apex at the camera's focal point (0, 0, 0). Let B (b_x, b_y, b_z) be the vector from the camera focal point to the middle of the sphere.
+[Click for image.](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/cone_fit.png)
+TODO: Embed image when repo goes public.
 
-The PSMove sphere appears as a blob on the camera image. This blob can be thought of as a slice through the cone. Every point on the contour of the blob is an end point of a vector, A (a_x, a_y, a_z), from the origin, that lies on the surface of the cone. a_z = the camera's focal length. a_x and a_y are obtained from a point on the contour.
+The PSMove sphere can be thought of as the base of a cone nappe with its apex at the camera's focal point (0, 0, 0). Let B (b_x, b_y, b_z) be the vector from the camera focal point to the middle of the sphere. B' is the unit vector parallel to B.
 
-Let theta = the angle between B and A. This is half the opening angle of the cone.
+The PSMove sphere appears as a blob on the camera image. This blob can be thought of as a slice through the cone. Every point on the contour of the blob is an end point of a vector, A (a_x, a_y, a_z), from the origin, that lies on the surface of the cone. a_z = the camera's focal length. a_x and a_y are the coordinates of the points on the contour.
 
-From there we have to estimate the parameters for the equation of the cone (theta, b_x, b_y; or B) provided all of the measured values of A using least squares. I haven't found the best equation of the cone for this yet.
+Let theta = the angle between B and A. This is half the opening angle (a.k.a. aperture) of the cone.
+
+The projection of A onto B', denoted by A_B', has magnitude |A_B'| = |A| cos(theta).
+A_B is also the dot product of A.B' normalized by |B'|. Here, |B'| = 1.
+
+A.B' = |A| * cos(theta)
+
+Expanding this out and collecting terms gives the following:
+
+```
+a = B'_x^2 - cos(0)
+b = B'_y^2 - cos(0)
+c = 2 * B'_X * B'_y
+d = 2B'_x * B'_z * A_z
+e = 2B'_y * B'_z * A_z
+f = (B'_z^2 - cos(0)) * A_z^2
+ax^2 + by^2 + cxy + dx + ey + f = 0  // Equation of ellipse
+```
 
 # 2 or more cameras with overlapping frustums
 
