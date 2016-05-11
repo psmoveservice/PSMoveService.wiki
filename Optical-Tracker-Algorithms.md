@@ -14,7 +14,8 @@ The PSMove sphere relative position can be determined using one of several diffe
 
 This is the algorithm I used in [my fork](https://github.com/cboulay/psmoveapi) of [psmoveapi](https://github.com/thp/psmoveapi). The sphere can be thought of as a base of a cone whose vertex is at the camera focal point. The camera's sensor plane can be thought of as a slice through the cone, creating an ellipse. We fit an ellipse to the blob. Then we can determine the sphere's 3D position by using similar triangles to relate known quantities (camera FOV, focal length, ellipse centre, major and minor axes) to unknown quantities. The image below presents the variables then the code below that outlines how to solve for unknown variables.
 
-[Tracker Algorithm - Position from ellipse](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/MoveTracker.png)
+[Tracker Algorithm - Position from ellipse](https://raw.githubusercontent.com/cboulay/psmove-ue4/master/wiki_pics/MoveTracker.png)
+TODO: Update link after PSMoveService goes public.
 
 
 # Cone fitting
