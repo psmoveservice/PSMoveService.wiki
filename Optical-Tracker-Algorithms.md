@@ -120,16 +120,16 @@ A.B' = |A| * cos(theta)
 Expanding this out and collecting terms gives the following:
 
 ```
-a = B'_x^2 - cos(0)
-b = B'_y^2 - cos(0)
-c = 2 * B'_X * B'_y
+a = B'_x^2 - cos(0)^2
+b = B'_y^2 - cos(0)^2
+c = 2 * B'_x * B'_y
 d = 2B'_x * B'_z * A_z
 e = 2B'_y * B'_z * A_z
-f = (B'_z^2 - cos(0)) * A_z^2
+f = (B'_z^2 - cos(0)^2) * A_z^2
 ax^2 + by^2 + cxy + dx + ey + f = 0  // Equation of ellipse
 ```
 
-Then, with at least 6 points on our conour, we do a least squares fit to solve for a, b, c, d, e, f.
+Then, with at least 6 points on our contour, we do a least squares fit to solve for a, b, c, d, e, f.
 With some algebra we can figure out B' and k = cos(theta). Finally...
 
 ```
