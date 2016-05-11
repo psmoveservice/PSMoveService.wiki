@@ -129,7 +129,7 @@ f = (B'_z^2 - cos(0)) * A_z^2
 ax^2 + by^2 + cxy + dx + ey + f = 0  // Equation of ellipse
 ```
 
-Then, with at least 6 points on our ellipse, we do a least squares fit to solve for a, b, c, d, e, f.
+Then, with at least 6 points on our conour, we do a least squares fit to solve for a, b, c, d, e, f.
 With some algebra we can figure out B' and k = cos(theta). Finally...
 
 ```
