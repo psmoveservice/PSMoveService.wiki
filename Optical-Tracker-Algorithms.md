@@ -139,6 +139,8 @@ B = |B| * B'
 
 # 2 or more cameras with overlapping frustums
 
+Each optical tracker only needs to get the 2D position of the object. Where will these be merged? In the controller? Then the controller needs knowledge of the tracking solution, which seems bad. Maybe we need a single 'tracker' to represent a combination of cameras?
+
 # Other Information
 
 TODO: Links to sensor fusion
