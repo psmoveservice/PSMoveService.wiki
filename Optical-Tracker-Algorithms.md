@@ -97,7 +97,7 @@ Z_cm = D_cm * fl / sqrt( 1 + fl*fl);
 float L_cm = Z_cm * k;
 
 // We can now use the pair of gray triangles on the x-y plane to find x_cm and y_cm
-X_cm = L_cm * Y_px / L_px;
+X_cm = L_cm * X_px / L_px;
 Y_cm = L_cm * Y_px / L_px;
 ```
 
