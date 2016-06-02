@@ -1,7 +1,21 @@
 Frequently Asked Questions
 
 ##General
+###How can I help?
+Thanks for offering! The best place to look is the [Issues](https://github.com/cboulay/PSMoveService/issues) page and look for issues labeled "help wanted". Generally any issue is up for grabs, but if it doesn't have a "help wanted" label, post to the issue asking first if it's ok to work on it so that you don't end up colliding with someone else work. Similarly, if you start work on an issue post to the issue that you are doing so and take the "help wanted" label off the issue. Feel free to post questions to the issues. Project owners get e-mailed when the issues change.
 
+###How can I request a feature?
+Always post new requests to the [Issues](https://github.com/cboulay/PSMoveService/issues) page and apply the "feature request" label to them. I'll look for new "feature request" issues and either convert them to a "task" once I've had a change to comment on them. If it's not a request I can get to right away I'll throw a "help wanted" label on it.
+
+###How can I report a bug?
+Always post bugs to the [Issues](https://github.com/cboulay/PSMoveService/issues) page and apply the "bug" label. Ideally the more information a bug has the easier it is for us to fix. Depending on the kind of bug any of the following might be useful to attach in a zip:
+
+  * Steps on what you did that led to the crash
+  * The config files in %appdata%\PSMoveService
+  * The log file for the service or the config tool
+    + TODO: This needs more detail. Log file locations vary based on how the service is run.
+  * Callstack
+  * Screenshot
 
 ##MultiCam
 ### With multi-cam support is it possible to set it up similar to the Lighthouse system for full 360 degree tracking?
