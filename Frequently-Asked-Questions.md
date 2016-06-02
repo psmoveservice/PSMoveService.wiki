@@ -4,6 +4,9 @@ Frequently Asked Questions
 ###How can I help?
 Thanks for offering! The best place to look is the [Issues](https://github.com/cboulay/PSMoveService/issues) page and look for issues labeled "help wanted". Generally any issue is up for grabs, but if it doesn't have a "help wanted" label, post to the issue asking first if it's ok to work on it so that you don't end up colliding with someone else work. Similarly, if you start work on an issue post to the issue that you are doing so and take the "help wanted" label off the issue. Feel free to post questions to the issues. Project owners get e-mailed when the issues change.
 
+###Where is the best place to ask a question?
+If neither the FAQ nor the wiki nor a resolved issue answer your question create a new question in the [Issues](https://github.com/cboulay/PSMoveService/issues) page and apply the "question" label. Part of resolving a question should involve updating the documentation in the wiki to reflect the answer given to the question.
+
 ###How can I request a feature?
 Always post new requests to the [Issues](https://github.com/cboulay/PSMoveService/issues) page and apply the "feature request" label to them. I'll look for new "feature request" issues and either convert them to a "task" once I've had a change to comment on them. If it's not a request I can get to right away I'll throw a "help wanted" label on it.
 
