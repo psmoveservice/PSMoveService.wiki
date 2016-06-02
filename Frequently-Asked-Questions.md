@@ -30,6 +30,9 @@ Yes and no. The multicam calibration tool, older version shown [here](https://ww
 
 So basically all of this is to say, yes it possible to get full 360 degree tracking, but it's not a trivial amount of setup and even once it works it won't be anywhere near as good as the Vive. So make sure to calibrate your expectations accordingly.
 
+###Can I use this to build a VR arena or other large volume tracking solution?
+Long story short: not without a substantial amount of additional amount of work. See discussion [here](https://github.com/cboulay/psmove-ue4/issues/24) for the challenges and other commercial solutions for solve large volume tracking.
+
 ##HMD
 
 ##Unity
