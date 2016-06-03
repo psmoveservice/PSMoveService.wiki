@@ -33,7 +33,12 @@ So basically all of this is to say, yes it possible to get full 360 degree track
 ###Can I use this to build a VR arena or other large volume tracking solution?
 Long story short: not without a substantial amount of additional amount of work. See discussion [here](https://github.com/cboulay/psmove-ue4/issues/24) for the challenges and other commercial solutions for solve large volume tracking.
 
-##HMD
+##VR Platforms
+###Is there a plugin for SteamVR?
+Yes. It's currently under development. I'm hoping to get the first version of it ready in the next few days. Once it's ready I'll add a page to the wiki about how to set it up.
+
+###Is there a plugin for OSVR?
+No. Perhaps you could help write it? I have a task for it here: https://github.com/cboulay/PSMoveService/issues/44
 
 ##Unity
 
