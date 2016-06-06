@@ -1,0 +1,44 @@
+#Overview
+This service relies on the [PS3EYEDriver wrapper](https://github.com/HipsterSloth/PS3EYEDriver/tree/psmoveservice) around [libusb](http://libusb.info/). For this service to work you will need to use a PSEye camera and that camera will have to be installed on your system using libusb. Installation steps follow below.
+
+#Setup the camera drivers
+##Pre-Install
+Download UsbDeview from [Nirsoft.net](http://www.nirsoft.net/utils/usbdeview-x64.zip). This is a handy utility for showing all connected usb devices attached to your system and what drivers they are running. Once downloaded, launch `usbdeview.exe`.
+
+1. After you have plugged in the PS3Eye camera you should see entries for the camera and the microphone of the ps3 eye. 
+2. Under the "service name" column for the camera you should see "usbccgp" for the camera device and "usbaudio" for the audio device. 
+  a. If you don't see "usbccgp" for the camera right click on the entry with the purple dot and select "uninstall selected devices", then unplug the ps3eye camera, and then plug it back in.
+3. Close usbdeview
+
+![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/USBCameraPreInstall.jpg)
+
+## Installing the libusb drivers
+Download the Zadig usb utility from [here](http://zadig.akeo.ie/). This is another handy usb utility for installing custom usb drivers. In our case we're going to use it to install the libusb driver over top of the default windows driver for the PS3Eye camera. Once downloaded, Launch `zadig_2.1.2.exe`. 
+
+1. From the options menu launch select "List all devices"
+2. From the device list drop down select "USB Camera-B4.09.24.1 (Interface 0)"
+3. From the driver drop down select "libusb-win32 (v 1.2.6.0)"
+4. Click the Install Driver option
+5. There should be a few second delay and then it should say "driver installed successfully"
+
+![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ZadigInstall.jpg)
+
+##Post-Install
+1. Launch `usbdeview.exe` again.
+2. You should now see an entry in the "service name" column for the PS3Eye camera that says "libusb0"
+  a. If you don't see "libusb0" for the camera right click on the entry with the purple dot and select "uninstall selected devices", then unplug the ps3eye camera, then plug it back in, and try reinstalling the lib usb driver.
+3. Close usbdeview
+
+![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/USBCameraPostInstall.jpg)
+
+### Testing
+Now that the camera drivers are installed you should be able to launch `win32\bin\PSMoveService.exe`. You should see messages about any attached cameras getting opened in the log window.
+
+The you should launch the `win32\bin\PSMoveConfigTool.exe` and then open the "Tracker Settings" and "Test Video Feed" sub menu. If your camera is setup properly then this should show you the images from the camera at 640x480/60Hz. While you have the video feed up, now is also a good time to grab the move controller and see the frame encompasses enough of your intended interaction area with the controller.
+
+Also when the camera is recording you should see the red LED turn on. Sometimes this light will get stuck on in the event of an application crash. Most of the time it won't matter, but you can reset the camera simply by unplugging it and then plugging it back in again.
+
+![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Recording.jpg)
+
+#Proceed to step 5
+[[PSMove-Setup-(Windows)]]
