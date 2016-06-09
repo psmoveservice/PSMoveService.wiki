@@ -1,7 +1,7 @@
-#Verifying the Oculus Tracking Volume
-In addition to making sure that your PSMove tracking volume is sufficient, you should make sure your HMD tracking volume is sufficient as well, now that it's mounted to the tripod. 
+#Verifying the HMD Tracking Volume
+In addition to making sure that your PSMove tracking volume is sufficient, you should make sure your HMD tracking volume sufficiently overlaps the same tracking space. 
 
-##Oculus Steps
+##Oculus Tracking Volume Setup Steps
 1. Make sure your Oculus [runtime](https://developer.oculus.com/downloads/) is up to date (V1.4 as of 6-5-2016)
 2. Launch Oculus Home
 3. Open "Settings" menu
@@ -10,10 +10,10 @@ In addition to making sure that your PSMove tracking volume is sufficient, you s
 6. Press the "A" button on your controller to recenter
 7. Move around a bit. Hopefully the tracker bounds reasonably encompass your space. If not adjust the tripod.
 
-##SteamVR Setup Steps
+##SteamVR Tracking Volume Setup Steps
 1. Make sure your steam install is up to date
 2. Make you have SteamVR launched and HMD tracking is working
-3. If you haven't already, make sure to configure your chaperone tracking volume
+3. If you haven't already, make sure to configure your Chaperone tracking volume
 
 #Proceed to Step 4
 [[PSEye-Software-Setup-(Windows)]]
