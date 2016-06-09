@@ -10,5 +10,10 @@ In addition to making sure that your PSMove tracking volume is sufficient, you s
 6. Press the "A" button on your controller to recenter
 7. Move around a bit. Hopefully the tracker bounds reasonably encompass your space. If not adjust the tripod.
 
+##SteamVR Setup Steps
+1. Make sure your steam install is up to date
+2. Make you have SteamVR launched and HMD tracking is working
+3. If you haven't already, make sure to configure your chaperone tracking volume
+
 #Proceed to Step 4
 [[PSEye-Software-Setup-(Windows)]]
