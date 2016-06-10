@@ -40,5 +40,5 @@ Also when the camera is recording you should see the red LED turn on. Sometimes 
 
 ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Recording.jpg)
 
-#Proceed to step 5
-[[PSMove-Setup]]
+#Proceed to the next step
+[[PSMove-Bluetooth-Pairing]]
