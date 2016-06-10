@@ -2,15 +2,19 @@
 In order to reliably track the orientation of the controller we need to calibrate the magnetometer (a compass) on the PSMove and record the direction of your local magnetic field. This needs to be done every time you reorient the forward direction of your VR tracking space (which is usually a one-time setup per controller).
 
 1. Launch the `PSMoveConfigTool` and then open the "Controller Settings" > "Calibrate Magnetometer" dialog
+
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Magnetometer/CalibrateButton.jpg)
 
 2. Spin the controller around until the calibration number is 250+
+
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Magnetometer/Extents.jpg)
   
 3. Press the move button to proceed to the next step. You should then see this:
+
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Magnetometer/IdentityPose.jpg)
 
 4. Set the controller down vertically on a flat surface facing the forward direction of your VR tracking volume (typically toward your monitor). This will be the reference pose for the controller in your local magnetic field. Note that the pseye isn't actually used in this calibration process.
+
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Magnetometer/StabilizationDiagram.png)
 
 5. Once the controller is stable a timer will count down and then sample the magnetometer. If the controller gets bumped the timer will restart.
