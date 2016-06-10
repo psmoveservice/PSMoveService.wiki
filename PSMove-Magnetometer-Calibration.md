@@ -64,3 +64,5 @@ A typical set of magnetometer calibration values looks something like this (thou
 ###Implementation Details
 If you are curious about how the orientation of the controller is computed, you can find details about that on the [[Sensor-Fusion]] wiki page.
 
+#Proceed to the next step
+[[Color-Filter-Calibration]]
