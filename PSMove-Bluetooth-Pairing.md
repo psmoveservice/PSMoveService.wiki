@@ -30,3 +30,6 @@ First make sure you have a bluetooth adapter installed on your PC. I've typicall
 If you want to pair the controller to a new PC you should unpair the controller first. Simply plug the controller you want to unpair into USB. The "unpair controller" button should appear. Once the controller is unpaired you should see the red LED turn off.
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ControllerPairing/UnpairController.jpg)
+
+#Proceed to the next step
+[[PSMove-Magnetometer-Calibration]]
