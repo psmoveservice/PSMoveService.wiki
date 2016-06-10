@@ -9,10 +9,11 @@ The following sections outline how to setup the PSMoveService for use on Win10 o
 4. PS3 Eye Setup
   + [[PSEye-Software-Setup-(Windows)]] 
   + [[PSEye-Software-Setup-(OSX)]] 
-5. [[PSMove Setup]] 
-6. [[Color Calibration]] 
-8. [[Tracker Calibration]]
-9. [[Steam VR Setup]]
+5. [[PSMove Bluetooth Pairing]] 
+6. [[PSMove Magnetometer Calibration]] 
+7. [[Color Filter Calibration]] 
+8. [[Tracker Pose Calibration]]
+9. [[Steam VR Driver Setup]]
 
 #Troubleshooting
 [[Troubleshooting-(Windows)]]
