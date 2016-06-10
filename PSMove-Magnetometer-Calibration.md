@@ -23,7 +23,7 @@ In order to reliably track the orientation of the controller we need to calibrat
   
 7. The calibration data will be saved into the controller settings file located at `C:\Users\<username>\AppData\Roaming\PSMoveSerive\xx_xx_xx_xx_xx_xx.json` where `xx_xx_xx_xx_xx_xx` is the MAC address of the controller displayed in the controller settings panel.
 
-A typical set of magnetometer calibration values looks something like this (though value vary per controller and your local magnetic field.
+A typical set of magnetometer calibration values looks something like this (though values vary per controller and your local magnetic field).
 
 ```
         "Magnetometer": {
