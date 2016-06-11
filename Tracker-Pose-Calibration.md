@@ -70,5 +70,8 @@ If all went well you should see the camera frustums for each tracking camera you
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/TestTracking.jpg)
 
+#Tracker Config Files
+All of the tracker configuration info, including the camera pose we just configured is stored in: `C:\Users\<username>\AppData\Roaming\PSMoveService\PS3EyeTrackerConfig_ps3eye_b<X>_p<Y>.json` where `X` and `Y` are the USB bus and port numbers the tracking camera is plugged into. Because the PS3Eye doesn't have any unique ID associated with it, we need to identify the cameras by USB plug they are connected to. **This means that if you move which USB plug the camera is connected to you'll need to re-run camera pose calibration!**
+
 #Proceed to the next step
 [[Steam-VR-Driver-Setup]]
