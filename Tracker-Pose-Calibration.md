@@ -1,5 +1,3 @@
-#WORK IN PROGRESS
-
 #Overview
 In order to setup your PSMove tracking space we need to compute the location and orientation of each of the PSMove cameras you have connected. Additionally, if you plan to use the service with an HMD we need to determine where the PSMove tracking space is relative to HMD tracking space. If you have an HMD, make sure it's connected first and you have started SteamVR. 
 
@@ -34,19 +32,41 @@ I personally use a small [velcro square](http://www.amazon.com/VELCRO-Brand-Stic
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/VelcroAttach.jpg)
 
+##Recording samples
 Once the PSMove is attached you can start recording poses. As you do you'll see a yellow ribbon showing the strip of samples you recorded for the HMD positions. Recording typically only lasts a few seconds.
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/CoregisterSamples.jpg)
 
+##Testing the calibration
 If all went well you should see the camera frustums for each tracking camera you have as well as the tracked PSMove controller position. Hopefully when you hold the PSMove close to your HMD is should be correspondingly close on screen. If things look way off, try re-running the calibration. Sometimes it takes a few tries to get a good alignment. If you still can't get good camera pose estimation, consider trying the calibration mat method described next.
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/TestTracking.jpg)
 
-#Calibration Mat
+#Step 4b: Calibration Mat
+The second method of determining the location of your tracking cameras involves using a "Calibration Mat":
+
+  ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/CalibrationMat.jpg)
+
+You place the calibration mat in view of all of your PSMove tracking cameras and then PSMoveController at each numbered location on the mat. The calibration tool records the pixel position of the PSMove bulb at each numbered location. The calibration mat is a known size (8.5in. x 11in.). We define the center of the calibration mat to be the origin of the PSMove tracking space. Using the measured pixel locations, the pre-defined X,Y,Z locations of the PSMove controller at each sample location, and the focal length of each tracking camera we can compute the tracking camera's position and orientation relative to the tracking mat. This calibration method uses OpenCV's [SolvePnP](http://docs.opencv.org/2.4/modules/calib3d/doc/camera_calibration_and_3d_reconstruction.html) function under the hood.
+
+If you use this method, download the 
+[Calibration Mat PDF](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/CalibrationMat.pdf), print it out and tape it to a flat and level surface. If you don't have a printer handy, you can just use a regular 8.5in. x 11in. sheet of paper and number the locations yourself. Just make sure point 3 is in the exact center of the paper.
+
+##Verify PSMove Tracking
+Once you start the calibration process you could see a video feed from the point of view of a tracking camera. When you bring the PSMove into frame you should see an ellipse outline the bulb. If you don't then you probably need to run through the [[Color Filter Calibration]] again for your trackers.
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/TrackerSample.jpg)
 
+##Sampling PSMove Locations
+Place the PSMove controller standing upright at sample location #1. You should see a time count down waiting to make sure the controller is stable. Once stable, it will start recording pixel sample for each tracker. When it has successfully recorded all the samples it needs you'll be asked to move the controller on to location #2, and so on until all five locations are sampled.
+
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/SampleLocation.jpg)
+
+##Aligning HMD Tracking Space
+After you're done sampling PSMove locations, if you have an HMD attached you'll be asked to place the HMD at the center of the calibration mat. Line the front of the HMD with the "HMD" line on the mat and make sure its level. NOTE: If you had your HMD sitting on a level surface already, make sure it's not level before you get to this calibration stage or it will start sampling before you are ready.
+
+##Testing the Calibration
+If all went well you should see the camera frustums for each tracking camera you have as well as the tracked PSMove controller position. Hopefully when you hold the PSMove close to your HMD is should be correspondingly close on screen. If things look way off, try re-running the calibration. 
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/TestTracking.jpg)
 
