@@ -1,5 +1,5 @@
 #Magnetometer Calibration
-In order to reliably track the orientation of the controller we need to calibrate the magnetometer (a compass) on the PSMove and record the direction of your local magnetic field. This needs to be done every time you reorient the forward direction of your VR tracking space (which is usually a one-time setup per controller).
+In order to reliably track the orientation of the controller, we need to calibrate the magnetometer (a compass) on the PS Move and record the direction of your local magnetic field. This needs to be done every time you reorient the forward direction of your VR tracking space (which is usually a one-time setup per controller).
 
 1. Launch the `PSMoveConfigTool` and then open the "Controller Settings" > "Calibrate Magnetometer" dialog
 
@@ -13,15 +13,15 @@ In order to reliably track the orientation of the controller we need to calibrat
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Magnetometer/IdentityPose.jpg)
 
-4. Set the controller down vertically on a flat surface facing the forward direction of your VR tracking volume (typically toward your monitor). This will be the reference pose for the controller in your local magnetic field. Note that the pseye isn't actually used in this calibration process.
+4. Set the controller down vertically on a flat surface facing the forward direction of your VR tracking volume (typically towards your monitor). This will be the reference pose for the controller in your local magnetic field. Note that the PS Eye isn't actually used in this step of the calibration process.
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Magnetometer/StabilizationDiagram.png)
 
-5. Once the controller is stable a timer will count down and then sample the magnetometer. If the controller gets bumped the timer will restart.
+5. Once the controller is stable, a timer (approximately one second long) will count down and then sample the magnetometer. If the controller gets bumped, the timer will restart.
 6. Once the sampling is done you can test the orientation calibration.
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Magnetometer/TestOrientation.jpg)
   
-7. The calibration data will be saved into the controller settings file located at `C:\Users\<username>\AppData\Roaming\PSMoveSerive\xx_xx_xx_xx_xx_xx.json` where `xx_xx_xx_xx_xx_xx` is the MAC address of the controller displayed in the controller settings panel.
+7. The calibration data will be saved into the controller settings file located at `C:\Users\<username>\AppData\Roaming\PSMoveService\xx_xx_xx_xx_xx_xx.json` where `xx_xx_xx_xx_xx_xx` is the MAC address of the controller displayed in the controller settings panel.
 
 A typical set of magnetometer calibration values looks something like this (though values vary per controller and your local magnetic field).
 
