@@ -13,7 +13,7 @@ The following sections outline how to setup the PSMoveService for use on Win10 o
 6. [[PSMove Magnetometer Calibration]] 
 7. [[Color Filter Calibration]] 
 8. [[Tracker Pose Calibration]]
-9. [[Steam VR Driver Setup]]
+9. [[Steam VR Setup]]
 
 #Troubleshooting
 [[Troubleshooting-(Windows)]]
