@@ -1,12 +1,12 @@
 #Using The PSMove SteamVR Driver 
 
-##Intall SteamVR
+##Install SteamVR
 It is under "Tools" in everyone's Steam Library. steam://install/250820
 
-##Downloading pre-built binaries
+##Downloading pre-built PSMoveService Binaries
 The easiest way to get started is to use a pre-built binaries from the [Releases](https://github.com/cboulay/PSMoveService/releases) page.
 
-##Building from source
+##Building PSMoveService from source
 If you build the project from source in Win10 using the instructions from [[Building from source]], make sure you build the auto-generated "INSTALL" project in the PSMOVESERVICE.sln. This will generate a `win32/bin` folder with all of the binaries and scripts in it you need to get started.
 
 ##One Time Initial Setup
