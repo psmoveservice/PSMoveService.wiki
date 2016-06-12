@@ -1,17 +1,17 @@
 #Overview
-In order to setup your PSMove tracking space we need to compute the location and orientation of each of the PSMove cameras you have connected. Additionally, if you plan to use the service with an HMD we need to determine where the PSMove tracking space is relative to HMD tracking space. If you have an HMD, make sure it's connected first and you have started SteamVR. 
+In order to set up your PS Move tracking space we need to compute the location and orientation of each of the PS Eye cameras you have connected. Additionally, if you plan to use the service with an HMD we need to determine where the PS Move tracking space is relative to HMD tracking space. If you have an HMD, make sure it's connected first and you have started SteamVR. 
 
 Begin the calibration process by selecting the "Compute Tracker Poses" option in the "Tracker Settings" menu:
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/SelectComputeTrackerPoses.jpg)
 
 #Step 1: Verify your HMD tracking (optional)
-The first screen you are presented in the camera pose tool lets you test that your HMD is tracking as expected. You should see a blue wireframe shape representing the chaperone bounds provided by SteamVR and a model of an HMD (currently it's always an Oculus DK2 model) showing the tracking position and orientation of the HMD. If the HMD doesn't track as expected, make sure you have SteamVR started and restart PSMoveService and then relaunch the PSMoveConfigTool.
+The first screen you are presented in the camera pose tool lets you test that your HMD is tracking as expected. You should see a blue wireframe shape representing the chaperone bounds provided by SteamVR and a model of an HMD (currently it's always an Oculus DK2 model) showing the tracking position and orientation of the HMD. If the HMD doesn't track as expected, make sure you have SteamVR started, restart PSMoveService, and then relaunch the PSMoveConfigTool.
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/VerifyHMDTracking.jpg)
 
 #Step 2: Verify your tracking camera video feeds
-The next screen allows you verify that your PSMove tracking cameras are streaming video properly. Sometimes the camera drivers can get in a bad state the and video feed can start cutting out. Cycle through the camera feeds with "Previous Tracker" and "Next Tracker" buttons (if you have more than one tracker). If one of the video feeds isn't working, go take a look at the [[Troubleshooting-(Windows)]] wiki page.
+The next screen allows you verify that your PS Move tracking cameras are streaming video properly. Sometimes the camera drivers can get in a bad state and the video feed can start cutting out. Cycle through the camera feeds with "Previous Tracker" and "Next Tracker" buttons (if you have more than one tracker). If one of the video feeds isn't working, go take a look at the [[Troubleshooting-(Windows)]] wiki page.
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/VerifyPSMoveTracking.jpg)
 
@@ -21,7 +21,7 @@ There are two techniques for computing camera poses: "HMD Coregistration" and "C
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/SelectPoseEstimation.jpg)
 
 #Step 4a: Coregistration with HMD
-Camera pose estimation by HMD Coregistration involves attaching a psmove controller to your HMD and moving the pair around in front of the tracking cameras. The config tool records the position of the PSMove controller relative to each PSMove tracking camera and the HMD position relative to the HMD tracker. We then compute the transform needed to align the recorded PSMove positions with the recorded HMD positions. This transform is the location and orientation of the PS3EYE camera relative to the HMD tracker.
+Camera pose estimation by HMD Coregistration involves attaching a PS Move controller to your HMD and moving the pair around in front of the tracking cameras. The config tool records the position of the PS Move controller relative to each PS Move tracking camera and the HMD position relative to the HMD tracker. We then compute the transform needed to align the recorded PS Move positions with the recorded HMD positions. This transform is the location and orientation of the PS EYE camera relative to the HMD tracker.
 
 ##Attaching the PSMove to your HMD
 Before you can coregister you need to firmly attach your PSMove to your HMD. If the PSMove slides around much during coregistration you won't get a good alignment transform. If you are careful, it's possible to firmly hold the PSMove on top of the HMD.
