@@ -1,5 +1,9 @@
 Welcome to the PSMoveService wiki!
 
+#Getting a build
+ * [Prebuilt Releases](https://github.com/cboulay/PSMoveService/releases)
+ * [[Building-from-source]]
+
 #Initial Setup
 The following sections outline how to setup the PSMoveService for use on Win10 or OS X.
 
