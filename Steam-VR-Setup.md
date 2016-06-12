@@ -14,7 +14,7 @@ After building, the win32\bin should be a complete binary distribution.  To use 
 4. If you are trying to use the psmove driver without an HMD, you might want to enable driver_null (no HMD) or set "requireHmd": false.
 5. Launch the `PSMoveService.exe`
 
-After starting SteamVR, you should see controllers blinking in the status window.  Inside the HMD you will see any active controllers and any ps3eye cameras.
+After starting SteamVR, you should see controllers blinking in the status window.  Inside the HMD you will see any active controllers and any PS Eye cameras.
 
 You can use "vrcmd" (with no arguments) to see a list of devices to verify things are working.
 use "vrcmd" to verify things are loading:
