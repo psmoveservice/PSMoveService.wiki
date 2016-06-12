@@ -1,20 +1,22 @@
 #How do we compute orientation?
-The PSMove Controller contains a set of sensors collectively referred to an "Inertial Measurement Unit" or "IMU" for short. These data from these sensors is combined together in a process called "Sensor Fusion" to determine how the controller is oriented in space. There are three sensors involved in this process:
+The PS Move Controller contains a set of sensors collectively referred to an "Inertial Measurement Unit" or "IMU" for short. The data from these sensors is combined together in a process called "Sensor Fusion" to determine how the controller is oriented in space. There are three sensors involved in this process:
 
 * Accelerometer - Measures the direction of gravity
 * Magnetometer - Measures the direction of your local magnetic field (basically a 3d compass)
 * Gyroscope - Measures the rate at which the controller is rotating about the controller local X, Y and Z axes.
 
-You could track a controllers orientation just by adding up the deltas from the Gyroscope but there are two problems with this:
+TO DO: IMAGE DEPICTING EACH SENSOR AND THE XYZ ORIENTATION
+
+You could track a controller's orientation just by adding up the deltas from the Gyroscope but there are two problems with this:
 
 1. You need to start from a known orientation
 2. Errors in the gyro readings will accumulate and within a few seconds the orientation will be completely off
 
-Another way to determine orientation is to us a sensor that measures some locally static field pointing in a known direction like Earth's gravity. For example, if you know that your controller is standing upright when your sensor says gravity is pointing down the controller's local Y-Axis and you are currently measuring gravity pointing down the controller's local X-Axis then the controller must be rotated 90 degrees. To measure the direction of gravity the PSMove uses a 3-Axis Accelerometer.
+Another way to determine orientation is to use a sensor that measures some locally static field pointing in a known direction like Earth's gravity. For example, if you know that your controller is standing upright when your sensor says gravity is pointing down, the controller's local Y-Axis and you are currently measuring gravity pointing down the controller's local X-Axis - then the controller must be rotated 90 degrees. To measure the direction of gravity the PS Move uses a 3-Axis Accelerometer.
 
 Measuring the direction of one field allows you to compute two rotation values, typically yaw and pitch. Measuring the direction of two different fields pointing in different directions allows you to compute all 3 rotation values: roll, pitch, and yaw. 
 
-Just as in the single field case, if you measure two independent fields in one known controller pose (i.e. calibrate controller sitting upright) and then compare those to current readings you can compute orientation by determining the rotation you would need to align the calibration readings with the current readings. Using the PSMove's 3-Axis Magnetometer we get the second field direction we need from the Earth's magnetic field.
+Just as in the single field case, if you measure two independent fields in one known controller pose (i.e. calibrate the controller sitting upright) and then compare those to current readings you can compute orientation by determining the rotation you would need to align the calibration readings with the current readings. Using the PS Move's 3-Axis Magnetometer we get the second field direction we need from the Earth's magnetic field.
 
 So then if we can completely compute the orientation from the accelerometer and the magnetometer, why do we care about the gyroscope? The answer is noise and bias. Both the accelerator and magnetometer give much "noisier" readings than the gyroscope does. If you compute orientation from just the accelerometer and the magnetometer you'll get a really jittery looking orientation. 
 
