@@ -7,7 +7,7 @@ In addition to making sure that your PS Move tracking volume is sufficient, you 
 3. Open "Settings" menu
 4. Make sure you're standing in the center of your tracking volume
 5. Put on your HMD
-6. Press the "A" button on an plugged in Xbox controller to recenter
+6. Press the "A" button on a plugged in Xbox controller to recenter
 7. Move around a bit. Hopefully the tracker bounds reasonably encompass your space. If not, adjust the tripod.
 
 ##SteamVR Tracking Volume Setup Steps
