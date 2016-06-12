@@ -4,12 +4,12 @@ There are many different ways to get the PS Eye working on a Windows PC. This is
 
 Driver | Cost | Notes
 --- | --- | ---
-**PS3EYEDriver** | Free | Wraps libusb. Can be a bit flaky. Open source and continues to be upgraded. Supports as many cameras as there is bandwidth for.
+**PS3EYEDriver** | Free | Wraps libusb. Open source and continues to be worked on so sometimes can be flaky. Supports as many cameras as there is bandwidth for. Instructions are below.
 **CL Eye Platform Driver** | $2.99 USD | Exposes the camera as a DirectShow object so can be used easily by this and other software (e.g. Skype, I think, no guarantees). Only supports one camera.
-**CL Eye Platform SDK** | $4.99 USD | Supports multiple cameras. Only works if you use your own (non-redistributable) CLEyeMulticam.dll
-**CL Eye redistributable + registered camera** | $?? USD * n_cameras | I never got this to work for myself so I have no idea.
+**CL Eye Platform SDK** | $4.99 USD | Supports multiple cameras. Only works if you use your own (non-redistributable, developer version) CLEyeMulticam.dll. Replace the dll that comes with PSMoveService with your own.
+**CL Eye redistributable + registered camera** | $?? USD * n_cameras | Apparently, after you register your cameras, the redistributable CLEyeMulticam.dll that we supply works. I don't think I ever correctly registered my camera so I don't know if it actually works.
 
-This service relies on the [PS3EYEDriver wrapper](https://github.com/HipsterSloth/PS3EYEDriver/tree/psmoveservice) around [libusb](http://libusb.info/). For this service to work you will need to use a PS Eye camera and that camera will need to be installed on your system using libusb. Installation steps follow below.
+The instructions below apply to our customized version of the [PS3EYEDriver wrapper](https://github.com/HipsterSloth/PS3EYEDriver/tree/psmoveservice) around [libusb](http://libusb.info/). For this service to work you will need to use a PS Eye camera and that camera will need to be installed on your system using libusb. Installation steps follow below.
 
 #Setup the camera drivers
 ##Pre-Install
