@@ -1,6 +1,9 @@
 Frequently Asked Questions
 
 ##General
+###How can I install this?
+Check out the [wiki](https://github.com/cboulay/PSMoveService/wiki) for detailed setup instructions.
+
 ###How can I help?
 Thanks for offering! The best place to look is the [Issues](https://github.com/cboulay/PSMoveService/issues) page and look for issues labeled "help wanted". Generally any issue is up for grabs, but if it doesn't have a "help wanted" label, post to the issue asking first if it's ok to work on it so that you don't end up colliding with someone else's work. Similarly, if you start work on an issue, post to the issue that you are doing so and take the "help wanted" label off the issue. Feel free to post questions to the issues. Project owners get e-mailed when the issues change.
 
@@ -37,7 +40,7 @@ Long story short: not without a substantial amount of additional work. See discu
 
 ##VR Platforms
 ###Is there a plugin for SteamVR?
-Yes. It's currently under development. I'm hoping to get the first version of it ready soon. Once it's ready I'll add a page to the wiki about how to set it up.
+Yes. Check out the [[Steam-VR-Setup]] setup page on the wiki.
 
 ###Is there a plugin for OSVR?
 No. Perhaps you could help write it? I have a task for it here: https://github.com/cboulay/PSMoveService/issues/44
