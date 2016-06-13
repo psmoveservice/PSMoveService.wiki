@@ -1,1 +1,60 @@
-TODO - Port troubleshooting steps from PSMove-unity5 wiki
+## Controller isn't showing up at all
+1. Make sure the controller is actually turned on (red light at the bottom of the controller is on)
+  - If not, press the PS button. The red light should blink and then go solid
+1. Make sure the video feed is working
+  - Open the "Test Video Feed" option in "Tracker Settings" menu in `PSMoveConfigTool.exe`
+1. Make sure the tracking is stable 
+  - Open the "Test Tracking" option in the "Tracker Settings" menu in `PSMoveConfigTool.exe`
+
+## Controller position is noisy in SteamVR
+1. Verify that the instability is coming from the tracking
+  - Open the "Test Tracking" option in the "Tracker Settings" menu in `PSMoveConfigTool.exe`
+2. Make sure your color filters are appropriate for your current lighting environment
+ - See [[Color-Filter-Calibration]]
+3. If you are next to a window make sure there aren't any bright spots in the video frame.
+
+## PSMoveServices hangs shortly after starting
+Some people have reported issues where `PSMoveService.exe` will start but then out shortly after trying to open the tracking cameras. This typically seems to either be an issue with windows getting confused about which usb driver to use for the camera or there being too many usb devices on a given hub. In one case an XBox 360 controller on the same hub seemed to interfere with the camera.
+
+1. First try moving the PS3Eye to a different USB hub, then try re-running `PSMoveService.exe`
+2. If that doesn't help you night need to clean out old driver/usb port mappings using USBDeview from [NirSoft](http://www.nirsoft.net/utils/usbdeview-x64.zip)
+3. Unplug the PS3Eye camera
+4. Open USBDeview as admininistrator
+5. Sort the devices by the "VendorID" colomn. 
+6. Look for VendorID 1415 (Nam Tai E&E Products Ltd), ProductID 2000 (PS3Eye)
+
+![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Troubleshooting/OldDrivers.jpg)
+
+7. Select all of the VID 1415/PID 2000 entries then right click and select "Uninstall Selected Devices"
+
+![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Troubleshooting/Uninstall.jpg)
+
+8. Close USBDeview and plug the PS3Eye camera back in
+9. Re-open USBDeview, sort by VendorID again and look for the 1415 vendor ID
+
+![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Troubleshooting/AfterCleanup.jpg)
+
+10. There should only be 4 entries now and the service names should be "usbccgp", "WinUSB", and "usbaudio". These are the default Windows drivers.
+11. Open [Zadig](http://zadig.akeo.ie/) usb driver utility
+12. From the options menu launch select "List all devices"
+13. From the device list drop down select "USB Camera-B4.09.24.1 (Interface 0)"
+14. From the driver drop down select "libusb-win32 (v 1.2.6.0)"
+
+![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ZadigInstall.jpg)
+
+15. Click the Install Driver option
+16. There should be a few second delay and then it should say "driver installed successfully"
+17. Go back to USBDeview and look at the "Service Name" entry for "USB Camera-B4.09.24.1 (Interface 0)". It should now say "libusb0" and not "WinUSB".
+
+![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Troubleshooting/Reinstalled.jpg)
+
+18. Finally, try re-running `PSMoveService.exe` and then launching 'PSMoveConfigTool.exe' to test the video feed.
+
+## Controller isn't pairing to PC
+1. If you're having trouble pairing, calibrating, etc., charge the PSMove controller fully (overnight) before attempting again.
+1. Do not use the PSMove controller when connected by USB. This will just confuse the software.
+
+## Controller isn't pairing to PC (Win 10, ASUS USB-BT 400 adapter)
+1. Download the driver for the asus usb-bt 400 directly from their [site](https://www.asus.com/Networking/USBBT400/HelpDesk_Download/) instead to using the driver from their CD
+2. Disable Win 10 Disable Driver Signature Verification/Enforcement 
+3. Temporarily disable any anti-virus to make sure it's not interfering 
