@@ -10,7 +10,10 @@ This page will explain how to build the project from source on either Win10 or O
 
 # Build Dependencies (Windows)
 1. Compiler
-    * Visual Studio 2013 is required by OpenCV 3.0.0 pre-compiled binaries.
+    * Version of visual studio that matches OpenCV and Boost precompiled binaries.
+        * Visual Studio 2013 is required by OpenCV 3.0.0 pre-compiled binaries.
+        * Visual Studio 2015 is required by OpenCV 3.1
+        * Boost 1.61 has binaries for 32/64-bit MSVC from ver 8 (2005) to 14 (2015)
 1. OpenCV
     * I am opting for a system install of opencv instead of project-specific.
     * Download [OpenCV 3.0](http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.0.0/opencv-3.0.0.exe/download)
@@ -21,7 +24,7 @@ This page will explain how to build the project from source on either Win10 or O
     * Install to `C:\` (e.g., resulting in `C:\boost_1_59_0\`)
     * This path will be referred to BOOST_ROOT later
 1. Optional: [CL Eye Driver](https://codelaboratories.com/products/eye/driver/)
-    * Only necessary for Windows 32-bit if not using PS3EYEDriver
+    * Only necessary IF using Windows 32-bit AND NOT using PS3EYEDriver
     * Currently $2.99 USD (paypal or credit card)
     * Platform SDK not necessary
 1. InitialSetup.bat Batch Script
@@ -42,7 +45,7 @@ This page will explain how to build the project from source on either Win10 or O
     * For each combination of Release/Debug * Win32/x64, right-click on libusb-1.0 (static) and Build.
     * Close this Visual Studio Solution.
 1. Optional: SDL2 (Manual Steps)
-    * Optional - Only required if you are building the the configuration client.
+    * Optional - Only required if you are building the configuration client.
     * `cd third_party/SDL2`
     * `mkdir build & cd build`
     * `cmake .. -G "Visual Studio 12 2013" -DDIRECTX=OFF -DDIRECTX=OFF -DSDL_STATIC=ON -DFORCE_STATIC_VCRT=ON -DEXTRA_CFLAGS="-MT -Z7 -DSDL_MAIN_HANDLED -DWIN32 -DNDEBUG -D_CRT_SECURE_NO_WARNINGS -DHAVE_LIBC -D_USE_MATH_DEFINES`
