@@ -6,7 +6,9 @@ Begin the calibration process by selecting the "Compute Tracker Poses" option in
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/SelectComputeTrackerPoses.jpg)
 
 #Step 1: Verify your HMD tracking (optional)
-The first screen you are presented in the camera pose tool lets you test that your HMD is tracking as expected. You should see a blue wireframe shape representing the chaperone bounds provided by SteamVR and a model of an HMD (currently it's always an Oculus DK2 model) showing the tracking position and orientation of the HMD. If the HMD doesn't track as expected, make sure you have SteamVR started, restart PSMoveService, and then relaunch the PSMoveConfigTool.
+The first screen you are presented in the camera pose tool lets you test that your HMD is tracking as expected. You should see a blue wireframe shape representing the chaperone bounds provided by SteamVR and a model of an HMD (currently it's always an Oculus DK2 model) showing the tracking position and orientation of the HMD. You can pan the view by click-dragging with the mouse and zoom with the scroll wheel. Adjust the view until the bounds are in full view.
+
+If the HMD doesn't track as expected, make sure you have SteamVR started, restart PSMoveService, and then relaunch the PSMoveConfigTool.
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/VerifyHMDTracking.jpg)
 
