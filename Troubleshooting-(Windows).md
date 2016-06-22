@@ -50,7 +50,7 @@ Some people have reported issues where `PSMoveService.exe` will start but then o
 
 18. Finally, try re-running `PSMoveService.exe` and then launching 'PSMoveConfigTool.exe' to test the video feed.
 
-## Controller isn't pairing to PC
+## Controller isn't pairing to PC (Win 10, Any bluetooth adapter)
 1. If you're having trouble pairing, calibrating, etc., charge the PSMove controller fully (overnight) before attempting again.
 1. Try pairing them on a PS3, Mac, or Linux. If it won't pair there then the problem is the controllers.
 1. Some bluetooth dongles seem incompatible. I have an ASUS BT-400 that works for me.
