@@ -52,7 +52,8 @@ Some people have reported issues where `PSMoveService.exe` will start but then o
 
 ## Controller isn't pairing to PC
 1. If you're having trouble pairing, calibrating, etc., charge the PSMove controller fully (overnight) before attempting again.
-1. Do not use the PSMove controller when connected by USB. This will just confuse the software.
+1. Try pairing them on a PS3, Mac, or Linux. If it won't pair there then the problem is the controllers.
+1. Some bluetooth dongles seem incompatible. I have an ASUS BT-400 that works for me.
 
 ## Controller isn't pairing to PC (Win 10, ASUS USB-BT 400 adapter)
 1. Download the driver for the asus usb-bt 400 directly from their [site](https://www.asus.com/Networking/USBBT400/HelpDesk_Download/) instead to using the driver from their CD
