@@ -7,6 +7,7 @@
   - Open the "Test Tracking" option in the "Tracker Settings" menu in `PSMoveConfigTool.exe`
 
 ## Controller position is noisy in SteamVR
+NOTE: If you only have one PS3EYE you will get some jitter in the direction away from the camera. This can be addressed by adding a second camera so that the system can triangulate the controller position. If you are having wild jitter in all directions, then follow these steps.
 1. Verify that the instability is coming from the tracking
   - Open the "Test Tracking" option in the "Tracker Settings" menu in `PSMoveConfigTool.exe`
 2. Make sure your color filters are appropriate for your current lighting environment
