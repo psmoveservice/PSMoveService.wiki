@@ -14,13 +14,38 @@ If you haven't registered your OpenVR folder yet, run `SteamVR_InitialSetup.bat`
 
 ##Installing the PSMove SteamVR drivers
 1. Close SteamVR if it's running.
-2. Edit your `C:\Program Files (x86)\Steam\config\steamvr.vrsettings` to enable "activateMultipleDrivers".  This is what allows the psmove driver to co-exist with any HMD.  **Be sure to mind your commas.** Check vrserver.txt log to see if there were parse errors.  Many of the settings are described at https://developer.valvesoftware.com/wiki/SteamVR/steamvr.vrsettings .
-```{
-	...
-	"steamvr" : {
-        "activateMultipleDrivers" : true
-   }
-}```
+2. Edit your `C:\Program Files (x86)\Steam\config\steamvr.vrsettings` to enable "activateMultipleDrivers".  This is what allows the psmove driver to co-exist with any HMD.  **Be sure to mind your commas.** Check vrserver.txt log to see if there were parse errors.  Many of the settings are described at https://developer.valvesoftware.com/wiki/SteamVR/steamvr.vrsettings.
+
+Here is what my steamvr.vrsettings file looks like. You don't need to mirror this, but just make sure the "activateMultipleDrivers" option is in the right place.
+
+```   
+{
+   "camera" : {
+      "enableCamera" : false,
+      "enableCameraForCollisionBounds" : false,
+      "enableCameraForRoomView" : false,
+      "enableCameraInDashboard" : false
+   },
+   "collisionBounds" : {
+      "CollisionBoundsStyle" : 4
+   },
+   "jsonid" : "vrsettings",
+   "keyboard" : {
+      "TutorialCompletions" : 1
+   },
+   "perfcheck" : {
+      "heuristicActive" : true
+   },
+   "steamvr" : {
+      "activateMultipleDrivers" : true,
+      "allowReprojection" : true,
+      "directMode" : true,
+      "directModeEdidPid" : 43521,
+      "directModeEdidVid" : 53794
+   },
+   "version" : "1"
+}
+```
 3. If you are trying to use the psmove driver without an HMD, you might want to enable driver_null (no HMD) or set "requireHmd": false.
 4. Register the driver with the SteamVR runtime via the `SteamVR_ReinstallDriver.bat`.
 5. Launch the `PSMoveService.exe`
