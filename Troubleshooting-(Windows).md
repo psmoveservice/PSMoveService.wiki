@@ -16,6 +16,7 @@
 3. If you are next to a window make sure there aren't any bright spots in the video frame.
 
 ## Cameras aren't showing up using libusb driver
+If you see "libusb: error [winusbx_claim_interface] could not access interface 0: [87] The parameter is incorrect." in the PSMoveService log window try these steps. This typically occurs the very first time you try running the service.
 1. Open [Zadig](http://zadig.akeo.ie/) usb driver utility
 2. From the options menu launch select "List all devices"
 3. From the device list drop down select "USB Camera-B4.09.24.1 (Interface 0)"
