@@ -42,9 +42,13 @@ Download the Zadig usb utility from [here](http://zadig.akeo.ie/). This is anoth
 ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/USBCameraPostInstall.jpg)
 
 ### Testing
-Now that the camera drivers are installed you should be able to launch `win32\bin\PSMoveService.exe`. You should see messages about any attached cameras getting opened in the log window.
+Now that the camera drivers are installed you should be able to run `test_camera.exe` and see a video feed (640x480/60Hz) for each camera you have plugged in (up to 3 cameras max).
 
-The you should launch the `win32\bin\PSMoveConfigTool.exe` and then open the "Tracker Settings" and "Test Video Feed" sub menu. If your camera is set up properly then this should show you the images from the camera at 640x480/60Hz. While you have the video feed up, it's also a good time to grab the move controller and see if the frame encompasses enough of your intended interaction area with the controller.
+If `test_camera.exe` closes immediately, or the video feed is stuck on a solid color, don't panic. This is sadly a common occurrence, especially on a initial setup. It's quite likely that you have to [do some driver shenanigans in zadig](https://github.com/cboulay/PSMoveService/wiki/Troubleshooting-%28Windows%29#cameras-arent-showing-up-using-libusb-driver) to make this work. 
+
+If that worked the first time, please take a moment to celebrate your good fortune. Then launch `PSMoveService.exe`. You should see messages about any attached cameras getting opened in the log window.
+
+Then launch the `PSMoveConfigTool.exe` and open the "Tracker Settings" and "Test Video Feed" sub menu. If your camera is set up properly then this should show you the images from the camera at 640x480/60Hz. While you have the video feed up, it's also a good time to grab the move controller and see if the frame encompasses enough of your intended interaction area with the controller.
 
 Also when the PS Eye camera is recording you should see the red LED turn on. Sometimes this light will get stuck on in the event of an application crash. Most of the time it won't matter, but you can reset the camera simply by unplugging it and then plugging it back in again.
 
