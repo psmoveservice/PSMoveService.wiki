@@ -22,8 +22,11 @@ If you see "libusb: error [winusbx_claim_interface] could not access interface 0
 2. From the options menu launch select "List all devices"
 3. From the device list drop down select "USB Camera-B4.09.24.1 (Interface 0)"
 4. From the driver drop down select "libusbk", NOT "libusb-win32"
-5. Reselect the camera and then install "libusb-win32" overtop of of "libusbk" 
-6. It may hang. If so just restart and then reinstall the libusb-win32 driver. Once I did that it worked perfectly.
+5. Install "libusbk".
+6. Reselect the camera and then select "libusb-win32"
+7. Install "libusb-win32"
+8. It may hang. If so just kill and restart Zadig, then reinstall the libusb-win32 driver. 
+9. Run `test_camera.exe` to see if that fixed the issue.
 
 ## General weird camera behavior (clean camera driver reinstall)
 Some people have reported issues where `PSMoveService.exe` will start but then out shortly after trying to open the tracking cameras. This typically seems to either be an issue with windows getting confused about which usb driver to use for the camera or there being too many usb devices on a given hub. In one case an XBox 360 controller on the same hub seemed to interfere with the camera.
