@@ -23,10 +23,8 @@ This page will explain how to build the project from source on either Win10 or O
     * From [here](https://sourceforge.net/projects/boost/files/boost-binaries/1.59.0_b1/), get boost_1_59_0-msvc-12.0-32.exe and/or -64.exe.
     * Install to `C:\` (e.g., resulting in `C:\boost_1_59_0\`)
     * This path will be referred to BOOST_ROOT later
-1. Optional: [CL Eye Driver](https://codelaboratories.com/products/eye/driver/)
-    * Only necessary IF using Windows 32-bit AND NOT using PS3EYEDriver
-    * Currently $2.99 USD (paypal or credit card)
-    * Platform SDK not necessary
+1. Optional: [CL Eye Driver](https://codelaboratories.com/products/eye/driver/) or [CL Eye SDK](https://codelaboratories.com/products/eye/sdk/)
+    * Please see the table here [[PSEye-Software-Setup-%28Windows%29#overview]] to determine if you need these non-free closed-source drivers.
 1. InitialSetup.bat Batch Script
     * The `InitialSetup.bat` in the root folder will automatically configure and build the dependencies in the thirdparty folder.
     * It will ask you for the root install folders of Boost and OpenCV.
@@ -70,22 +68,20 @@ This page will explain how to build the project from source on either Win10 or O
     * `brew install protobuf --devel`
     * It will likely be necessary to drop the --devel flag after >= 3.0 becomes stable.
 1. Optional: libusb
-    * Only necessary for PS3EYEDriver (required on Mac and Windows 64-bit)
+    * Only necessary for PS3EYEDriver (required on Mac and Windows 64-bit if using Playstation Eye)
     * `cd thirdparty/libusb`
     * `./autogen.sh`
     * `./configure`
     * `./configure` (yes, a second time)
     * `make`
 1. Optional: SDL2
-    * Optional - Only required if you are building the the configuration client.
+    * Optional - Only required if you are building the the configuration tool.
     * `brew install SDL2`
    
 # Generate PSMoveService project files
 
 1. `mkdir build && cd build`
-1. Run cmake
-    * Windows: `cmake .. -G "Visual Studio 12 2013"` OR `GenerateProjectFiles.bat`
-    * Mac: `cmake ..` OR `cmake -G "Xcode" ..`
+1. `cmake ..` OR `cmake -G "Xcode" ..`
 
 # Build PSMoveService
 
