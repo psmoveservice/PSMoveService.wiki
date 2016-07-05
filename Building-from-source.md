@@ -24,7 +24,7 @@ This page will explain how to build the project from source on either Win10 or O
     * Install to `C:\` (e.g., resulting in `C:\boost_1_59_0\`)
     * This path will be referred to BOOST_ROOT later
 1. Optional: [CL Eye Driver](https://codelaboratories.com/products/eye/driver/) or [CL Eye SDK](https://codelaboratories.com/products/eye/sdk/)
-    * Please see the table here [[PSEye-Software-Setup-%28Windows%29#overview]] to determine if you need these non-free closed-source drivers.
+    * Please see the table here [[PSEye-Software-Setup-(Windows)#overview]] to determine if you need these non-free closed-source drivers.
 1. InitialSetup.bat Batch Script
     * The `InitialSetup.bat` in the root folder will automatically configure and build the dependencies in the thirdparty folder.
     * It will ask you for the root install folders of Boost and OpenCV.
