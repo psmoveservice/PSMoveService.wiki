@@ -61,7 +61,7 @@ This page will explain how to build the project from source on either Win10 or O
 1. Manual creation of Visual Studio project files
     * `cd ../../..`
     * `mkdir build && cd build`
-    * `cmake -G "Visual Studio 14 2015" ..`
+    * `cmake -G "Visual Studio 12 2013" ..`
         * See [here] for a list of generators. For each VS generator you can also append ` Win64` if you want a 64-bit build.
     
 # Mac OS
