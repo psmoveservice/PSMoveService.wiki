@@ -8,7 +8,9 @@ This page will explain how to build the project from source on either Win10 or O
 
 `cd PSMoveService`
 
-# Build Dependencies (Windows)
+# Windows
+
+## Prerequisites
 1. Compiler
     * Version of visual studio that matches OpenCV and Boost precompiled binaries.
         * Visual Studio 2013 is required by OpenCV 3.0.0 pre-compiled binaries.
@@ -25,11 +27,17 @@ This page will explain how to build the project from source on either Win10 or O
     * This path will be referred to BOOST_ROOT later
 1. Optional: [CL Eye Driver](https://codelaboratories.com/products/eye/driver/) or [CL Eye SDK](https://codelaboratories.com/products/eye/sdk/)
     * Please see the table here [[PSEye-Software-Setup-(Windows)#overview]] to determine if you need these non-free closed-source drivers.
+
+## Automated setup
+
 1. InitialSetup.bat Batch Script
     * The `InitialSetup.bat` in the root folder will automatically configure and build the dependencies in the thirdparty folder.
     * It will ask you for the root install folders of Boost and OpenCV.
     * After the initial setup phase, if you add source files or other CMake changes you can run `GenerateProjectFiles.bat` to regenerate the PSMoveService solution.
     * If you would rather do initial setup by hand, then proceed to the next step
+
+## Alternative Manual Setup
+
 1. protobuf (Manual Steps)
     * cd to thirdparty\protobuf
     * mkdir vsprojects & cd vsprojects
@@ -50,8 +58,15 @@ This page will explain how to build the project from source on either Win10 or O
     * Open the solution (psmoveapi\external\SDL2\build\SDL2.sln)
     * Change the target to Release (at the top of the VS window).
     * Build the SLD2-static and SDL2main projects (Not the SDL2 project) 
+1. Manual creation of Visual Studio project files
+    * `cd ../../..`
+    * `mkdir build && cd build`
+    * `cmake -G "Visual Studio 14 2015" ..`
+        * See [here] for a list of generators. For each VS generator you can also append ` Win64` if you want a 64-bit build.
     
-# Build Dependencies (OS X)
+# Mac OS
+
+## Prerequisites
 
 1. Compiler
     * Tested with XCode/clang. gcc may work.
@@ -79,7 +94,7 @@ This page will explain how to build the project from source on either Win10 or O
     * Optional - Only required if you are building the the configuration tool.
     * `brew install SDL2`
    
-# Generate PSMoveService project files
+## Generate PSMoveService project files
 
 1. `mkdir build && cd build`
 1. `cmake ..` OR `cmake -G "Xcode" ..`
