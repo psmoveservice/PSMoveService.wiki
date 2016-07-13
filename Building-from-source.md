@@ -28,7 +28,7 @@ This page will explain how to build the project from source on either Win10 or O
 1. Optional: [CL Eye Driver](https://codelaboratories.com/products/eye/driver/) or [CL Eye SDK](https://codelaboratories.com/products/eye/sdk/)
     * Please see the table here [[PSEye-Software-Setup-(Windows)#overview]] to determine if you need these non-free closed-source drivers.
 
-## Automated setup
+## Automated Setup
 
 1. InitialSetup.bat Batch Script
     * The `InitialSetup.bat` in the root folder will automatically configure and build the dependencies in the thirdparty folder.
@@ -97,7 +97,7 @@ This page will explain how to build the project from source on either Win10 or O
 ## Generate PSMoveService project files
 
 1. `mkdir build && cd build`
-1. `cmake ..` OR `cmake -G "Xcode" ..`
+1. `cmake -G "Xcode" ..`
 
 # Build PSMoveService
 
