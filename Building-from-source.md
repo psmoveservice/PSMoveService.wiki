@@ -62,7 +62,7 @@ This page will explain how to build the project from source on either Win10 or O
     * `cd ../../..`
     * `mkdir build && cd build`
     * `cmake -G "Visual Studio 12 2013" ..`
-        * See [here] for a list of generators. For each VS generator you can also append ` Win64` if you want a 64-bit build.
+        * See [here](https://cmake.org/cmake/help/v3.5/manual/cmake-generators.7.html#visual-studio-generators) for a list of generators. For each VS generator you can also append ` Win64` if you want a 64-bit build.
     
 # Mac OS
 
@@ -82,9 +82,8 @@ This page will explain how to build the project from source on either Win10 or O
 1. protobuf
     * `brew install protobuf --devel`
     * It will likely be necessary to drop the --devel flag after >= 3.0 becomes stable.
-1. Optional: libusb
-    * Only necessary for PS3EYEDriver (required on Mac and Windows 64-bit if using Playstation Eye)
-    * I wish I could remember why I wanted to build from source instead of using `brew install libusb`
+1. libusb
+    * Currently I am using brew's libusb (`brew install libusb`), but previously I had to build myself (can't remember why); see below.
     * `cd thirdparty/libusb`
     * `./autogen.sh`
     * `./configure`
@@ -97,7 +96,7 @@ This page will explain how to build the project from source on either Win10 or O
 ## Generate PSMoveService project files
 
 1. `mkdir build && cd build`
-1. `cmake -G "Xcode" ..`
+1. `cmake -G Xcode ..`
 
 # Build PSMoveService
 
