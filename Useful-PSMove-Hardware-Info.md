@@ -6,5 +6,7 @@ Relevant chips on the PSMove:
 * AKM AK8974 three-axis Electronic Compass (MEMS)
 
 Writing custom firmware for the PSMove: http://www.eissq.com/ps3_move/
+
 Putting PSMove into DFU mode: https://code.google.com/archive/p/moveonpc/wikis/HardwareAndFirmware.wiki
+
 DFU utility: http://dfu-util.sourceforge.net/
