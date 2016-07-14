@@ -80,7 +80,7 @@ This page will explain how to build the project from source on either Win10 or O
 1. Boost
     * `brew install boost`
 1. protobuf
-    * `brew install protobuf --devel`
+    * `brew install protobuf --devel` or `sudo port install protobuf3-cpp` if using macports.
     * It will likely be necessary to drop the --devel flag after >= 3.0 becomes stable.
 1. libusb
     * Currently I am using brew's libusb (`brew install libusb`), but previously I had to build myself (can't remember why); see below.
