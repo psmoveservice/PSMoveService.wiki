@@ -42,6 +42,8 @@ http://www.realovirtual.com/foro/topic/4522/emular-razer-hydra-stem-usando-2-psm
 ![DIY DualPlay](https://cloud.githubusercontent.com/assets/4154732/16907686/e6ca4e08-4c9b-11e6-9f85-d7ad24091085.jpg)
 
 
+***
+
 _My DIY_:
 
 I drew a diagram with my own idea, so people could make it at home with things they could have around.
