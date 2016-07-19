@@ -6,7 +6,7 @@ So you can have the buttons and analog sticks from the Navigation Controller and
 
 **Let's start:**
 
-The First Prototype Peripheral that i have know, back in 2012, was made by [Playhouse Entertainment](http://www.playhouseentertainment.com/) http://www.playhouseentertainment.com/
+The First Prototype Peripheral that i have know, back in 2012, was made by [Playhouse Entertainment](http://www.playhouseentertainment.com/).
 
 
 ![DualPlay for PS Move](https://cloud.githubusercontent.com/assets/4154732/16901230/99772532-4c13-11e6-9a05-2c80acc65784.jpg)
