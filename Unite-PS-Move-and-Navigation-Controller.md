@@ -1,0 +1,46 @@
+**Since PS Move Service will soon support the PS Navigation Controller i'm opening this:**
+
+Space reserved for information, accessories and mods to Unite the PS Move and Navigation Controller.
+
+So you can have the buttons and analog sticks from the Navigation Controller and the Sensors of the Move in the same hand.
+
+**Let's start:**
+
+The First Prototype Peripheral that i have know, back in 2012, was made by [Playhouse Entertainment](http://www.playhouseentertainment.com/) http://www.playhouseentertainment.com/
+
+
+![DualPlay for PS Move](https://cloud.githubusercontent.com/assets/4154732/16901230/99772532-4c13-11e6-9a05-2c80acc65784.jpg)
+
+![DualPlay](https://cloud.githubusercontent.com/assets/4154732/16901229/96ef61d0-4c13-11e6-9c11-d11cd49c516d.jpg)
+
+Here is a intro video: https://www.youtube.com/watch?v=hykjEBYzCnE
+
+unfortunately the project faild on [DualPlay Indiegogo](https://www.indiegogo.com/projects/the-dualplay-motion-controller-peripheral-from-playhouse-entertainment-inc?show_todos=true#/)
+
+So i don't know if are they giong to carry on the project and sell it ( I hope so, because now it would be much more usefull)
+
+or if someone get the 3D print project and share we could print it all over the world.
+
+
+**MODS DIY**
+
+The first DIY prototype i saw on internet was on found in a Spanish language forum about VR: 
+
+http://www.realovirtual.com/foro/topic/4522/emular-razer-hydra-stem-usando-2-psmove-2-navigation
+
+![https://cloud.githubusercontent.com/assets/4154732/16907686/e6ca4e08-4c9b-11e6-9f85-d7ad24091085.jpg](PS Move DIY)
+
+
+_My DIY_
+
+I drew a diagram with my own idea, so people could make it at home with things they could have around.
+The basis is to hang the PS Move on the Navigation Controller, with popsicle Sticks ( you can use small pieces of wood, pens, or any material you could joint and turn it into a support)
+
+The project is the simplest possível, the advantage in my opinion is that the Bulb light gets less covered possible.
+
+![https://cloud.githubusercontent.com/assets/4154732/16909583/19b1cd38-4caa-11e6-97b7-006c4498d034.jpg](Andre-GM Project)
+
+Here some tool tricks: TAPE and VELCRO ADHESiVE so you can dock and undock them
+
+![https://cloud.githubusercontent.com/assets/4154732/16910453/142fd6f2-4caf-11e6-9f3d-2642157ef811.jpg](Tape and Velcro)
+
