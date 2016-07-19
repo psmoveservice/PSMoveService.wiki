@@ -40,7 +40,7 @@ The project is the simplest possível, the advantage in my opinion is that the B
 
 ![AndreGM DIY](https://cloud.githubusercontent.com/assets/4154732/16909583/19b1cd38-4caa-11e6-97b7-006c4498d034.jpg)
 
-Here some tool tricks: TAPE and VELCRO adhesive so you can dock and undock them
+Here some tool tricks: TAPE and VELCRO adhesive so you can dock and undock them.
 
 ![Tape and Velcro](https://cloud.githubusercontent.com/assets/4154732/16910453/142fd6f2-4caf-11e6-9f3d-2642157ef811.jpg)
 
