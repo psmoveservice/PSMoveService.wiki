@@ -17,9 +17,9 @@ Here is a intro video: https://www.youtube.com/watch?v=hykjEBYzCnE
 
 unfortunately the project faild on [DualPlay Indiegogo](https://www.indiegogo.com/projects/the-dualplay-motion-controller-peripheral-from-playhouse-entertainment-inc?show_todos=true#/)
 
-So i don't know if are they giong to carry on the project and sell it ( I hope so, because now it would be much more usefull)
+So i don't know if are they giong to carry on the project and sell it. ( I hope so, because now it would be much more usefull than it was in 2012).
 
-or if someone get the 3D print project and share we could print it all over the world.
+If someone get the 3D print project and share we could print it all over the world.
 
 
 **MODS DIY**
