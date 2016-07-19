@@ -28,7 +28,7 @@ The first DIY prototype i saw on internet was on found in a Spanish language for
 
 http://www.realovirtual.com/foro/topic/4522/emular-razer-hydra-stem-usando-2-psmove-2-navigation
 
-![https://cloud.githubusercontent.com/assets/4154732/16907686/e6ca4e08-4c9b-11e6-9f85-d7ad24091085.jpg](PS Move DIY)
+![DIY DualPlay](https://cloud.githubusercontent.com/assets/4154732/16907686/e6ca4e08-4c9b-11e6-9f85-d7ad24091085.jpg)
 
 
 _My DIY_
@@ -38,9 +38,9 @@ The basis is to hang the PS Move on the Navigation Controller, with popsicle Sti
 
 The project is the simplest possível, the advantage in my opinion is that the Bulb light gets less covered possible.
 
-![https://cloud.githubusercontent.com/assets/4154732/16909583/19b1cd38-4caa-11e6-97b7-006c4498d034.jpg](Andre-GM Project)
+![AndreGM DIY](https://cloud.githubusercontent.com/assets/4154732/16909583/19b1cd38-4caa-11e6-97b7-006c4498d034.jpg)
 
 Here some tool tricks: TAPE and VELCRO ADHESiVE so you can dock and undock them
 
-![https://cloud.githubusercontent.com/assets/4154732/16910453/142fd6f2-4caf-11e6-9f3d-2642157ef811.jpg](Tape and Velcro)
+![Tape and Velcro](https://cloud.githubusercontent.com/assets/4154732/16910453/142fd6f2-4caf-11e6-9f3d-2642157ef811.jpg)
 
