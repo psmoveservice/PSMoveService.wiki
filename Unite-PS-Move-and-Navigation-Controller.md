@@ -4,6 +4,9 @@ Space reserved for information, accessories and mods to Unite the PS Move and Na
 
 So you can have the buttons and analog sticks from the Navigation Controller and the Sensors of the Move in the same hand.
 
+
+***
+
 **Let's start:**
 
 The First Prototype Peripheral that i have know, back in 2012, was made by [Playhouse Entertainment](http://www.playhouseentertainment.com/).
