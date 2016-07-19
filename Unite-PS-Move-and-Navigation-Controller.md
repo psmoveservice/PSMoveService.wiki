@@ -1,3 +1,6 @@
+
+***
+
 **Since PS Move Service will soon support the PS Navigation Controller i'm opening this:**
 
 Space reserved for information, accessories and mods to Unite the PS Move and Navigation Controller.
@@ -25,6 +28,8 @@ So i don't know if are they giong to carry on the project and sell it. ( I hope 
 If someone get the 3D print project and share we could print it all over the world.
 
 
+
+***
 
 **MODS DIY**
 
