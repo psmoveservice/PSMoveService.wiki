@@ -22,7 +22,10 @@ So i don't know if are they giong to carry on the project and sell it. ( I hope 
 If someone get the 3D print project and share we could print it all over the world.
 
 
+
 **MODS DIY**
+
+
 
 The first DIY prototype i saw on internet was on found in a Spanish language forum about VR: 
 
