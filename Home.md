@@ -7,7 +7,7 @@ Welcome to the PSMoveService wiki!
 #Initial Setup Video
 YouTuber [VirtuallyChris](https://www.youtube.com/channel/UCeHc0xNYWSSoS1aBZ_xmDbw) has put together this really excellent setup video:
 
-![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/setup_video_image.png)
+[<img src="https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/setup_video_image.png">](https://www.youtube.com/watch?v=XiLYa1EZL04)
 
 https://www.youtube.com/watch?v=XiLYa1EZL04
 
