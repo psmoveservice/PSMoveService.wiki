@@ -11,6 +11,8 @@ This page will explain how to build the project from source on either Win10 or O
 # Windows
 
 ## Prerequisites
+1. [CMake](https://cmake.org/download/)
+    * 3.6.1 works as of this writing.
 1. Compiler
     * Version of visual studio that matches OpenCV and Boost precompiled binaries.
         * Visual Studio 2013 is required by OpenCV 3.0.0 pre-compiled binaries.
