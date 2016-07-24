@@ -62,3 +62,7 @@ Here some tool tricks: TAPE and VELCRO adhesive so you can dock and undock them.
 ![AndreGM PRo](https://cloud.githubusercontent.com/assets/4154732/16952816/3c0e07dc-4da1-11e6-9113-6fa324d72b30.jpg)
 
 it works ! https://www.youtube.com/watch?v=1IJ9b5QJp24
+
+
+
+http://www.instructables.com/id/Sony-Move-4-PC-THINGY/
