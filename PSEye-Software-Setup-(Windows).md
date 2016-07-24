@@ -23,7 +23,7 @@ Download UsbDeview from [Nirsoft.net](http://www.nirsoft.net/utils/usbdeview-x64
 ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/USBCameraPreInstall.jpg)
 
 ## Installing the libusb drivers
-Download the Zadig usb utility from [here](http://zadig.akeo.ie/). This is another handy usb utility for installing custom usb drivers. In our case we're going to use it to install the libusb driver over the top of the default Windows driver for the PS Eye camera. Once downloaded, Launch `zadig_2.1.2.exe`. 
+Download the Zadig usb utility from [here](http://zadig.akeo.ie/). This is another handy usb utility for installing custom usb drivers. In our case we're going to use it to install the libusb driver over the top of the default Windows driver for the PS Eye camera. Once downloaded, Launch `zadig_2.2.exe`. 
 
 1. From the options menu launch select "List all devices"
 2. From the device list drop down select "USB Camera-B4.09.24.1 (Interface 0)"
