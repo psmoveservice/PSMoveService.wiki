@@ -159,5 +159,5 @@ Tested with Ubuntu 16.04 AMD64
 
 1. `cd ~/PSMoveService
 1. `mkdir build && cd build`
-1. `cmake ..`
+1. `cmake -DOpenCV_DIR=/usr/local ..`
 1. `make ..`
