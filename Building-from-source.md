@@ -143,10 +143,11 @@ Tested with Ubuntu 16.04 AMD64
 1. Boost
     * `sudo apt-get install libboost-all-dev` (this gets 1.58 at the time of this writing)
 1. Protobuf (Directions culled from [here](https://github.com/google/protobuf/blob/master/src/README.md))
-    * `wget -O ~/protobuf.tar.gz "https://github.com/google/protobuf/releases/download/v3.0.0-beta-4/protobuf-cpp-3.0.0-beta-4.tar.gz"`
-    * `cd ~/`
-    * `tar xvzf protobuf.tar.gz`
-    * `cd protobuf-3.0.0-beta-4`
+    * `cd ~`
+    * `git clone --branch v3.0.0-beta-4 https://github.com/google/protobuf.git`
+    * `cd protobuf`
+    * TODO: Set -fPIC flag somewhere
+    * `./autogen.sh`
     * `./configure`
     * `make`
     * `make check`
