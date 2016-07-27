@@ -142,7 +142,7 @@ Tested with Ubuntu 16.04 AMD64
             * `sudo apt-get update`
 1. Boost
     * apt-get didn't work for me because the supplied static libs were not compiled with -fPIC
-        * `sudo apt-get install libboost-all-dev` (this gets 1.58 at the time of this writing)
+        * If it would work, we'd use this: `sudo apt-get install libboost-all-dev` (this gets 1.58 at the time of this writing)
     * Manual way...
         * `wget -O ~/boost.tar.bz2 "http://downloads.sourceforge.net/project/boost/boost/1.61.0/boost_1_61_0.tar.bz2"`
         * `tar xvfj boost.tar.bz2`
@@ -167,5 +167,5 @@ Tested with Ubuntu 16.04 AMD64
 
 1. `cd ~/PSMoveService
 1. `mkdir build && cd build`
-1. `cmake -DOpenCV_DIR=/usr/local ..`
+1. `cmake -DBOOST_ROOT=/usr/local ..`
 1. `make ..`
