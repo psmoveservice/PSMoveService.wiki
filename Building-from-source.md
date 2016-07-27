@@ -2,7 +2,7 @@
 This page will explain how to build the project from source on either Win10 or OS X. If all you want to do is run the service without modifications, you might instead consider downloading pre-built binaries from the [Release](https://github.com/cboulay/PSMoveService/releases) page.
 
 # Downloading the source
-**Don't download the source from the green "Clone or download" button!** The zip provided only contains the source from the `/src` folder and not the submodules in `/thirdparty`. This is a known issue with GitHub (we don't provided the zip file that this button generates). If you don't have a github client installed, get it from: https://desktop.github.com/
+**Don't download the source from the green "Clone or download" button!** The zip provided only contains the source from the `/src` folder and not the submodules in `/thirdparty`. This is a known issue with GitHub (we don't provide the zip file that this button generates). If you don't have a github client installed, get it from: https://desktop.github.com/
 
 `git clone --recursive https://github.com/cboulay/PSMoveService.git`
 
@@ -65,6 +65,12 @@ This page will explain how to build the project from source on either Win10 or O
     * `mkdir build && cd build`
     * `cmake -G "Visual Studio 12 2013" ..`
         * See [here](https://cmake.org/cmake/help/v3.5/manual/cmake-generators.7.html#visual-studio-generators) for a list of generators. For each VS generator you can also append ` Win64` if you want a 64-bit build.
+
+## Build
+
+1. Open <path_to_repo>\build\PSMoveService.sln
+1. Change to "Release" configuration
+1. Rt-click on the project and build
     
 # Mac OS
 
@@ -100,16 +106,10 @@ This page will explain how to build the project from source on either Win10 or O
 1. `mkdir build && cd build`
 1. `cmake -G Xcode ..`
 
-# Build PSMoveService
-
-### Windows
-
-1. Open <path_to_repo>\build\PSMoveService.sln
-1. Change to "Release" configuration
-1. Rt-click on the project and build
-
-### OS X (Xcode)
+## Build PSMoveService
 
 1. Launch Xcode
 1. Open <path_to_repo>\build\PSMoveService.xcodeproj
 1. Go to "Product" > "Build" or hit <Command>-B
+
+# Linux
