@@ -119,3 +119,34 @@ This page will explain how to build the project from source on either Win10 or O
 1. Go to "Product" > "Build" or hit <Command>-B
 
 ## <a name="Linux">Linux</a>
+
+### Prerequisites
+
+1. Build tools
+    * `sudo apt-get install build-essential cmake git checkinstall autoconf automake libtool`
+1. OpenCV 3.1
+    * `sudo apt-get install libopencv-dev libgtk-3-dev libdc1394-22 libdc1394-22-dev libjpeg-dev libpng12-dev libtiff5-dev libavcodec-dev libavformat-dev libswscale-dev libxine2-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libv4l-dev libtbb-dev qtbase5-dev libfaac-dev libmp3lame-dev libopencore-amrnb-dev libopencore-amrwb-dev libtheora-dev libvorbis-dev libxvidcore-dev x264 v4l-utils unzip`
+    * <change to a directory where you can download opencv>
+    * `git clone --branch 3.1.0 https://github.com/opencv/opencv.git`
+    * `mkdir opencv/build && cd opencv/build`
+    * `cmake -DCMAKE_INSTALL_PREFIX=/usr/local -DBUILD_SHARED_LIBS=OFF -DBUILD_PERF_TESTS=OFF -DBUILD_TESTS=OFF -DBUILD_DOCS=OFF  -DBUILD_opencv_apps=OFF -DBUILD_opencv_calib3d=ON -DBUILD_opencv_flann=ON -DBUILD_opencv_features2d=ON -DBUILD_opencv_objdetect=OFF -DBUILD_opencv_photo=OFF -DBUILD_opencv_ts=OFF -DBUILD_opencv_ml=OFF -DBUILD_opencv_video=OFF -DBUILD_opencv_java=OFF -DWITH_OPENEXR=OFF -DWITH_FFMPEG=OFF -DWITH_JASPER=OFF -DWITH_TIFF=OFF -DBUILD_opencv_python2=OFF -DBUILD_opencv_python3=OFF ..`
+    * `make`
+    * `sudo checkinstall`
+        * Alternatively:
+            * `sudo make install`
+            * `sudo /bin/bash -c 'echo "/usr/local/lib" > /etc/ld.so.conf.d/opencv.conf'`
+            * `sudo ldconfig`
+            * `sudo apt-get update`
+1. Boost
+    * `sudo apt-get install libboost-dev` (this gets 1.58 at the time of this writing)
+1. Protobuf (Directions culled from [here](https://github.com/google/protobuf/blob/master/src/README.md))
+    * `wget -O ~/protobuf.tar.gz "https://github.com/google/protobuf/releases/download/v3.0.0-beta-4/protobuf-cpp-3.0.0-beta-4.tar.gz"`
+    * `cd ~/`
+    * `tar xvzf protobuf.tar.gz`
+    * `cd protobuf-3.0.0-beta-4`
+    * `./configure`
+    * `make`
+    * `make check`
+    * `sudo make install`
+    * `sudo ldconfig` to refresh shared library cache.
+1. SDL2
