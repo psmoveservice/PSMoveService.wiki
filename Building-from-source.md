@@ -11,11 +11,12 @@ This page will explain how to build the project from source on either Win10 or O
 # Prerequisites and Build
 
 This section is divided up per operating system.
+
     * [Windows](#Windows)
     * [Mac OS](#MacOS)
     * [Linux](#Linux)
 
-#Windows
+# <a name="Windows">Windows</a>
 
 ## Prerequisites
 1. [CMake](https://cmake.org/download/)
@@ -79,7 +80,7 @@ This section is divided up per operating system.
 1. Change to "Release" configuration
 1. Rt-click on the project and build
     
-#Mac-OS
+# <a name="Mac-OS">Mac OS</a>
 
 ## Prerequisites
 
@@ -119,4 +120,4 @@ This section is divided up per operating system.
 1. Open <path_to_repo>\build\PSMoveService.xcodeproj
 1. Go to "Product" > "Build" or hit <Command>-B
 
-#Linux
+# <a name="Linux">Linux</a>
