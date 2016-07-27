@@ -141,7 +141,14 @@ Tested with Ubuntu 16.04 AMD64
             * `sudo ldconfig`
             * `sudo apt-get update`
 1. Boost
-    * `sudo apt-get install libboost-all-dev` (this gets 1.58 at the time of this writing)
+    * apt-get didn't work for me because the supplied static libs were not compiled with -fPIC
+        * `sudo apt-get install libboost-all-dev` (this gets 1.58 at the time of this writing)
+    * Manual way...
+        * `wget -O ~/boost.tar.bz2 "http://downloads.sourceforge.net/project/boost/boost/1.61.0/boost_1_61_0.tar.bz2"`
+        * `tar xvfj boost.tar.bz2`
+        * `cd boost_1_61_0`
+        * `./bootstrap.sh CXXFLAGS=-fPIC`
+        * `sudo ./b2`
 1. Protobuf (Directions culled from [here](https://github.com/google/protobuf/blob/master/src/README.md))
     * `cd ~`
     * `git clone --branch v3.0.0-beta-4 https://github.com/google/protobuf.git`
