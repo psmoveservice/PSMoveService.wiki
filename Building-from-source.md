@@ -146,9 +146,8 @@ Tested with Ubuntu 16.04 AMD64
     * `cd ~`
     * `git clone --branch v3.0.0-beta-4 https://github.com/google/protobuf.git`
     * `cd protobuf`
-    * TODO: Set -fPIC flag somewhere
     * `./autogen.sh`
-    * `./configure`
+    * `./configure --enable-shared --with-pic`
     * `make`
     * `make check`
     * `sudo make install`
