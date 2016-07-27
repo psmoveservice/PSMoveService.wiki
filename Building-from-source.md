@@ -10,13 +10,13 @@ This page will explain how to build the project from source on either Win10 or O
 
 # Prerequisites and Build
 
-[Windows](#windows)
-[Mac OS](#MacOS)
-[Linux](#Linux)
+* [Windows](#windows)
+* [Mac OS](#MacOS)
+* [Linux](#Linux)
 
-# <a name="Windows">Windows</a>
+## <a name="Windows">Windows</a>
 
-## Prerequisites
+### Prerequisites
 1. [CMake](https://cmake.org/download/)
     * 3.6.1 works as of this writing.
 1. Compiler
@@ -36,7 +36,7 @@ This page will explain how to build the project from source on either Win10 or O
 1. Optional: [CL Eye Driver](https://codelaboratories.com/products/eye/driver/) or [CL Eye SDK](https://codelaboratories.com/products/eye/sdk/)
     * Please see the table here [[PSEye-Software-Setup-(Windows)#overview]] to determine if you need these non-free closed-source drivers.
 
-## Automated Setup
+### Automated Setup
 
 1. InitialSetup.bat Batch Script
     * The `InitialSetup.bat` in the root folder will automatically configure and build the dependencies in the thirdparty folder.
@@ -44,7 +44,7 @@ This page will explain how to build the project from source on either Win10 or O
     * After the initial setup phase, if you add source files or other CMake changes you can run `GenerateProjectFiles.bat` to regenerate the PSMoveService solution.
     * If you would rather do initial setup by hand, then proceed to the next step
 
-## Alternative Manual Setup
+### Alternative Manual Setup
 
 1. protobuf (Manual Steps)
     * cd to thirdparty\protobuf
@@ -72,15 +72,15 @@ This page will explain how to build the project from source on either Win10 or O
     * `cmake -G "Visual Studio 12 2013" ..`
         * See [here](https://cmake.org/cmake/help/v3.5/manual/cmake-generators.7.html#visual-studio-generators) for a list of generators. For each VS generator you can also append ` Win64` if you want a 64-bit build.
 
-## Build
+### Build
 
 1. Open <path_to_repo>\build\PSMoveService.sln
 1. Change to "Release" configuration
 1. Rt-click on the project and build
     
-# <a name="Mac-OS">Mac OS</a>
+## <a name="Mac-OS">Mac OS</a>
 
-## Prerequisites
+### Prerequisites
 
 1. Compiler
     * Tested with XCode/clang. gcc may work.
@@ -107,15 +107,15 @@ This page will explain how to build the project from source on either Win10 or O
     * Optional - Only required if you are building the the configuration tool.
     * `brew install SDL2`
    
-## Generate PSMoveService project files
+### Generate PSMoveService project files
 
 1. `mkdir build && cd build`
 1. `cmake -G Xcode ..`
 
-## Build PSMoveService
+### Build PSMoveService
 
 1. Launch Xcode
 1. Open <path_to_repo>\build\PSMoveService.xcodeproj
 1. Go to "Product" > "Build" or hit <Command>-B
 
-# <a name="Linux">Linux</a>
+## <a name="Linux">Linux</a>
