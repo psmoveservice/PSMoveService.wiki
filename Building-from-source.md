@@ -149,6 +149,7 @@ Tested with Ubuntu 16.04 AMD64
         * `cd boost_1_61_0`
         * `./bootstrap.sh CXXFLAGS=-fPIC`
         * `sudo ./b2`
+        * `sudo ./b2 install`
 1. Protobuf (Directions culled from [here](https://github.com/google/protobuf/blob/master/src/README.md))
     * `cd ~`
     * `git clone --branch v3.0.0-beta-4 https://github.com/google/protobuf.git`
