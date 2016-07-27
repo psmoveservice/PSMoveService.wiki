@@ -107,7 +107,7 @@ This page will explain how to build the project from source on either Win10 or O
     * Optional - Only required if you are building the the configuration tool.
     * `brew install SDL2`
    
-### Generate PSMoveService project files
+### Generate PSMoveService Xcode project files
 
 1. `mkdir build && cd build`
 1. `cmake -G Xcode ..`
@@ -124,7 +124,7 @@ This page will explain how to build the project from source on either Win10 or O
 
 1. Build tools
     * `sudo apt-get install build-essential cmake git checkinstall autoconf automake libtool`
-1. OpenCV 3.1
+1. OpenCV 3.1 (Directions culled from [here](https://github.com/BVLC/caffe/wiki/Ubuntu-16.04-or-15.10-OpenCV-3.1-Installation-Guide))
     * `sudo apt-get install libopencv-dev libgtk-3-dev libdc1394-22 libdc1394-22-dev libjpeg-dev libpng12-dev libtiff5-dev libavcodec-dev libavformat-dev libswscale-dev libxine2-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libv4l-dev libtbb-dev qtbase5-dev libfaac-dev libmp3lame-dev libopencore-amrnb-dev libopencore-amrwb-dev libtheora-dev libvorbis-dev libxvidcore-dev x264 v4l-utils unzip`
     * <change to a directory where you can download opencv>
     * `git clone --branch 3.1.0 https://github.com/opencv/opencv.git`
@@ -151,3 +151,7 @@ This page will explain how to build the project from source on either Win10 or O
     * `sudo ldconfig` to refresh shared library cache.
 1. SDL2
     * `sudo apt-get install libsdl2-dev`
+
+### Generate project files
+
+1. `mkdir PSMoveService/build && cd PSMoveService/build`
