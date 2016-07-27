@@ -150,3 +150,4 @@ This page will explain how to build the project from source on either Win10 or O
     * `sudo make install`
     * `sudo ldconfig` to refresh shared library cache.
 1. SDL2
+    * `sudo apt-get install libsdl2-dev`
