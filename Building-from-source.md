@@ -10,9 +10,9 @@ This page will explain how to build the project from source on either Win10 or O
 
 # Prerequisites and Build
 
-    * [Windows](#Windows)
-    * [Mac OS](#MacOS)
-    * [Linux](#Linux)
+[Windows](#windows)
+[Mac OS](#MacOS)
+[Linux](#Linux)
 
 # <a name="Windows">Windows</a>
 
