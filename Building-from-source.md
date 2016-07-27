@@ -10,8 +10,6 @@ This page will explain how to build the project from source on either Win10 or O
 
 # Prerequisites and Build
 
-This section is divided up per operating system.
-
     * [Windows](#Windows)
     * [Mac OS](#MacOS)
     * [Linux](#Linux)
