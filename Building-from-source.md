@@ -140,7 +140,7 @@ Tested with Ubuntu 16.04 AMD64
             * `sudo ldconfig`
             * `sudo apt-get update`
 1. Boost
-    * `sudo apt-get install libboost-dev` (this gets 1.58 at the time of this writing)
+    * `sudo apt-get install libboost-all-dev` (this gets 1.58 at the time of this writing)
 1. Protobuf (Directions culled from [here](https://github.com/google/protobuf/blob/master/src/README.md))
     * `wget -O ~/protobuf.tar.gz "https://github.com/google/protobuf/releases/download/v3.0.0-beta-4/protobuf-cpp-3.0.0-beta-4.tar.gz"`
     * `cd ~/`
