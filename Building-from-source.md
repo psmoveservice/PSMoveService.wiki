@@ -76,7 +76,7 @@ Before you get started, think about whether you want to build for 32-bit or 64-b
 1. Create Visual Studio project files
     * `cd ../../..`
     * `mkdir build && cd build`
-    * `cmake -G "Visual Studio 14 2015 Win64" -DOpenCV_Dir="C:\OpenCV-3.1.0" -DBOOST_ROOT="C:\local\boost_1_61_0" ..`
+    * `cmake -G "Visual Studio 14 2015 Win64" -DOpenCV_DIR="C:\OpenCV-3.1.0\build" -DBOOST_ROOT="C:\local\boost_1_61_0" -DBOOST_LIBRARYDIR="C:\local\boost_1_61_0\lib64-msvc-14.0" ..`
 
 ### Build
 
