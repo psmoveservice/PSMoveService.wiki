@@ -61,7 +61,7 @@ This page will explain how to build the project from source on either Win10 or O
         * `copy Release\*.* x64\Release`
 1. libusb
     * Only necessary for PS3EYEDriver (Required in Mac and in Windows if using 64-bit PSMoveService)
-    * Open PSMoveService\thirdparty\libusb\msvc\libusb_2013.sln
+    * Open PSMoveService\thirdparty\libusb\msvc\libusb_2015.sln
     * For each combination of Release/Debug * Win32/x64, right-click on libusb-1.0 (static) and Build.
     * Close this Visual Studio Solution.
 1. SDL2
