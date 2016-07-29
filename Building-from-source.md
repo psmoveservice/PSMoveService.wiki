@@ -51,10 +51,14 @@ This page will explain how to build the project from source on either Win10 or O
     * cd to thirdparty\protobuf
     * mkdir vsprojects & cd vsprojects
     * cmake -G "Visual Studio 14 2015" -Dprotobuf_DEBUG_POSTFIX="" -Dprotobuf_BUILD_TESTS=OFF ../cmake
-        * Add Win64 to the generator if building 64-bit PSMoveService.
+        * For 64-bit PSMoveService:
+            * Add Win64 to the generator
     * Open PSMoveService\thirdparty\protobuf\vsprojects\protobuf.sln
     * Select Release|Win32 and Build > Rebuild Solution
     * Select Debug|Win32 and Build > Rebuild Solution
+    * For 64-bit PSMoveService:
+        * `copy Debug\*.* x64\Debug`
+        * `copy Release\*.* x64\Release`
 1. libusb
     * Only necessary for PS3EYEDriver (Required in Mac and in Windows if using 64-bit PSMoveService)
     * Open PSMoveService\thirdparty\libusb\msvc\libusb_2013.sln
