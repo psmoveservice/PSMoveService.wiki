@@ -71,7 +71,7 @@ This page will explain how to build the project from source on either Win10 or O
 1. Create Visual Studio project files
     * `cd ../../..`
     * `mkdir build && cd build`
-    * `cmake -G "Visual Studio 14 2015" ..`
+    * `cmake -G "Visual Studio 14 2015 Win64" -DOpenCV_Dir="C:\OpenCV-3.1.0" -DBOOST_ROOT="C:\local\boost_1_61_0" ..`
         * See [here](https://cmake.org/cmake/help/v3.5/manual/cmake-generators.7.html#visual-studio-generators) for a list of generators. For each VS generator you can also append ` Win64` if you want a 64-bit build.
 
 ### Build
