@@ -47,30 +47,31 @@ This page will explain how to build the project from source on either Win10 or O
 
 ### Alternative Manual Setup
 
-1. protobuf (Manual Steps)
+1. protobuf
     * cd to thirdparty\protobuf
     * mkdir vsprojects & cd vsprojects
-    * cmake -G "Visual Studio 14 2015 Win64" -Dprotobuf_DEBUG_POSTFIX="" -Dprotobuf_BUILD_TESTS=OFF ../cmake
+    * cmake -G "Visual Studio 14 2015" -Dprotobuf_DEBUG_POSTFIX="" -Dprotobuf_BUILD_TESTS=OFF ../cmake
+        * Add Win64 to the generator if building 64-bit PSMoveService.
     * Open PSMoveService\thirdparty\protobuf\vsprojects\protobuf.sln
     * Select Release|Win32 and Build > Rebuild Solution
     * Select Debug|Win32 and Build > Rebuild Solution
-1. Optional: libusb (Manual Steps)
-    * Only necessary for PS3EYEDriver (required on Mac and Windows 64-bit)
+1. libusb
+    * Only necessary for PS3EYEDriver (Required in Mac and in Windows if using 64-bit PSMoveService)
     * Open PSMoveService\thirdparty\libusb\msvc\libusb_2013.sln
     * For each combination of Release/Debug * Win32/x64, right-click on libusb-1.0 (static) and Build.
     * Close this Visual Studio Solution.
-1. Optional: SDL2 (Manual Steps)
-    * Optional - Only required if you are building the configuration client.
+1. SDL2
+    * Optional - Only required if you are building the configuration client. Highly recommended.
     * `cd third_party/SDL2`
     * `mkdir build & cd build`
     * `cmake .. -G "Visual Studio 14 2015 Win64" -DDIRECTX=OFF -DDIRECTX=OFF -DSDL_STATIC=ON -DFORCE_STATIC_VCRT=ON -DEXTRA_CFLAGS="-MT -Z7 -DSDL_MAIN_HANDLED -DWIN32 -DNDEBUG -D_CRT_SECURE_NO_WARNINGS -DHAVE_LIBC -D_USE_MATH_DEFINES`
-    * Open the solution (psmoveapi\external\SDL2\build\SDL2.sln)
-    * Change the target to Release (at the top of the VS window).
-    * Build the SLD2-static and SDL2main projects (Not the SDL2 project) 
-1. Manual creation of Visual Studio project files
+    * Open the solution (PSMoveService\thirdparty\SDL2\build\SDL2.sln)
+    * For each Release/Debug target
+        * Build the SLD2-static and SDL2main projects (Not the SDL2 project) 
+1. Create Visual Studio project files
     * `cd ../../..`
     * `mkdir build && cd build`
-    * `cmake -G "Visual Studio 14 2015 Win64" ..`
+    * `cmake -G "Visual Studio 14 2015" ..`
         * See [here](https://cmake.org/cmake/help/v3.5/manual/cmake-generators.7.html#visual-studio-generators) for a list of generators. For each VS generator you can also append ` Win64` if you want a 64-bit build.
 
 ### Build
