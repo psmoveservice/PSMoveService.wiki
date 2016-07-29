@@ -16,6 +16,8 @@ This page will explain how to build the project from source on either Win10 or O
 
 ## <a name="Windows">Windows</a>
 
+Before you get started, think about whether you want to build for 32-bit or 64-bit architecture. SteamVR is 64-bit by default, so if you plan to use the openvr plugin then at least PSMoveClient should be 64-bit. The non-free closed-source CL Eye drivers only work on 32-bit; if you plan to use that then you should build PSMoveService for 32-bit. The below instructions are for 64-bit in MSVC 2015 but can be adapted to 32-bit and other versions of Visual Studio at the appropriate steps. For the majority of steps, the only difference is in choosing the correct [CMake generator](https://cmake.org/cmake/help/v3.5/manual/cmake-generators.7.html#visual-studio-generators).
+
 ### Prerequisites
 1. [CMake](https://cmake.org/download/)
     * 3.6.1 works as of this writing.
@@ -39,8 +41,8 @@ This page will explain how to build the project from source on either Win10 or O
 
 ### Automated Setup
 
-1. InitialSetup.bat Batch Script
-    * The `InitialSetup.bat` in the root folder will automatically configure and build the dependencies in the thirdparty folder.
+1. InitialSetup_X64.bat or InitialSetup_Win32.bat Batch Script
+    * The `InitialSetup_X64.bat` in the root folder will automatically configure and build the dependencies in the thirdparty folder.
     * It will ask you for the root install folders of Boost and OpenCV.
     * After the initial setup phase, if you add source files or other CMake changes you can run `GenerateProjectFiles.bat` to regenerate the PSMoveService solution.
     * If you would rather do initial setup by hand, then proceed to the next step
@@ -50,12 +52,11 @@ This page will explain how to build the project from source on either Win10 or O
 1. protobuf
     * cd to thirdparty\protobuf
     * mkdir vsprojects & cd vsprojects
-    * cmake -G "Visual Studio 14 2015" -Dprotobuf_DEBUG_POSTFIX="" -Dprotobuf_BUILD_TESTS=OFF ../cmake
-        * For 64-bit PSMoveService:
-            * Add Win64 to the generator
+    * cmake -G "Visual Studio 14 2015 Win64" -Dprotobuf_DEBUG_POSTFIX="" -Dprotobuf_BUILD_TESTS=OFF ../cmake
+        * Drop the Win64 from the generator argument if building for 32-bit
     * Open PSMoveService\thirdparty\protobuf\vsprojects\protobuf.sln
-    * Select Release|Win32 and Build > Rebuild Solution
-    * Select Debug|Win32 and Build > Rebuild Solution
+    * Select Release|x64 and Build > Rebuild Solution
+    * Select Debug|x64 and Build > Rebuild Solution
     * For 64-bit PSMoveService:
         * `copy Debug\*.* x64\Debug`
         * `copy Release\*.* x64\Release`
@@ -76,7 +77,6 @@ This page will explain how to build the project from source on either Win10 or O
     * `cd ../../..`
     * `mkdir build && cd build`
     * `cmake -G "Visual Studio 14 2015 Win64" -DOpenCV_Dir="C:\OpenCV-3.1.0" -DBOOST_ROOT="C:\local\boost_1_61_0" ..`
-        * See [here](https://cmake.org/cmake/help/v3.5/manual/cmake-generators.7.html#visual-studio-generators) for a list of generators. For each VS generator you can also append ` Win64` if you want a 64-bit build.
 
 ### Build
 
