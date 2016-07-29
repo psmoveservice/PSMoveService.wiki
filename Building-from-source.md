@@ -51,7 +51,7 @@ This page will explain how to build the project from source on either Win10 or O
     * cd to thirdparty\protobuf
     * mkdir vsprojects & cd vsprojects
     * cmake -G "Visual Studio 14 2015 Win64" -Dprotobuf_DEBUG_POSTFIX="" -Dprotobuf_BUILD_TESTS=OFF ../cmake
-    * Open protobuf.sln
+    * Open PSMoveService\thirdparty\protobuf\vsprojects\protobuf.sln
     * Select Release|Win32 and Build > Rebuild Solution
     * Select Debug|Win32 and Build > Rebuild Solution
 1. Optional: libusb (Manual Steps)
