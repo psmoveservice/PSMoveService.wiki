@@ -21,17 +21,18 @@ This page will explain how to build the project from source on either Win10 or O
     * 3.6.1 works as of this writing.
 1. Compiler
     * Version of visual studio that matches OpenCV and Boost precompiled binaries.
-        * Visual Studio 2013 is required by OpenCV 3.0.0 pre-compiled binaries.
-        * Visual Studio 2015 is required by OpenCV 3.1
+        * Visual Studio 12 2013 is required by OpenCV 3.0.0 pre-compiled binaries.
+        * Visual Studio 14 2015 is required by OpenCV 3.1
         * Boost 1.61 has binaries for 32/64-bit MSVC from ver 8 (2005) to 14 (2015)
+        * The remaining instructions assume Visual Studio 14
 1. OpenCV
     * I am opting for a system install of opencv instead of project-specific.
-    * Download [OpenCV 3.0](http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.0.0/opencv-3.0.0.exe/download)
-    * The CMake scripts assume you install to the default directory (C:\OpenCV-3.0.0).
+    * Download [OpenCV 3.1](http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.1.0/opencv-3.1.0.exe/download)
+    * The CMake scripts assume you install to the default directory (C:\OpenCV-3.1.0).
     If not, you will have to add a `-DOpenCV_DIR=<install dir>\build` flag to your cmake command.
 1. Boost
-    * From [here](https://sourceforge.net/projects/boost/files/boost-binaries/1.59.0_b1/), get boost_1_59_0-msvc-12.0-32.exe and/or -64.exe.
-    * Install to `C:\` (e.g., resulting in `C:\boost_1_59_0\`)
+    * From [here](https://sourceforge.net/projects/boost/files/boost-binaries/1.61.0/), get boost_1_61_0-msvc-14.0-32.exe and/or -64.exe.
+    * Install to default `C:\local` (i.e., resulting in `C:\local\boost_1_61_0\`)
     * This path will be referred to BOOST_ROOT later
 1. Optional: [CL Eye Driver](https://codelaboratories.com/products/eye/driver/) or [CL Eye SDK](https://codelaboratories.com/products/eye/sdk/)
     * Please see the table here [[PSEye-Software-Setup-(Windows)#overview]] to determine if you need these non-free closed-source drivers.
@@ -49,7 +50,7 @@ This page will explain how to build the project from source on either Win10 or O
 1. protobuf (Manual Steps)
     * cd to thirdparty\protobuf
     * mkdir vsprojects & cd vsprojects
-    * cmake -G "Visual Studio 12 2013" -Dprotobuf_DEBUG_POSTFIX="" -Dprotobuf_BUILD_TESTS=OFF ../cmake
+    * cmake -G "Visual Studio 14 2015 Win64" -Dprotobuf_DEBUG_POSTFIX="" -Dprotobuf_BUILD_TESTS=OFF ../cmake
     * Open protobuf.sln
     * Select Release|Win32 and Build > Rebuild Solution
     * Select Debug|Win32 and Build > Rebuild Solution
@@ -62,14 +63,14 @@ This page will explain how to build the project from source on either Win10 or O
     * Optional - Only required if you are building the configuration client.
     * `cd third_party/SDL2`
     * `mkdir build & cd build`
-    * `cmake .. -G "Visual Studio 12 2013" -DDIRECTX=OFF -DDIRECTX=OFF -DSDL_STATIC=ON -DFORCE_STATIC_VCRT=ON -DEXTRA_CFLAGS="-MT -Z7 -DSDL_MAIN_HANDLED -DWIN32 -DNDEBUG -D_CRT_SECURE_NO_WARNINGS -DHAVE_LIBC -D_USE_MATH_DEFINES`
+    * `cmake .. -G "Visual Studio 14 2015 Win64" -DDIRECTX=OFF -DDIRECTX=OFF -DSDL_STATIC=ON -DFORCE_STATIC_VCRT=ON -DEXTRA_CFLAGS="-MT -Z7 -DSDL_MAIN_HANDLED -DWIN32 -DNDEBUG -D_CRT_SECURE_NO_WARNINGS -DHAVE_LIBC -D_USE_MATH_DEFINES`
     * Open the solution (psmoveapi\external\SDL2\build\SDL2.sln)
     * Change the target to Release (at the top of the VS window).
     * Build the SLD2-static and SDL2main projects (Not the SDL2 project) 
 1. Manual creation of Visual Studio project files
     * `cd ../../..`
     * `mkdir build && cd build`
-    * `cmake -G "Visual Studio 12 2013" ..`
+    * `cmake -G "Visual Studio 14 2015 Win64" ..`
         * See [here](https://cmake.org/cmake/help/v3.5/manual/cmake-generators.7.html#visual-studio-generators) for a list of generators. For each VS generator you can also append ` Win64` if you want a 64-bit build.
 
 ### Build
