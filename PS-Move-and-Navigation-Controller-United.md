@@ -75,4 +75,8 @@ http://www.instructables.com/id/Sony-Move-4-PC-THINGY/
 
 ![](https://cloud.githubusercontent.com/assets/4154732/17234066/9d9ac97e-550b-11e6-9f41-028dcb992944.jpeg)
 
-![](https://cloud.githubusercontent.com/assets/4154732/17234413/15f039c4-550f-11e6-88ac-96d0871e73bf.jpeg))
+![](https://cloud.githubusercontent.com/assets/4154732/17234413/15f039c4-550f-11e6-88ac-96d0871e73bf.jpeg)
+
+![](http://ncgames.vteximg.com.br/arquivos/ids/167752-730-730/DGPS3-3815-MOTION-20EQUALIZER-BACK-PK-H.jpg)
+
+![](https://cloud.githubusercontent.com/assets/4154732/17345634/5658e2aa-58dd-11e6-848f-0284e3b93d19.jpg)
