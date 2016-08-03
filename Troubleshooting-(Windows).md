@@ -1,3 +1,14 @@
+## PSMoveService isn't starting
+### Getting "EXCEPTION - PSMoveService - boost::interprocess::intermodule_singleton initialization failed" in the logs
+You might be running CCleaner. If so:
+
+1. Go to `C:\Users\<username>\AppData\Roaming` and delete the PSMoveService folder (backup/rename first)
+1. Go to `C:\ProgramData\boost_interprocess` and delete everything in there
+1. Open CCleaner, go to Options, Exclude, Add, and then under Driver or Folder enter `C:\ProgramData\boost_interprocess\`
+1. Reboot
+1. Open zadig and reinstall the libusb driver for the cameras if the libusb driver is no longer associated
+1. Try re-running the service
+
 ## Controller isn't showing up at all
 1. Make sure the controller is actually turned on (red light at the bottom of the controller is on)
   - If not, press the PS button. The red light should blink and then go solid
