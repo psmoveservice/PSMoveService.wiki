@@ -1,3 +1,15 @@
+## (RiftCat/VRidge) PS move controller is oriented/positioned wrong in SteamVR
+###VRidge setup notes from zelmon64
+1. Start and connect VRidge 
+1. Start SteamVR
+1. Start PSMoveService
+1. Start calibration and ensure your HMD is looking forward
+1. Place the mat with the poses 4 and 5 to the front
+1. Finish and close calibration
+1. Restart SteamVR
+NOTE: You must restart SteamVR for the new alignment to take effect.
+
+Following that should result in the forward directions being aligned.
 ## PSMoveService isn't starting
 ### Getting "EXCEPTION - PSMoveService - boost::interprocess::intermodule_singleton initialization failed" in the logs
 You might be running CCleaner. If so:
