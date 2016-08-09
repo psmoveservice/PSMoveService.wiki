@@ -21,33 +21,26 @@ Before you get started, think about whether you want to build for 32-bit or 64-b
 ### Prerequisites
 1. [CMake](https://cmake.org/download/)
     * 3.6.1 works as of this writing.
-1. Compiler
-    * Version of visual studio that matches OpenCV and Boost precompiled binaries.
-        * Visual Studio 12 2013 is required by OpenCV 3.0.0 pre-compiled binaries.
-        * Visual Studio 14 2015 is required by OpenCV 3.1
-        * Boost 1.61 has binaries for 32/64-bit MSVC from ver 8 (2005) to 14 (2015)
-        * The remaining instructions assume Visual Studio 14
-1. OpenCV
-    * I am opting for a system install of opencv instead of project-specific.
-    * Download [OpenCV 3.1](http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.1.0/opencv-3.1.0.exe/download)
-    * The CMake scripts assume you install to the default directory (C:\OpenCV-3.1.0).
-    If not, you will have to add a `-DOpenCV_DIR=<install dir>\build` flag to your cmake command.
+1. Compiler - Visual Studio 14 2015
 1. Boost
-    * From [here](https://sourceforge.net/projects/boost/files/boost-binaries/1.61.0/), get boost_1_61_0-msvc-14.0-32.exe and/or -64.exe.
+    * From [here](https://sourceforge.net/projects/boost/files/boost-binaries/1.61.0/), get boost_1_61_0-msvc-14.0-64.exe.
+    * Also get boost_1_61_0-msvc-14.0-32.exe if you plan to make 32-bit builds.
     * Install to default `C:\local` (i.e., resulting in `C:\local\boost_1_61_0\`)
     * This path will be referred to BOOST_ROOT later
 1. Optional: [CL Eye Driver](https://codelaboratories.com/products/eye/driver/) or [CL Eye SDK](https://codelaboratories.com/products/eye/sdk/)
     * Please see the table here [[PSEye-Software-Setup-(Windows)#overview]] to determine if you need these non-free closed-source drivers.
 
-### Automated Setup
+### Initial Setup Script
 
-1. InitialSetup_X64.bat or InitialSetup_Win32.bat Batch Script
-    * The `InitialSetup_X64.bat` in the root folder will automatically configure and build the dependencies in the thirdparty folder.
-    * It will ask you for the root install folders of Boost and OpenCV.
-    * After the initial setup phase, if you add source files or other CMake changes you can run `GenerateProjectFiles.bat` to regenerate the PSMoveService solution.
+1. Run the InitialSetup_X64.bat Batch Script
+    * This script will automatically configure and build the dependencies in the thirdparty folder.
+    * It will ask you for the root install folder of Boost 1.61.
+    * If you want to do a 32-bit build, run the 32-bit version of the InitialSetup.
+      + NOTE: This will clear out all previously built intermediates in the /build and /deps folder
     * If you would rather do initial setup by hand, then proceed to the next step
+2. After the initial setup phase, if you add source files or other CMake changes you can run `GenerateProjectFiles_X64.bat` to regenerate the PSMoveService solution.
 
-### Alternative Manual Setup
+### Manual Initial Setup (alternative to setup scripts)
 
 1. protobuf
     * cd to thirdparty\protobuf
@@ -82,7 +75,9 @@ Before you get started, think about whether you want to build for 32-bit or 64-b
 
 1. Open <path_to_repo>\build\PSMoveService.sln
 1. Change to "Release" configuration
-1. Rt-click on the project and build
+1. Rt-click on the OpenCV External project and build
+  * This will download OpenCV 3.1 into the /deps folder and compile it
+1. Rt-click on the PSMoveService solution and build (or do a "Build All..." from the build menu)
     
 ## <a name="Mac-OS">Mac OS</a>
 
