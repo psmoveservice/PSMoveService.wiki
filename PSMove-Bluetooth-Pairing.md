@@ -23,6 +23,8 @@ First, make sure you have a bluetooth adapter installed on your PC. I've typical
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ControllerPairing/PairingProgress.jpg)
 6. If pairing completed successfully, the small red LED should now be solid and you'll be back at the controller list with a list of details about the controller.
 
+**IMPORTANT NOTE:** Every time you return to this controller list screen it will revert to controller 0. If you are using multiple Move controllers then you need to click the right arrow to move to the relevant controller before continuing. You need to do this every single time you are on this screen!
+
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ControllerPairing/PairedControllerList.jpg)
 7. You only ever have to pair a controller to a bluetooth adapter once (ever). If you unplug the bluetooth adapter or restart your machine the PS Move will disconnect and the red LED will turn off. Simply press the PS button again and it will reconnect to your PC, no re-pairing needed.
 
