@@ -80,3 +80,36 @@ http://www.instructables.com/id/Sony-Move-4-PC-THINGY/
 ![](http://ncgames.vteximg.com.br/arquivos/ids/167752-730-730/DGPS3-3815-MOTION-20EQUALIZER-BACK-PK-H.jpg)
 
 ![](https://cloud.githubusercontent.com/assets/4154732/17345634/5658e2aa-58dd-11e6-848f-0284e3b93d19.jpg)
+
+***
+
+**Cable Tie Chimera**
+
+Minimum requirement per controller pair: 
+* Four hook and loop cable ties 
+![](http://i.imgur.com/CaJfGlU.jpg)
+
+Advantages:
+* Simplicity
+* Cheap
+* Easy to disassemble for charging
+
+Disadvantages:
+* Hooks can snag on things
+* Some wiggle may remain
+* Loops may wear out
+
+Method:
+
+1. Individually wrap the controllers in a tie with the loops side touching the controllers:
+![](http://i.imgur.com/g20O8lor.jpg)
+
+2. Secure the controllers together using a tie on the front and back:
+![Front](http://i.imgur.com/DOujKjL.jpg)
+![Back](http://i.imgur.com/X4YnQHc.jpg)
+
+3. Hold the controllers and ensure the connection is secure enough:
+![Held front](http://i.imgur.com/ZXaYUb9.jpg)
+![Held back](http://i.imgur.com/UKfyuMQ.jpg)
+
+For more stability if desired a second row of ties can be used.
