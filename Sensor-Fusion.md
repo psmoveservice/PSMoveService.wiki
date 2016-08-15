@@ -17,9 +17,11 @@ And we also use an optical tracker ([[Optical-Tracker-Algorithms]]) to get a fir
 
 #Calculating Orientation (only)
 
-PSMoveService originally calculated orientation in its own filter, independent of any 
+PSMoveService originally calculated orientation in its own filter, independent of any position data. We still fall back to this method if no optical tracker is available.
 
-You could track a controller's orientation just by adding up the deltas from the Gyroscope but there are two problems with this:
+## How to compute orientation from an IMU
+
+You could track a controller's orientation just by adding up the deltas (i.e., integrating) from the Gyroscope but there are two problems with this:
 
 1. You need to start from a known orientation
 2. Errors in the gyro readings will accumulate and within a few seconds the orientation will be completely off
