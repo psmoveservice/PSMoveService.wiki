@@ -142,6 +142,8 @@ There are a many things we could change. Among them:
 * Compensate for offsets between individual sensors and the controller 0,0,0 point (centre of bulb)
 * Add dynamics models or kinematic constraints if we assume the controller will always be clutched in someone's hand
     * Not guaranteed and it's a lot of work to implement.
+* Treat the accelerometer and gyroscope readings as inputs to the model (so far we have described a 0-input system)
+* Account for delays in optical measurements relative to IMU measurements.
 
 ### Process model resources
 
