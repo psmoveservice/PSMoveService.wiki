@@ -126,10 +126,16 @@ new_angular_velocity = old_angular_velocity + angular_velocity_noise
 There are a few ways to get `delta_orientation_from_old_angular_velocity`
 
 ```
+#1)
 rot_angle = mag(angular_velocity) * dt
 rot_axis = angular_velocity / mag(angular_velocity)
 delta_q = [cos(rot_angle/2) rot_axis*sin(rot_angle/2)]
 
+#2) See notes on van der Merwe, Wan, Julier 2004 below.
+
+#3) See Crassidis and Markley eq 19
+
+#3) 
 omega_q = [old_ang_vel*0.5 0.0]
 delta_q = dt*omega_q.conjugate()
 ```
@@ -158,6 +164,7 @@ There are a many things we could change. Among them:
                         -g_q    g_r     0       -g_p
                         -g_r    -g_q    g_p     0]
         * where g_ are bias&earth&noise-corrected gyroscope readings.
+        * Also see equations 42-49. Might be faster / more robust than what we are currently using.
     * Also update functions for sensor bias
 * [Enayati 2013](https://www.politesi.polimi.it/bitstream/10589/84950/5/2013_10_Enayati.pdf)
     * Section 3.4.3
