@@ -184,6 +184,8 @@ magnetometer = x_world_to_controller * (local_magnetic_field) + magnetometer_bia
 optical_tracker = position + position noise.
 ```
 
+For x_world_to_controller, see [van der Merwe, Wan, Julier 2004](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf) equation 36, or quaternion_conjugate followed by quaternion_matrix [here](http://www.lfd.uci.edu/~gohlke/code/transformations.py.html).
+
 For now, let's assume that the sensor bias is constant and properly captured in calibration variable, and that sensor scaling is properly accounted for in PSMoveService calibration. Thus we can drop the _bias terms from the above.
 
 ## Observation noise
