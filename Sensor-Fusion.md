@@ -103,12 +103,8 @@ But, for gaming purposes, and also to make some of the filtering work better, we
 * Linear velocity x/y/z
 * Linear acceleration x/y/z
 * Angular velocity x/y/z
-* Angular acceleration x/y/z
 
-For a total of 19 state variables.
-
-We could also choose to add gyroscope bias, gyroscope scale, accelerometer bias, accelerometer scale.
-For now, let's assume that the sensor bias is constant and properly captured in calibration variable, and that sensor scaling is properly accounted for in PSMoveService calibration.
+For a total of 16 state variables.
 
 ## Process model
 
@@ -116,21 +112,15 @@ The process function describes how we can predict a future state assuming no inp
 We need process models for every one of our state variables.
 For now I'll include the noise terms, even though they may be pulled out depending on the specific UKF implementation.
 
-Let's get acceleration out of the way: assume acceleration is constant frame-to-frame.
-
-```
-new_linear_acceleration = old_linear_acceleration + linear_acceleration_noise
-new_angular_acceleration = old_angular_acceleration + angular_acceleration_noise
-```
-
 There are several ways to describe the rest of the process model. Note that orientation, represented in a quaternion, is updated via quaternion multiplication, but angular velocity and acceleration are 3-vectors updated with addition.
 
 ```
 new_position = old_position + old_velocity*dt + 0.5*old_acceleration*dt*dt + position_noise
 new_velocity = old_velocity + old_acceleration*dt + velocity_noise
+new_acceleration = old_acceleration + acceleration_noise
 
 new_orientation = old_orientation * orientation_noise * delta_orientation_from_old_angular_velocity
-new_angular_velocity = old_angular_velocity + angular_acceleration*dt + angular_velocity_noise
+new_angular_velocity = old_angular_velocity + angular_velocity_noise
 ```
 
 There are a few ways to get `delta_orientation_from_old_angular_velocity`
@@ -144,7 +134,14 @@ omega_q = [old_ang_vel*0.5 0.0]
 delta_q = dt*omega_q.conjugate()
 ```
 
-Some resources:
+There are a many things we could change. Among them:
+
+* Add angular acceleration to the state vector
+    * assume angular acceleration is constant but angular velocity is changing
+    * PSMoveService no longer has to calculate diff(ang_vel) from the last 2 angular_velocity measurements to get angular acceleration.
+* Compensate for offsets between individual sensors and the controller 0,0,0 point (centre of bulb)
+
+### Process model resources
 
 * [van der Merwe, Wan, Julier 2004](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf)
     * Section IV.A
@@ -170,6 +167,8 @@ will always be clutched in someone's hand, but that's not a guarantee and it's a
 ## Process noise
 
 ## Observation vector
+
+For now, let's assume that the sensor bias is constant and properly captured in calibration variable, and that sensor scaling is properly accounted for in PSMoveService calibration.
 
 ## Observation model
 
