@@ -107,62 +107,62 @@ But, for gaming purposes, and also to make some of the filtering work better, we
 
 For a total of 19 state variables.
 
+We could also choose to add gyroscope bias, gyroscope scale, accelerometer bias, accelerometer scale.
+For now, let's assume that the sensor bias is constant and properly captured in calibration variable, and that sensor scaling is properly accounted for in PSMoveService calibration.
+
 ## Process model
 
 The process function describes how we can predict a future state assuming no input.
 We need process models for every one of our state variables.
+For now I'll include the noise terms, even though they may be pulled out depending on the specific UKF implementation.
 
-Some resources:
+Let's get acceleration out of the way: assume acceleration is constant frame-to-frame.
 
-[van der Merwe, Wan, Julier 2004](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf) Section IV.A
--A little bit different to what we want because here they pull the sensor readings and biases into the process model.
--delta_position = velocity
--delta_velocity = acceleration, where 'acceleration' is bias&noise&gravity corrected values directly from accelerometer.
-    - Also corrects for lever-arm if accelerometer is not in center-of-gravity.
--delta_orientation = -1/2 * OMEGA_gyro * orientation,
-    where OMEGA_gyro = [0       g_p     g_q     g_r
-                        -g_p    0       -g_r    g_q
-                        -g_q    g_r     0       -g_p
-                        -g_r    -g_q    g_p     0]
-    where g_ are bias&earth&noise-corrected gyroscope readings.
--Also update functions for sensor bias
+```
+new_linear_acceleration = old_linear_acceleration + linear_acceleration_noise
+new_angular_acceleration = old_angular_acceleration + angular_acceleration_noise
+```
 
-[Enayati 2013](https://www.politesi.polimi.it/bitstream/10589/84950/5/2013_10_Enayati.pdf) Section 3.4.3
--new_position = old_position + velocity*dt + 0.5*acceleration*dt*dt + position_noise
--new_velocity = old_velocity + acceleration*dt + velocity_noise
--new_acceleration = old_acceleration + acceleration_noise
--new_orientation = old_orientation * orientation_noise_quat * delta_orientation_quat_from_old_angular_velocity
--new_angular_velocity = old_angular_velocity + angular_velocity_noise
+There are several ways to describe the rest of the process model. Note that orientation, represented in a quaternion, is updated via quaternion multiplication, but angular velocity and acceleration are 3-vectors updated with addition.
 
-[Kraft 2003](http://fusion.isif.org/proceedings/fusion03CD/regular/r93.pdf?) Section 2.2
--new_orientation = old_orientation * delta_orientation_quat_from_old_angular_velocity
--new_angular_velocity = old_angular_velocity
+```
+new_position = old_position + old_velocity*dt + 0.5*old_acceleration*dt*dt + position_noise
+new_velocity = old_velocity + old_acceleration*dt + velocity_noise
 
-[Crassidis and Markley, 2003](https://www.researchgate.net/profile/John_Crassidis/publication/228724407_Unscented_filtering_for_spacecraft_attitude_estimation/links/02e7e519ff0f49394b000000.pdf)
+new_orientation = old_orientation * orientation_noise * delta_orientation_from_old_angular_velocity
+new_angular_velocity = old_angular_velocity + angular_acceleration*dt + angular_velocity_noise
+```
 
+There are a few ways to get `delta_orientation_from_old_angular_velocity`
 
-For position:
-Position += Velocity*dt + 0.5*Acceleration*dt*dt
-Velocity += Acceleration*dt
-Acceleration = Accleration  #No change
-
-For orientation:
-1)
-new_orientation = q_old * q_noise * delta_q
-where delta_q is quaternion representation of the rotational change due to angular velocity.
-Let
+```
 rot_angle = mag(angular_velocity) * dt
 rot_axis = angular_velocity / mag(angular_velocity)
 delta_q = [cos(rot_angle/2) rot_axis*sin(rot_angle/2)]
 
-2)
+omega_q = [old_ang_vel*0.5 0.0]
+delta_q = dt*omega_q.conjugate()
+```
 
-new_orientation =
-#omega_q = [old_ang_vel*0.5 0.0]
-#Orientation *= dt*omega_q.conjugate()*old_orientation
-Orientation += AngularVelocity*dt + 0.5*AngularAcceleration*dt*dt  #TODO: quat math doesn't make sense.
-AngularVelocity += AngularAcceleration*dt
-AngularAcceleration = AngularAcceleration #No change
+Some resources:
+
+* [van der Merwe, Wan, Julier 2004](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf)
+    * Section IV.A
+    * A little bit different to what we want because here they pull the sensor readings and biases into the process model.
+        * delta_velocity = acceleration, where 'acceleration' is bias&noise&gravity corrected values directly from accelerometer.
+    * Also corrects for lever-arm if accelerometer is not in center-of-gravity.
+    * delta_orientation = -1/2 * OMEGA_gyro * orientation,
+        * where OMEGA_gyro = [0       g_p     g_q     g_r
+                        -g_p    0       -g_r    g_q
+                        -g_q    g_r     0       -g_p
+                        -g_r    -g_q    g_p     0]
+        * where g_ are bias&earth&noise-corrected gyroscope readings.
+    * Also update functions for sensor bias
+* [Enayati 2013](https://www.politesi.polimi.it/bitstream/10589/84950/5/2013_10_Enayati.pdf)
+    * Section 3.4.3
+* [Kraft 2003](http://fusion.isif.org/proceedings/fusion03CD/regular/r93.pdf?)
+    * Section 2.2
+* [Crassidis and Markley, 2003](https://www.researchgate.net/profile/John_Crassidis/publication/228724407_Unscented_filtering_for_spacecraft_attitude_estimation/links/02e7e519ff0f49394b000000.pdf)
 
 Note: We could add dynamics models or kinematic constraints if we assume the controller
 will always be clutched in someone's hand, but that's not a guarantee and it's a lot of work to implement.
