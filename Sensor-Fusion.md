@@ -179,9 +179,11 @@ x_world_to_controller = orientation_quat.toConjugate().toMatrix()
 accelerometer = x_world_to_controller * (linear_acceleration + gravity) + accelerometer_bias + accelerometer_noise
 gyroscope = angular_velocity + gyroscope_bias + gyroscope_noise
 magnetometer = x_world_to_controller * (local_magnetic_field) + magnetometer_bias + magnetometer_noise
-optical_tracker = position
+optical_tracker = position + position noise.
 ```
 
 For now, let's assume that the sensor bias is constant and properly captured in calibration variable, and that sensor scaling is properly accounted for in PSMoveService calibration. Thus we can drop the _bias terms from the above.
 
 ## Observation noise
+
+Position noise is anisotropic when using < 3 cameras (to-from camera is noisier than left-right-up-down).
