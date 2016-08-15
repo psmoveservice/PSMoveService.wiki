@@ -135,7 +135,7 @@ delta_q = [cos(rot_angle/2) rot_axis*sin(rot_angle/2)]
 
 #3) See Crassidis and Markley eq 19
 
-#3) 
+#3) Can't remember where I got this. Might be wrong.
 omega_q = [old_ang_vel*0.5 0.0]
 delta_q = dt*omega_q.conjugate()
 ```
