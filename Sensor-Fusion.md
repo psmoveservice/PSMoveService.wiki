@@ -1,11 +1,23 @@
-#How do we compute orientation?
-The PS Move Controller contains a set of sensors collectively referred to an "Inertial Measurement Unit" or "IMU" for short. The data from these sensors is combined together in a process called "Sensor Fusion" to determine how the controller is oriented in space. There are three sensors involved in this process:
+# Introduction
+
+In PSMoveService, there are two mutually exclusive ways we may use the term 'sensor fusion'. First, we may use sensor fusion to combine readings from different sensors to estimate orientation. Second, we may use sensor fusion to combine readings from even more sensors to estimate both orientation and position (i.e. the pose).
+
+When we first started PSMoveService, we used an orientation filter to do sensor fusion to estimate the orientation only and the position was pulled directly from the optical tracker. Now we use a pose filter to do sensor fusion to estimate the orientation and position together.
+
+In both cases, we use the set of sensors in the inertial measurement unit (IMU).
+In the PSMove controller, the IMU has 3 sensors:
 
 * Accelerometer - Measures the direction of gravity
 * Magnetometer - Measures the direction of your local magnetic field (basically a 3d compass)
 * Gyroscope - Measures the rate at which the controller is rotating about the controller local X, Y and Z axes.
 
-TO DO: IMAGE DEPICTING EACH SENSOR AND THE XYZ ORIENTATION
+TO DO: IMAGE DEPICTING EACH SENSOR AND THE XYZ ORIENTATION. ALSO SENSOR OFFSETS
+
+And we also use an optical tracker ([[Optical-Tracker-Algorithms]]) to get a first estimate of the position.
+
+#Calculating Orientation (only)
+
+PSMoveService originally calculated orientation in its own filter, independent of any 
 
 You could track a controller's orientation just by adding up the deltas from the Gyroscope but there are two problems with this:
 
