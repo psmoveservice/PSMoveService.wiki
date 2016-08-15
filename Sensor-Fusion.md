@@ -112,7 +112,7 @@ The process function describes how we can predict a future state assuming no inp
 We need process models for every one of our state variables.
 For now I'll include the noise terms, even though they may be pulled out depending on the specific UKF implementation.
 
-There are several ways to describe the rest of the process model. Note that orientation, represented in a quaternion, is updated via quaternion multiplication, but angular velocity and acceleration are 3-vectors updated with addition.
+There are several ways to describe the rest of the process model. Note that orientation, represented in a quaternion, is updated via quaternion multiplication, but angular velocity is a 3-vector updated via addition.
 
 ```
 new_position = old_position + old_velocity*dt + 0.5*old_acceleration*dt*dt + position_noise
@@ -140,6 +140,8 @@ There are a many things we could change. Among them:
     * assume angular acceleration is constant but angular velocity is changing
     * PSMoveService no longer has to calculate diff(ang_vel) from the last 2 angular_velocity measurements to get angular acceleration.
 * Compensate for offsets between individual sensors and the controller 0,0,0 point (centre of bulb)
+* Add dynamics models or kinematic constraints if we assume the controller will always be clutched in someone's hand
+    * Not guaranteed and it's a lot of work to implement.
 
 ### Process model resources
 
@@ -161,17 +163,25 @@ There are a many things we could change. Among them:
     * Section 2.2
 * [Crassidis and Markley, 2003](https://www.researchgate.net/profile/John_Crassidis/publication/228724407_Unscented_filtering_for_spacecraft_attitude_estimation/links/02e7e519ff0f49394b000000.pdf)
 
-Note: We could add dynamics models or kinematic constraints if we assume the controller
-will always be clutched in someone's hand, but that's not a guarantee and it's a lot of work to implement.
-
 ## Process noise
 
 ## Observation vector
 
-For now, let's assume that the sensor bias is constant and properly captured in calibration variable, and that sensor scaling is properly accounted for in PSMoveService calibration.
+* Accelerometer x/y/z
+* Gyroscope x/y/z
+* Magnetometer x/y/z
+* Optical tracker x/y/z
 
 ## Observation model
 
-While the accelerometer reads a rotated version (i.e., from world frame to controller body frame) of linear acceleration (incl. gravity), the gyroscope reads directly the angular velocity, and the optical tracker reads directly the position, these are too noisy to be used by themselves.
+```
+x_world_to_controller = orientation_quat.toConjugate().toMatrix()
+accelerometer = x_world_to_controller * (linear_acceleration + gravity) + accelerometer_bias + accelerometer_noise
+gyroscope = angular_velocity + gyroscope_bias + gyroscope_noise
+magnetometer = x_world_to_controller * (local_magnetic_field) + magnetometer_bias + magnetometer_noise
+optical_tracker = position
+```
+
+For now, let's assume that the sensor bias is constant and properly captured in calibration variable, and that sensor scaling is properly accounted for in PSMoveService calibration. Thus we can drop the _bias terms from the above.
 
 ## Observation noise
