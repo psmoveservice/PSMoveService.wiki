@@ -189,6 +189,16 @@ There are a many things we could change. Among them:
 
 ## Process noise
 
+While there are probably some relationships between variables, possibly due to the physical nature of the controller or the human kinematics, let's assume that the variables are all independent, and therefore the covariance matrix has no off-diagonal entries. The diagonal entries are:
+
+* Position x/y/z: ?
+* Orientation w/x/y/z: ?
+* Linear velocity x/y/z: ?
+* Linear acceleration x/y/z: ?
+* Angular velocity x/y/z: ?
+
+We don't expect the process noise covariance to change over time.
+
 ## Observation vector
 
 * Accelerometer x/y/z
@@ -212,4 +222,8 @@ For now, let's assume that the sensor bias is constant and properly captured in 
 
 ## Observation noise
 
-Position noise is anisotropic when using < 3 cameras (to-from camera is noisier than left-right-up-down).
+Position x/y/z
+    * Position noise is anisotropic when using few cameras (to-from camera dimension is noisier than left-right or up-down). Do we know the camera z-direction in world frame? Maybe there should be some off-diagonal entries here when the camera is not perfectly aligned with the world frame.
+Accelerometer x/y/z: Taken from calibration?
+Gyroscope x/y/z: Taken from calibration?
+Magnetometer x/y/z: Taken from calibration?
