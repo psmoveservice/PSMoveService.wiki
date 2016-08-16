@@ -73,25 +73,25 @@ The basic steps are as follows:
 
 0. Initialize with best guess for state, state covariance, noise, and noise covariance
 1. Time update i.e. predict state xbar_k from state x_(k-1)
-    * Calculate sigma points
+    * Calculate sigma points X_(k-1)
         * These are special points that fully describe the mean and variance of the state x_(k-1)
         * 2L+1 points are needed, where L is the length of the state vector, and the computation is complicated so it's helpful to keep the state vector small.
-        * Depends on P_x_(k-1) (in square-root implementation, actually S_x_(k-1) where S*S^T = P)
+        * Depends on prior state covariance matrix P_x_(k-1) (alternatively, in square-root implementation, S_x_(k-1) where S*S^T = P)
     * Propagate sigma points through **process function** to get X_k
     * Weighted sum sigma points to get xbar_k
-    * Calculate sigma point covariance P_xbar_k (actually S_xbar_k)
+    * Calculate sigma point covariance P_xbar_k (or S_xbar_k)
         * Depends on **process noise covariance**, usually considered constant
 2. Measurement (observation) update i.e. predict sensor observation ybar_k
     * Redraw sigma points to incorporate updated covariance in previous step (I'm not sure about this...)
     * Propagate sigma points through **observation model** to get Y_k
     * Weighted sum of Y_k to get ybar_k (predicted observations)
-    * Calculate P_ybar_k (actually S_ybar_k)
+    * Calculate predicted observation covariance P_ybar_k (actually S_ybar_k)
         * Depends on **observation noise covariance**, which might be dynamic
-    * Calculate P_xk_yk: state-observation cross correlation
-    * Calculate Kalman gain K from P_ybar_k (S_ybar_k) and P_x_ybar_k
-4. A posteriori update using true measurements to get x_k and P_x_k
+    * Calculate state-observation cross correlation P_xk_yk (NOT square root)
+    * Calculate Kalman gain K from P_ybar_k (S_ybar_k) and P_xk_ybark
+4. A posteriori update using true measurements y_k to get x_k and P_x_k
     * Update state estimate x_k = xbar_k + K(innovation) where innovation = ybar - y_k (true measurements)
-    * Update state covariance P_x_k (actually S_x_k)
+    * Update state covariance P_x_k (S_x_k)
 
 Note: In another implementation I've seen ([Appendix A.C](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf)), the state vector is augmented with both process and measurement noise vectors, and the (sqrt) state covariance includes (sqrt) process and measurement noise covariance, and is thus incorporated into the calculation of the sigma points that get propagated through the models. It is then no longer necessary to incorporate the noise covariance when calculating the state and observation covariances.
 
@@ -138,7 +138,7 @@ new_orientation = old_orientation * orientation_noise * delta_orientation_from_o
 new_angular_velocity = old_angular_velocity + angular_velocity_noise  # Assume constant angular velocity frame-to-frame
 ```
 
-There are a few ways to get `delta_orientation_from_old_angular_velocity`
+There are a few ways to get `delta_orientation_from_old_angular_velocity`, or `delta_q`
 
 ```
 #1)
@@ -150,7 +150,7 @@ delta_q = [cos(rot_angle/2) rot_axis*sin(rot_angle/2)]
 
 #3) See Crassidis and Markley eq 19
 
-#3) Can't remember where I got this. It seems incomplete.
+#3) I can't remember where I got this. It seems incomplete.
 omega_q = [old_ang_vel*0.5 0.0]
 delta_q = dt*omega_q.conjugate()
 ```
@@ -161,6 +161,7 @@ There are a many things we could change. Among them:
     * Assume angular acceleration is constant but angular velocity is changing
     * PSMoveService no longer has to calculate diff(ang_vel) from the last 2 angular_velocity measurements to get angular acceleration if the game requires it.
 * Compensate for offsets between individual sensors and the controller 0,0,0 point (centre of bulb)
+    * May manifest as lever-arm effect in acceleration.
 * Treat the accelerometer and gyroscope readings as inputs to the model (so far we have described a 0-input system).
 * Account for delays in optical measurements relative to IMU measurements. See [Appendix B](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf)
 * Add dynamics models or kinematic constraints if we assume the controller will always be clutched in someone's hand
@@ -216,9 +217,9 @@ magnetometer = x_world_to_controller * (local_magnetic_field) + magnetometer_bia
 optical_tracker = position + position noise.
 ```
 
-For x_world_to_controller, see [van der Merwe, Wan, Julier 2004](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf) equation 36, or quaternion_conjugate followed by quaternion_matrix [here](http://www.lfd.uci.edu/~gohlke/code/transformations.py.html).
+For x_world_to_controller, see [van der Merwe, Wan, Julier 2004](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf) equation 36, or quaternion_conjugate followed by quaternion_matrix [here](http://www.lfd.uci.edu/~gohlke/code/transformations.py.html). These are equivalent to within epsilon.
 
-For now, let's assume that the sensor bias is constant and properly captured in calibration variable, and that sensor scaling is properly accounted for in PSMoveService calibration. Thus we can drop the _bias terms from the above.
+For now, let's assume that the sensor bias is constant and it and sensor scaling are properly captured during controller calibration, and our sensor values are properly corrected. Thus we can drop the _bias terms from the above.
 
 ## Observation noise
 
