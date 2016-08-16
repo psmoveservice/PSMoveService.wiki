@@ -56,38 +56,53 @@ To calculate pose (orientation + position), we perform sensor fusion using all s
 
 We want to estimate the state of the controller which comprises several variables. Our sensors don't directly provide all of these states, and the relationships are noisy.
 
-## UKF
+## SRUKF
 
-A common way to calculate a cleaner estimate of an unobserved state using a set of noisy sensors is with a Kalman filter. In our case, the math governing how our states evolve over time and how our sensors relate to our states are non-linear, so we use a non-linear sigma-point Kalman filter (SPKF), specifically the square-root formulation of the Unscented Kalman filter.
+A common way to calculate a cleaner estimate of an unobserved state using a set of noisy sensors is with a Kalman filter. In our case, the math governing how our states evolve over time and how our sensors relate to our states are non-linear, so we use a non-linear sigma-point Kalman filter (SPKF), specifically the square-root formulation of the Unscented Kalman filter ([SRUKF](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.80.1421&rep=rep1&type=pdf)).
 TODO: Links for the different types of KFs.
 
 The system has 2 driving functions.
-First, the "process function" determines how the state x at time k-1 can lead to a state at time k (i.e., x_k).
+First, the "process function" describes how the state x at time k-1 leads to a state at time k (i.e., x_k).
 It is also assumed that there is some process noise v in the state transition.
 Second, the "observation function" determines how the underlying state can generate the observed sensor values in y.
 It is also assumed that the observation function has some noise n.
 
-So we start with some state x_(k-1),
-run that through the process function to get x_k,
-then run that through the observation function to get expected sensor values ybar_k.
+### SRUKF Outline
 
-The difference between true measured sensor values y_k and expected sensor values ybar_k is called the innovation.
-We can use the innovation to refine our estimate of x_k.
-The degree to which the innovation is blended into the state estimate is determined by the Kalman gain K,
-which is a function of the covariance of the state and innovation.
+The basic steps are as follows:
 
-Calculating the covariance matrices is rather complicated and there are many different ways to do it
-depending on whether the system is linear or not and other factors.
-Luckily for us, all of this has been worked out and various open source Kalman filtering packages are available.
+0. Initialize with best guess for state, state covariance, noise, and noise covariance
+1. Time update i.e. predict state xbar_k from state x_(k-1)
+    * Calculate sigma points
+        * These are special points that fully describe the mean and variance of the state x_(k-1)
+        * 2L+1 points are needed, where L is the length of the state vector, and the computation is complicated so it's helpful to keep the state vector small.
+        * Depends on P_x_(k-1) (in square-root implementation, actually S_x_(k-1) where S*S^T = P)
+    * Propagate sigma points through **process function** to get X_k
+    * Weighted sum sigma points to get xbar_k
+    * Calculate sigma point covariance P_xbar_k (actually S_xbar_k)
+        * Depends on **process noise covariance**, usually considered constant
+2. Measurement (observation) update i.e. predict sensor observation ybar_k
+    * Redraw sigma points to incorporate updated covariance in previous step (I'm not sure about this...)
+    * Propagate sigma points through **observation model** to get Y_k
+    * Weighted sum of Y_k to get ybar_k (predicted observations)
+    * Calculate P_ybar_k (actually S_ybar_k)
+        * Depends on **observation noise covariance**, which might be dynamic
+    * Calculate P_xk_yk: state-observation cross correlation
+    * Calculate Kalman gain K from P_ybar_k (S_ybar_k) and P_x_ybar_k
+4. A posteriori update using true measurements to get x_k and P_x_k
+    * Update state estimate x_k = xbar_k + K(innovation) where innovation = ybar - y_k (true measurements)
+    * Update state covariance P_x_k (actually S_x_k)
 
-While much of the code is taken care of, we have a few tasks:
+Note: In another implementation I've seen ([Appendix A.C](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf)), the state vector is augmented with both process and measurement noise vectors, and the (sqrt) state covariance includes (sqrt) process and measurement noise covariance, and is thus incorporated into the calculation of the sigma points that get propagated through the models. It is then no longer necessary to incorporate the noise covariance when calculating the state and observation covariances.
+
+Luckily, the SR-UKF has several open source implementations. Most of the steps above are coded in a generic way and provided by the open source implementations. All we have to do is provide the following items:
 
 * Define the state vector
 * Define the process model (i.e., state transition function)
-* Define the process noise
+* Define the process noise (probably constant)
 * Define the observation (sensor) vector
 * Define the observation model (i.e., how state relates to sensor values)
-* Define the observation noise
+* Define the observation noise (might be dynamic)
 
 ### State vector
 
@@ -110,17 +125,17 @@ For a total of 16 state variables.
 
 The process function describes how we can predict a future state assuming no input.
 We need process models for every one of our state variables.
-For now I'll include the noise terms, even though they may be pulled out depending on the specific UKF implementation.
+For now I'll include the noise terms, even though they may be ignored depending on the specific UKF implementation.
 
-There are several ways to describe the rest of the process model. Note that orientation, represented in a quaternion, is updated via quaternion multiplication, but angular velocity is a 3-vector updated via addition.
+There are several ways to describe the physical evolution of our controller state. Note that orientation, represented in a quaternion, is updated via quaternion multiplication, but angular velocity is a 3-vector updated via addition.
 
 ```
 new_position = old_position + old_velocity*dt + 0.5*old_acceleration*dt*dt + position_noise
 new_velocity = old_velocity + old_acceleration*dt + velocity_noise
-new_acceleration = old_acceleration + acceleration_noise
+new_acceleration = old_acceleration + acceleration_noise  # Assume constant acceleration frame-to-frame
 
 new_orientation = old_orientation * orientation_noise * delta_orientation_from_old_angular_velocity
-new_angular_velocity = old_angular_velocity + angular_velocity_noise
+new_angular_velocity = old_angular_velocity + angular_velocity_noise  # Assume constant angular velocity frame-to-frame
 ```
 
 There are a few ways to get `delta_orientation_from_old_angular_velocity`
@@ -135,7 +150,7 @@ delta_q = [cos(rot_angle/2) rot_axis*sin(rot_angle/2)]
 
 #3) See Crassidis and Markley eq 19
 
-#3) Can't remember where I got this. Might be wrong.
+#3) Can't remember where I got this. It seems incomplete.
 omega_q = [old_ang_vel*0.5 0.0]
 delta_q = dt*omega_q.conjugate()
 ```
@@ -143,15 +158,15 @@ delta_q = dt*omega_q.conjugate()
 There are a many things we could change. Among them:
 
 * Add angular acceleration to the state vector
-    * assume angular acceleration is constant but angular velocity is changing
-    * PSMoveService no longer has to calculate diff(ang_vel) from the last 2 angular_velocity measurements to get angular acceleration.
+    * Assume angular acceleration is constant but angular velocity is changing
+    * PSMoveService no longer has to calculate diff(ang_vel) from the last 2 angular_velocity measurements to get angular acceleration if the game requires it.
 * Compensate for offsets between individual sensors and the controller 0,0,0 point (centre of bulb)
+* Treat the accelerometer and gyroscope readings as inputs to the model (so far we have described a 0-input system).
+* Account for delays in optical measurements relative to IMU measurements. See [Appendix B](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf)
 * Add dynamics models or kinematic constraints if we assume the controller will always be clutched in someone's hand
     * Not guaranteed and it's a lot of work to implement.
-* Treat the accelerometer and gyroscope readings as inputs to the model (so far we have described a 0-input system)
-* Account for delays in optical measurements relative to IMU measurements.
 
-### Process model resources
+#### Process model resources
 
 * [van der Merwe, Wan, Julier 2004](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf)
     * Section IV.A
