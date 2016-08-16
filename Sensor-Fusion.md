@@ -231,7 +231,7 @@ For now, let's assume that the sensor bias is constant and sensor scaling are pr
 
 ## Observation noise
 
-*Position x/y/z
+* Position x/y/z
     * Position noise is anisotropic when using few cameras (to-from camera dimension is noisier than left-right or up-down). Do we know the camera z-direction in world frame? Maybe there should be some off-diagonal entries here when the camera is not perfectly aligned with the world frame.
 * Accelerometer x/y/z: Taken from calibration?
 * Gyroscope x/y/z: Taken from calibration?
