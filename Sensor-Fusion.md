@@ -206,6 +206,8 @@ While there are probably some relationships between variables, possibly due to t
 
 We don't expect the process noise covariance to change over time.
 
+In the ReBeL toolbox, the process noise can be automatically adapted on every iteration using either an `anneal' method or 'robbins-monro' method.
+
 ## Observation vector
 
 * Accelerometer x/y/z
@@ -225,7 +227,7 @@ optical_tracker = position + position noise.
 
 For x_world_to_controller, see [van der Merwe, Wan, Julier 2004](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf) equation 36, or quaternion_conjugate followed by quaternion_matrix [here](http://www.lfd.uci.edu/~gohlke/code/transformations.py.html). These are equivalent to within epsilon.
 
-For now, let's assume that the sensor bias is constant and it and sensor scaling are properly captured during controller calibration, and our sensor values are properly corrected. Thus we can drop the _bias terms from the above.
+For now, let's assume that the sensor bias is constant and sensor scaling are properly captured during controller calibration, and the sensor values returned by PSMoveService are properly corrected. Thus we can drop the _bias terms from the above.
 
 ## Observation noise
 
