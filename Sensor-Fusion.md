@@ -146,9 +146,22 @@ rot_angle = mag(angular_velocity) * dt
 rot_axis = angular_velocity / mag(angular_velocity)
 delta_q = [cos(rot_angle/2) rot_axis*sin(rot_angle/2)]
 
-#2) See notes on van der Merwe, Wan, Julier 2004 below.
+#2) In van der Merwe, Wan, Julier 2004 below.
+g_p, g_q, g_r are bias&earth&noise-corrected gyroscope readings.
+OMEGA_gyro = [   0  g_p  g_q  g_r
+              -g_p    0 -g_r  g_q
+              -g_q  g_r    0 -g_p
+              -g_r -g_q  g_p    0]
+delta_q = -1/2 * OMEGA_gyro * orientation 
+# Also see equations 42-49. Might be faster / more robust than what we are currently using.
 
 #3) See Crassidis and Markley eq 19
+qX = [  0 -qz  qy
+       qz   0 -qx
+      -qy  qx   0]
+Xi = [qw*eye(3) + qX
+      -qx -qy -qz]
+delta_q = 0.5*Xi*angular_velocity
 
 #3) I can't remember where I got this. It seems incomplete.
 omega_q = [old_ang_vel*0.5 0.0]
@@ -174,13 +187,6 @@ There are a many things we could change. Among them:
     * A little bit different to what we want because here they pull the sensor readings and biases into the process model.
         * delta_velocity = acceleration, where 'acceleration' is bias&noise&gravity corrected values directly from accelerometer.
     * Also corrects for lever-arm if accelerometer is not in center-of-gravity.
-    * delta_orientation = -1/2 * OMEGA_gyro * orientation,
-        * where OMEGA_gyro = [0       g_p     g_q     g_r
-                        -g_p    0       -g_r    g_q
-                        -g_q    g_r     0       -g_p
-                        -g_r    -g_q    g_p     0]
-        * where g_ are bias&earth&noise-corrected gyroscope readings.
-        * Also see equations 42-49. Might be faster / more robust than what we are currently using.
     * Also update functions for sensor bias
 * [Enayati 2013](https://www.politesi.polimi.it/bitstream/10589/84950/5/2013_10_Enayati.pdf)
     * Section 3.4.3
