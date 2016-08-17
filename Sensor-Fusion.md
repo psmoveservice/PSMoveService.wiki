@@ -182,6 +182,8 @@ There are a many things we could change. Among them:
 
 ## Process noise Q
 
+[[<img src="https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Fioretti and Jetto 1987.png">]]
+
 While there are probably some relationships between variables, possibly due to the physical nature of the controller or the human kinematics, let's assume that the variables are all independent, and therefore the covariance matrix has no off-diagonal entries. The diagonal entries are:
 
 * Position x/y/z: ?
