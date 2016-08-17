@@ -180,20 +180,6 @@ There are a many things we could change. Among them:
 * Add dynamics models or kinematic constraints if we assume the controller will always be clutched in someone's hand
     * Not guaranteed and it's a lot of work to implement.
 
-#### Process model resources
-
-* [van der Merwe, Wan, Julier 2004](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf)
-    * Section IV.A
-    * A little bit different to what we want because here they pull the sensor readings and biases into the process model.
-        * delta_velocity = acceleration, where 'acceleration' is bias&noise&gravity corrected values directly from accelerometer.
-    * Also corrects for lever-arm if accelerometer is not in center-of-gravity.
-    * Also update functions for sensor bias
-* [Enayati 2013](https://www.politesi.polimi.it/bitstream/10589/84950/5/2013_10_Enayati.pdf)
-    * Section 3.4.3
-* [Kraft 2003](http://fusion.isif.org/proceedings/fusion03CD/regular/r93.pdf?)
-    * Section 2.2
-* [Crassidis and Markley, 2003](https://www.researchgate.net/profile/John_Crassidis/publication/228724407_Unscented_filtering_for_spacecraft_attitude_estimation/links/02e7e519ff0f49394b000000.pdf)
-
 ## Process noise
 
 While there are probably some relationships between variables, possibly due to the physical nature of the controller or the human kinematics, let's assume that the variables are all independent, and therefore the covariance matrix has no off-diagonal entries. The diagonal entries are:
@@ -236,3 +222,37 @@ For now, let's assume that the sensor bias is constant and sensor scaling are pr
 * Accelerometer x/y/z: Taken from calibration?
 * Gyroscope x/y/z: Taken from calibration?
 * Magnetometer x/y/z: Taken from calibration?
+
+#### Reference Papers
+
+* [van der Merwse and Wan, 2003](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.80.1421&rep=rep1&type=pdf)
+    * The SRUKF paper that everyone cites, and that is used for most online algorithms.
+* [van der Merwe, Wan, Julier 2004](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf)
+    * Multiple UKF formulations, and a specific application of sensor fusion.
+    * Algorithm is different to their previous, more highly cited paper.
+        * This new algorithm is the one used in srukf.m in their ReBeL toolbox (no longer at the original site, but can be found [here](http://www.pdx.edu/biomedical-signal-processing-lab/signal-point-kalman-filters-and-the-rebel-toolkit))
+            * Process noise Q and Measurement noise R are incorporated into an augmented state variable, and augmented sigma-points, and are not used directly to calculate S (S^2 = P).
+            * Sigma points are not redrawn after state prediction.
+    * Process model is a little bit unusual in that they use the sensor readings and biases directly in the process model.
+        * delta_velocity = acceleration, where 'acceleration' is bias&noise&gravity-corrected values directly from accelerometer.
+    * Also corrects for lever-arm if accelerometer is not in center-of-gravity.
+    * Also update functions for sensor bias
+* [Kraft 2003](http://fusion.isif.org/proceedings/fusion03CD/regular/r93.pdf?)
+    * Details on how to deal with quaternions in the state vector.
+        * Process noise only has 3-dimensions for orientation
+        * Calculation of sigma points customized for quaternion multiplication using augmented vector
+            * Process noise (Q) is incorporated into S before propagation through process model.
+            * angle-axis converted to quaternion
+        * Process noise Q not used in propagation of sigma points because it was already included in calculation of sigma points.
+        * Use gradient descent to calculate state estimate (mean) from propagated sigma points for the quaternion part.
+        * Update to covariance estimate (P) also requires calculating rotational differences.
+* [Enayati 2013](https://www.politesi.polimi.it/bitstream/10589/84950/5/2013_10_Enayati.pdf)
+    * Section 3.4
+    * Their state model matches ours perfectly.
+    * Details on how to treat quaternions follows exactly that used by Kraft.
+* [Crassidis and Markley, 2003](https://www.researchgate.net/profile/John_Crassidis/publication/228724407_Unscented_filtering_for_spacecraft_attitude_estimation/links/02e7e519ff0f49394b000000.pdf)
+    * Representation orientation with modified Rodrigues parameters.
+        * Entirely different way of dealing with orientation math. Seems much more complicated.
+* [Baldassano 2008](https://www.seas.upenn.edu/sunfest/docs/papers/Baldassano08.pdf)
+    * SRUKF using an IMU. Same algorithm as van der Merwse and Wan, 2003
+    * Includes Matlab code.
