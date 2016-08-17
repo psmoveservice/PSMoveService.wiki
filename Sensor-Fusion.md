@@ -182,19 +182,13 @@ There are a many things we could change. Among them:
 
 ## Process noise Q
 
+While there are probably some relationships between variables, possibly due to the physical nature of the controller or the human kinematics, let's assume that each direction of motion is independent of each other. However, within a direction, position is related to velocity is related to acceleration. These covariances can be captured in the following equation:
+
 [[<img src="https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Fioretti and Jetto 1987.png">]]
 
-While there are probably some relationships between variables, possibly due to the physical nature of the controller or the human kinematics, let's assume that the variables are all independent, and therefore the covariance matrix has no off-diagonal entries. The diagonal entries are:
+So our matrix Q will have 1st-3rd order (1st: position, 2nd: velocity, 3rd: acceleration) entries in linear space and 1st-2nd order entries in angular space. Well, we only have 1st-order if we do not represent orientation as a quaternion, rather a 3D axis-angle representation. sigma^2 can be hand tuned and can be unique per direction.
 
-* Position x/y/z: ?
-* Orientation w/x/y/z: ?
-* Linear velocity x/y/z: ?
-* Linear acceleration x/y/z: ?
-* Angular velocity x/y/z: ?
-
-We don't expect the process noise covariance to change over time.
-
-In the ReBeL toolbox, the process noise can be automatically adapted on every iteration using either an `anneal' method or 'robbins-monro' method.
+If we expected the process noise to change over time, we could set it manually or have it adapt on every iteration. For example, the ReBeL toolbox does this using either an `anneal' method or 'robbins-monro' method.
 
 ## Observation vector
 
