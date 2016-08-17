@@ -180,7 +180,7 @@ There are a many things we could change. Among them:
 * Add dynamics models or kinematic constraints if we assume the controller will always be clutched in someone's hand
     * Not guaranteed and it's a lot of work to implement.
 
-## Process noise
+## Process noise Q
 
 While there are probably some relationships between variables, possibly due to the physical nature of the controller or the human kinematics, let's assume that the variables are all independent, and therefore the covariance matrix has no off-diagonal entries. The diagonal entries are:
 
@@ -215,7 +215,7 @@ For x_world_to_controller, see [van der Merwe, Wan, Julier 2004](http://citeseer
 
 For now, let's assume that the sensor bias is constant and sensor scaling are properly captured during controller calibration, and the sensor values returned by PSMoveService are properly corrected. Thus we can drop the _bias terms from the above.
 
-## Observation noise
+## Observation noise R
 
 * Position x/y/z
     * Position noise is anisotropic when using few cameras (to-from camera dimension is noisier than left-right or up-down). Do we know the camera z-direction in world frame? Maybe there should be some off-diagonal entries here when the camera is not perfectly aligned with the world frame.
@@ -223,7 +223,7 @@ For now, let's assume that the sensor bias is constant and sensor scaling are pr
 * Gyroscope x/y/z: Taken from calibration?
 * Magnetometer x/y/z: Taken from calibration?
 
-#### Reference Papers
+# Reference Papers
 
 * [van der Merwse and Wan, 2003](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.80.1421&rep=rep1&type=pdf)
     * The SRUKF paper that everyone cites, and that is used for most online algorithms.
@@ -256,3 +256,5 @@ For now, let's assume that the sensor bias is constant and sensor scaling are pr
 * [Baldassano 2008](https://www.seas.upenn.edu/sunfest/docs/papers/Baldassano08.pdf)
     * SRUKF using an IMU. Same algorithm as van der Merwse and Wan, 2003
     * Includes Matlab code.
+* Excellent [filterpy notebook](http://nbviewer.jupyter.org/github/rlabbe/Kalman-and-Bayesian-Filters-in-Python/blob/master/10-Unscented-Kalman-Filter.ipynb) and its accompanying [repository](https://github.com/rlabbe/filterpy)
+    * Great UKF explanation, though it doesn't have SRUKF.
