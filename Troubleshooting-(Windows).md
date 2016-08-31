@@ -95,3 +95,6 @@ Some people have reported issues where `PSMoveService.exe` will start but then o
 1. If you're having trouble pairing, calibrating, etc., charge the PSMove controller fully (overnight) before attempting again.
 1. Try pairing them on a PS3, Mac, or Linux. If it won't pair there then the problem is the controllers.
 1. Some bluetooth dongles seem incompatible. I have an ASUS BT-400 that works for me.
+
+## Help! A solution for my problem isn't listed!
+Join us in the the [PSMoveService Google Group](https://groups.google.com/forum/#!forum/psmoveservice) to ask your question. There are several people there who have experience debugging problems with the PSMoveService. With your help, we can make the troubleshooting wiki more extensive!
