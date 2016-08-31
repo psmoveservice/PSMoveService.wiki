@@ -72,7 +72,9 @@ The button re-mappings need to be in their own "psmove" section. This is the def
    }
 ```
 
-Here is what my steamvr.vrsettings file looks like. You don't need to mirror this, but just make sure the "activateMultipleDrivers" option and "psmove" section are in the right place. **Be sure to mind your commas.** Check `vrserver.txt` log to see if there were parse errors.  Many of the settings are described at https://developer.valvesoftware.com/wiki/SteamVR/steamvr.vrsettings.
+Here is what my steamvr.vrsettings file looks like. You don't need to mirror this, but just make sure the "activateMultipleDrivers" option and "psmove" section are in the right place. **Be sure to mind your commas. I strongly recommend pasting your settings file at [JSONLint.com](http://jsonlint.com/) to make sure you didn't mess up the formatting. I put this in bold because I just messed this up myself.** 
+
+Check `vrserver.txt` log to see if there were parse errors.  Many of the settings are described at https://developer.valvesoftware.com/wiki/SteamVR/steamvr.vrsettings.
 
 ```   
 {
