@@ -29,6 +29,9 @@ You might be running CCleaner. If so:
 1. Make sure the tracking is stable 
   - Open the "Test Tracking" option in the "Tracker Settings" menu in `PSMoveConfigTool.exe`
 
+## Phantom controllers showing up in controller list (Win10)
+In Win10, make sure to used the windows default bluetooth driver for your bluetooth adapter, rather than the driver that comes with the adapter. Some have reported issues with phantom controller listings show up (2 controllers listed when only one is connected). Reverting to the windows default bluetooth driver fixed this issue for them.
+
 ## Controller position is noisy in SteamVR
 **NOTE:** If you only have one PS3EYE you will get some jitter in the direction away from the camera. This can be addressed by adding a second camera so that the system can triangulate the controller position. If you are having wild jitter in all directions, then follow these steps.
 
@@ -92,8 +95,3 @@ Some people have reported issues where `PSMoveService.exe` will start but then o
 1. If you're having trouble pairing, calibrating, etc., charge the PSMove controller fully (overnight) before attempting again.
 1. Try pairing them on a PS3, Mac, or Linux. If it won't pair there then the problem is the controllers.
 1. Some bluetooth dongles seem incompatible. I have an ASUS BT-400 that works for me.
-
-## Controller isn't pairing to PC (Win 10, ASUS USB-BT 400 adapter)
-1. Download the driver for the asus usb-bt 400 directly from their [site](https://www.asus.com/Networking/USBBT400/HelpDesk_Download/) instead to using the driver from their CD
-2. Disable Win 10 Disable Driver Signature Verification/Enforcement 
-3. Temporarily disable any anti-virus to make sure it's not interfering 
