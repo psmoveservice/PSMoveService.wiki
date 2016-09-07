@@ -32,6 +32,14 @@ You might be running CCleaner. If so:
 ## Phantom controllers showing up in controller list (Win10)
 In Win10, make sure to used the windows default bluetooth driver for your bluetooth adapter, rather than the driver that comes with the adapter. Some have reported issues with phantom controller listings show up (2 controllers listed when only one is connected). Reverting to the windows default bluetooth driver fixed this issue for them.
 
+## Crash on connecting PS Move Controller 
+In some instances the controller can get into a weird pairing state in Win10. Try the following from Issue [#173](https://github.com/cboulay/PSMoveService/issues/173):
+ 
+1. Connect the PS Move to a PS3 or PS4 or another PC again 
+2. Remove everything motion controller entry from the Bluetooth list and the device manager in Win10
+3. Deleted the controller profiles from the `%appdata%/PSMoveService` folder
+4. Used different USB Ports directly from the backside of the computer (no usb hubs in-between) when re-pairing
+
 ## Controller position is noisy in SteamVR
 **NOTE:** If you only have one PS3EYE you will get some jitter in the direction away from the camera. This can be addressed by adding a second camera so that the system can triangulate the controller position. If you are having wild jitter in all directions, then follow these steps.
 
