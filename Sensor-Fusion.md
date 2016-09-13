@@ -233,7 +233,7 @@ For now, let's assume that the sensor bias is constant and sensor scaling are pr
         * delta_velocity = acceleration, where 'acceleration' is bias&noise&gravity-corrected values directly from accelerometer.
     * Also corrects for lever-arm if accelerometer is not in center-of-gravity.
     * Also update functions for sensor bias
-* [Kraft 2003](http://fusion.isif.org/proceedings/fusion03CD/regular/r93.pdf?)
+* [Kraft 2003](http://fusion.isif.org/proceedings/fusion03CD/regular/r93.pdf?) ([backup link](http://kodlab.seas.upenn.edu/uploads/Arun/UKFpaper.pdf))
     * Details on how to deal with quaternions in the state vector.
         * Process noise only has 3-dimensions for orientation
         * Calculation of sigma points customized for quaternion multiplication using augmented vector
