@@ -221,7 +221,7 @@ For now, let's assume that the sensor bias is constant and sensor scaling are pr
 
 # Reference Papers
 
-* [van der Merwse and Wan, 2003](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.80.1421&rep=rep1&type=pdf)
+* [van der Merwe and Wan, 2003](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.80.1421&rep=rep1&type=pdf)
     * The SRUKF paper that everyone cites, and that is used for most online algorithms.
 * [van der Merwe, Wan, Julier 2004](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf)
     * Multiple UKF formulations, and a specific application of sensor fusion.
