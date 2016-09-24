@@ -77,9 +77,9 @@ In addition to the standard button remapping it is also possible to remap psmove
 ```
    "psmove_touchpad_directions" : {
       "circle" : "touchpad_right",
-      "cross" : "touchpad_left"
+      "cross" : "touchpad_left",
       "triangle" : "touchpad_up",
-      "square" : "touchpad_down",
+      "square" : "touchpad_down"
    }, 
 ```
 
