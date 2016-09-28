@@ -83,6 +83,16 @@ In addition to the standard button remapping it is also possible to remap psmove
    }, 
 ```
 
+If you want to have continuous motion over the touchpad, rather than just snapping to the four corners, you can map the motion of the controller to motion on the touchpad when the touch pad button is pressed. You need to have a psmove button mapped to the "touchpad" button (the "move" button is the most common one to use). Then you need to set the "use_spatial_offset_after_touchpad_press_as_touchpad_axis" flag to true (don't put true in quotes!). You can optionally set the "meters_per_touchpad_units" scale to set how much controller movement corresponds to how much touchpad movement:
+
+```
+   "psmove" : {
+      "move" : "touchpad",
+      "meters_per_touchpad_units" : 0.075,
+      "use_spatial_offset_after_touchpad_press_as_touchpad_axis":true
+   },
+```
+
 Finally it is possible to suppress controller rumble with the "rumble_suppressed" flag:
 
 ```
@@ -131,7 +141,8 @@ Check `vrserver.txt` log to see if there were parse errors.  Many of the setting
       "cross" : "button_8",
       "select" : "button_9",
       "start" : "button_10",
-      "rumble_suppressed" : false
+      "rumble_suppressed" : false,
+      "use_spatial_offset_after_touchpad_press_as_touchpad_axis":true
    }
 }
 ```
