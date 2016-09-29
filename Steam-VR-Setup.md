@@ -23,7 +23,8 @@ If you haven't registered your OpenVR folder yet, run `SteamVR_InitialSetup.bat`
 3. [Optional] If you are trying to use the psmove driver without an HMD, you might want to enable driver_null (no HMD) or set "requireHmd": false.
 4. [Optional] Override the default button mappings.
 5. [Optional] Add virtual touch pad mappings.
-6. [Optional] Set controller filter for 3rd HMD controller.
+6. [Optional] Set controller model offsets.
+7. [Optional] Set controller filter for 3rd HMD controller.
 
 ### PSMove to SteamVR Button Mapping
 The following ps move buttons are available to map from:
@@ -96,6 +97,24 @@ Additionally, if you want to have continuous motion over the touchpad, rather th
       "move" : "touchpad",
       "meters_per_touchpad_units" : 0.075,
       "use_spatial_offset_after_touchpad_press_as_touchpad_axis":true
+   },
+```
+
+###Controller Model Offsets
+There are some game where you want to offset the controller position. This can happen in particular for games where you need one controller to get close to another controller. The most common case is to extend the controller position along the controllers +Y axis like so:
+
+![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ControllerExtendY.png)
+
+The other case is extending the controller along the +Z axis like so:
+
+![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ControllerExtendZ.jpg)
+
+These can be done with the `psmove_extend_y` and `psmove_extend_z` values in the `psmove_settings` section. Units are in meters.
+
+```
+   "psmove_settings" : {
+      "psmove_extend_y" : 0.05
+      "psmove_extend_z" : 0.01
    },
 ```
 
