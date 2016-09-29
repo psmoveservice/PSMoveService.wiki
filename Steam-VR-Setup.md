@@ -21,9 +21,12 @@ If you haven't registered your OpenVR folder yet, run `SteamVR_InitialSetup.bat`
 1. Open `C:\Program Files (x86)\Steam\config\steamvr.vrsettings` 
 2. Set "activateMultipleDrivers" to true.  This is what allows the psmove driver to co-exist with any HMD.
 3. [Optional] If you are trying to use the psmove driver without an HMD, you might want to enable driver_null (no HMD) or set "requireHmd": false.
-4. [Optional] Override the default button mappings .
+4. [Optional] Override the default button mappings.
+5. [Optional] Add virtual touch pad mappings.
+6. [Optional] Set controller filter for 3rd HMD controller.
 
-The following ps move buttons are available:
+### PSMove to SteamVR Button Mapping
+The following ps move buttons are available to map from:
 
   * "ps"
   * "move"
@@ -35,7 +38,7 @@ The following ps move buttons are available:
   * "square"
   * "cross"
 
-The following SteamVR buttons are available: 
+The following SteamVR buttons are available to map to: 
 
   * "system"
   * "application_menu"
@@ -72,7 +75,10 @@ The button re-mappings need to be in their own "psmove" section. This is the def
    },
 ```
 
-In addition to the standard button remapping it is also possible to remap psmove buttons to 4 corners of the touch pad. This is useful for games that require some kind of directional touch pad interaction. 
+###Virtual Touchpad
+The PSMove controller does not have a touch pad like the SteamVR controller has, just buttons. This is problematic for SteamVR games like Space Pirate Trainer or apps like TiltBrush where a touch pad is needed. There are two ways you can emulate a touch pad depending on your needs. You and either emulate pressing the corners of the touch pad or do continuous touch pad emulation
+
+To map the four corners of the touchpad to buttons, you can add the following to the `psmove_touchpad_directions` block:
 
 ```
    "psmove_touchpad_directions" : {
@@ -83,7 +89,7 @@ In addition to the standard button remapping it is also possible to remap psmove
    }, 
 ```
 
-If you want to have continuous motion over the touchpad, rather than just snapping to the four corners, you can map the motion of the controller to motion on the touchpad when the touch pad button is pressed. You need to have a psmove button mapped to the "touchpad" button (the "move" button is the most common one to use). Then you need to set the "use_spatial_offset_after_touchpad_press_as_touchpad_axis" flag to true (don't put true in quotes!). You can optionally set the "meters_per_touchpad_units" scale to set how much controller movement corresponds to how much touchpad movement:
+Additionally, if you want to have continuous motion over the touchpad, rather than just snapping to the four corners, you can map the motion of the controller to motion on the touchpad when the touch pad button is held down. In order to do this, you first need to have a psmove button mapped to the "touchpad" button (the "move" button is the most common one to use). Then you need to set the "use_spatial_offset_after_touchpad_press_as_touchpad_axis" flag to true (don't put true in quotes!). You can optionally set the "meters_per_touchpad_units" scale to set how much controller movement corresponds to how much touchpad movement:
 
 ```
    "psmove" : {
@@ -93,7 +99,21 @@ If you want to have continuous motion over the touchpad, rather than just snappi
    },
 ```
 
-Finally it is possible to suppress controller rumble with the "rumble_suppressed" flag:
+###HMD Controller (3rd controller) filtering
+Some people use a third psmove controller for head tracking (GearVR or Cardboard) in conjunction with FreePIE. In this instance you don't want SteamVR to use the controller used for the HMD since some games will arbitrarily pick a controller to use for a hand. If this is a case for you, you can use `psmove_filter_hmd_serial` to tell SteamVR to ignore a controller with a given serial number. The "serial number" is actually the Bluetooth MAC address of the controller. You can find the serial number for a given controller in the controller settings page
+
+![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Controller_MAC_Address.jpg)
+
+You can then put this serial number into the steamvr.vrsettings block:
+
+```
+   "psmove_settings" : {
+      "psmove_filter_hmd_serial" : "00:06:f7:92:03:a4"
+   },
+```
+
+###Rumble Suppression
+Sometimes you may want to turn off rumble (Typically for debugging purposes). This can be done with the "rumble_suppressed" flag:
 
 ```
    "psmove" : {
@@ -101,6 +121,7 @@ Finally it is possible to suppress controller rumble with the "rumble_suppressed
    },
 ```
 
+###Example steamvr.vrsettings
 Here is what my steamvr.vrsettings file looks like. You don't need to mirror this, but just make sure the "activateMultipleDrivers" option and "psmove" section are in the right place. **Be sure to mind your commas. I strongly recommend pasting your settings file at [JSONLint.com](http://jsonlint.com/) to make sure you didn't mess up the formatting. I put this in bold because I just messed this up myself.** 
 
 Check `vrserver.txt` log to see if there were parse errors.  Many of the settings are described at https://developer.valvesoftware.com/wiki/SteamVR/steamvr.vrsettings.
