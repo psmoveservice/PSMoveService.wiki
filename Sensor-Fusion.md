@@ -260,3 +260,5 @@ For now, let's assume that the sensor bias is constant and sensor scaling are pr
     * Appendix has Matlab code implementing the van der Merwe and Julier, 2004 algorithm, including some adjustments for quaternions. Starts at page 103. Has direct references to the above paper, but some of the code reference points are a bit off.
 * [Yuan et al., Sensors, 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4481946/pdf/sensors-15-10872.pdf)
     * Some details on how to deal with quaternions in UKF.
+* [Matlab code by Yi Cao, 2008](https://www.mathworks.com/matlabcentral/fileexchange/18217-learning-the-unscented-kalman-filter)
+    * Simple Matlab code for UKF, non-augmented, non-squareroot.
