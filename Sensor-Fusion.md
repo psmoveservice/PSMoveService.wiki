@@ -223,6 +223,8 @@ For now, let's assume that the sensor bias is constant and sensor scaling are pr
 
 * [van der Merwe and Wan, 2003](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.80.1421&rep=rep1&type=pdf)
     * The SRUKF paper that everyone cites, and that is used for most online algorithms.
+* [van der Merwe and Julier, 2004](http://www.gatsby.ucl.ac.uk/~byron/nlds/julier04.pdf)
+    * First example of the augmented state vector
 * [van der Merwe, Wan, Julier 2004](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.734&rep=rep1&type=pdf)
     * Multiple UKF formulations, and a specific application of sensor fusion.
     * Algorithm is different to their previous, more highly cited paper.
@@ -254,3 +256,7 @@ For now, let's assume that the sensor bias is constant and sensor scaling are pr
     * Includes Matlab code.
 * Excellent [filterpy notebook](http://nbviewer.jupyter.org/github/rlabbe/Kalman-and-Bayesian-Filters-in-Python/blob/master/10-Unscented-Kalman-Filter.ipynb) and its accompanying [repository](https://github.com/rlabbe/filterpy)
     * Great UKF explanation, though it doesn't have SRUKF.
+* [Diaz 2010](http://www.dtic.mil/dtic/tr/fulltext/u2/a536386.pdf)
+    * Appendix has Matlab code implementing the van der Merwe and Julier, 2004 algorithm, including some adjustments for quaternions. Starts at page 103. Has direct references to the above paper, but some of the code reference points are a bit off.
+* [Yuan et al., Sensors, 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4481946/pdf/sensors-15-10872.pdf)
+    * Some details on how to deal with quaternions in UKF.
