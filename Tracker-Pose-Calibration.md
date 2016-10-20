@@ -66,9 +66,6 @@ Place the PSMove controller standing upright at sample location #1. You should s
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/TrackerPose/SampleLocation.jpg)
 
-##Aligning HMD Tracking Space
-After you're done sampling PSMove locations, if you have an HMD attached you'll be asked to place the HMD at the center of the calibration mat. Line the front of the HMD with the "HMD" line on the mat and make sure its level. NOTE: If you had your HMD sitting on a level surface already, make sure it's not level before you get to this calibration stage or it will start sampling before you are ready.
-
 ##Testing the Calibration
 If all went well you should see the camera frustums for each tracking camera you have as well as the tracked PSMove controller position. Hopefully when you hold the PSMove close to your HMD is should be correspondingly close on screen. If things look way off, try re-running the calibration. 
 
