@@ -11,7 +11,7 @@ Thanks for offering! The best place to look is the [Issues](https://github.com/c
 If the FAQ, the wiki, or the list of resolved issues fail to answer your question join us in the the [PSMoveService Google Group](https://groups.google.com/forum/#!forum/psmoveservice). There are several people there who have experience debugging problems with the PSMoveService. With your help, we can make the troubleshooting wiki more extensive!
 
 ###How can I request a feature?
-Always post new requests to the [Issues](https://github.com/cboulay/PSMoveService/issues) page and apply the "feature request" label to them. I'll look for new "feature request" issues and either convert them to a "task" once I've had a chance to comment on them. If it's not a request I can get to right away, I'll throw a "help wanted" label on it.
+I would recommend starting a discussion on the [PSMoveService Google Group](https://groups.google.com/forum/#!forum/psmoveservice) first about the feature. It'll get more visibility there. And it's possible that someone might already have a solution for you. If after some discussion it sounds like there is some new work needed we'll have you file a new issue on the [Issues](https://github.com/cboulay/PSMoveService/issues). If it's not a request I can get to right away, I'll throw a "help wanted" label on it.
 
 ###How can I report a bug?
 Always post bugs to the [Issues](https://github.com/cboulay/PSMoveService/issues) page and apply the "bug" label. Ideally the more information a bug has the easier it is for us to fix. Depending on the kind of bug any of the following might be useful to include in the writeup and/or attach in a zip:
