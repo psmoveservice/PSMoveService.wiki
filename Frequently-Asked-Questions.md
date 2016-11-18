@@ -19,7 +19,6 @@ Always post bugs to the [Issues](https://github.com/cboulay/PSMoveService/issues
   * Steps on what you did that led to the crash
   * The config files in %appdata%\PSMoveService
   * The log file for the service or the config tool
-    + TODO: This needs more detail. Log file locations vary based on how the service is run.
   * Callstack
   * Screenshot
   * Video
