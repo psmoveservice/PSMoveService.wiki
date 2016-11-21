@@ -88,15 +88,14 @@ Before you get started, think about whether you want to build for 32-bit or 64-b
 1. Homebrew
     * I am opting for a system install of dependent libraries where possible, instead of project-specific.
     * Install [homebrew](http://brew.sh/) if you do not already have it.
-1. OpenCV
     * `brew update`
+1. OpenCV
     * `brew tap homebrew/science`
-    * `brew install opencv3`
+    * `brew install opencv3 --HEAD --with-contrib --with-python3 --with-qt5 --with-static --without-test`
 1. Boost
     * `brew install boost`
 1. protobuf
-    * `brew install protobuf --devel` or `sudo port install protobuf3-cpp` if using macports.
-    * It will likely be necessary to drop the --devel flag after >= 3.0 becomes stable.
+    * `brew install protobuf`
 1. libusb
     * Currently I am using brew's libusb (`brew install libusb`), but previously I had to build myself (can't remember why); see below.
     * `cd thirdparty/libusb`
@@ -111,7 +110,7 @@ Before you get started, think about whether you want to build for 32-bit or 64-b
 ### Generate PSMoveService Xcode project files
 
 1. `mkdir build && cd build`
-1. `cmake -G Xcode ..`
+1. `cmake .. -G Xcode`
 
 ### Build PSMoveService
 
