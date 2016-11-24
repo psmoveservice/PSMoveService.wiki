@@ -91,7 +91,7 @@ Before you get started, think about whether you want to build for 32-bit or 64-b
     * `brew update`
 1. OpenCV
     * `brew tap homebrew/science`
-    * `brew install opencv3 --HEAD --with-contrib --with-python3 --with-qt5 --with-static --without-test`
+    * `brew install opencv3 --HEAD --without-test`
 1. Boost
     * `brew install boost`
 1. protobuf
