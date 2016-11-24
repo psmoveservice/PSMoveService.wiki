@@ -89,6 +89,8 @@ Before you get started, think about whether you want to build for 32-bit or 64-b
     * I am opting for a system install of dependent libraries where possible, instead of project-specific.
     * Install [homebrew](http://brew.sh/) if you do not already have it.
     * `brew update`
+1. Eigen3
+    * `brew install eigen`
 1. OpenCV
     * `brew tap homebrew/science`
     * `brew install opencv3 --HEAD --without-test`
