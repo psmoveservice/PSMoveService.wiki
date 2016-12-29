@@ -203,3 +203,9 @@ You can also use "vrcmd --pollposes" (followed by an index number to limit the o
 1. Stop SteamVR
 2. Run `SteamVR_UninstallDriver.bat`
 3. Run SteamVR. The additional base station and controller icons in the SteamVR status window should now be gone.
+
+##Launching SteamVR
+If all the setup worked correctly when you launch SteamVR you should see a tracking camera icon for each ps3eye camera attached and a controller icon for each controller attached in the SteamVR status window (minus one controller if you are filtering one out to use for HMD tracking). When you put on your headset you'll be greeted with a green intstructional  [overlay](https://github.com/cboulay/PSMoveService/blob/master/src/openvr_plugin/resources/overlays/need_alignment_gesture.png?raw=true) asking you to hold the controller to your face and then press start+select. This will align the HMD and PSMove tracking spaces (hopefully). Every time you restart SteamVR you'll be re-prompted with this overlay. You can also redo the select+start alignment at any time.
+
+##Orientation Re-centering
+If you want to recent a controller that has drifted orientation, point the controller down the forward direction of the calibration mat (the -Z direction) and hold the select button for a quarter second.
