@@ -5,15 +5,17 @@ Welcome to the PSMoveService wiki!
  * [[Building from source]]
 
 #Initial Setup Video
-YouTuber [VirtuallyChris](https://www.youtube.com/channel/UCeHc0xNYWSSoS1aBZ_xmDbw) has put together this really excellent setup video:
+
+For all releases >= Alpha5.0, YouTuber [DaleyTech](https://www.youtube.com/channel/UCBTwc8lXPJFYY6TqXOMYZ4g) made this great setup that covers both PSMoveService setup and configuration with a RiftCat headset.
+
+[<img src="https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/setup_video2_image.jpg">](https://www.youtube.com/watch?v=QEraN1r_5Nw)
+
+For all releases < Alpha5.0 setup video,
+there is YouTuber's [VirtuallyChris](https://www.youtube.com/channel/UCeHc0xNYWSSoS1aBZ_xmDbw) original setup video. Though most of the info in there is still relevant (with the exception of the HMD calibration step which no longer exists).
 
 [<img src="https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/setup_video_image.png">](https://www.youtube.com/watch?v=XiLYa1EZL04)
 
-https://www.youtube.com/watch?v=XiLYa1EZL04
-
-All of the steps in the video are also listed in the following section, but it's probably best to watch the video first to get a sense of what's involved.
-
-**NOTE** The HMD calibration alignment info in this video is out of date. You no longer place the HMD on the calibration mat in the final stage of the camera pose tool. Instead you now are prompted in the SteamVR compositor with this [overlay](https://github.com/cboulay/PSMoveService/blob/master/src/openvr_plugin/resources/overlays/need_alignment_gesture.png?raw=true) asking you to hold the controller to your face and then press start+select. This will align the HMD and PSMove tracking spaces (hopefully).
+All of the steps in boths video are also listed in the following section, but it's probably best to watch the video for the release you downloaded first to get a sense of what's involved.
 
 #Initial Setup Documentation
 The following sections outline how to setup the PSMoveService for use on Win10 or OS X.
