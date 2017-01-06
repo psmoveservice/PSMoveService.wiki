@@ -12,6 +12,13 @@ NOTE: You must restart SteamVR for the new alignment to take effect.
 Following that should result in the forward directions being aligned.
 ## PSMoveService isn't starting
 ### Getting "EXCEPTION - PSMoveService - boost::interprocess::intermodule_singleton initialization failed" in the logs
+
+You might also be missing a windows event that boost needs to compute system up-time, see [boost issue #12137](https://svn.boost.org/trac/boost/ticket/12137) for details. 
+
+1. Reboot your machine
+2. Open zadig and reinstall the libusb driver for the cameras if the libusb driver is no longer associated
+3. Try re-running the service
+
 You might be running CCleaner. If so:
 
 1. Go to `C:\Users\<username>\AppData\Roaming` and delete the PSMoveService folder (backup/rename first)
