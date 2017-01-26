@@ -15,7 +15,8 @@ The instructions below apply to our customized version of the [PS3EYEDriver wrap
 ##Pre-Install
 Download UsbDeview from [Nirsoft.net](http://www.nirsoft.net/utils/usbdeview-x64.zip). This is a handy utility for showing all connected usb devices attached to your system and what drivers they are running. Once downloaded, launch `usbdeview.exe`.
 
-1. After you have plugged in the PS Eye camera you should see entries for the camera and the microphone of the ps3 eye. 
+1. After you have plugged in the PS Eye camera you should see entries for the camera and the microphone of the ps3 eye.
+    * The cameras take a lot of USB bandwidth. This is especially a concern if using more than one camera. We have some tips [here](https://github.com/cboulay/PSMoveService/wiki/Troubleshooting-(Windows)#general-weird-camera-behavior-clean-camera-driver-reinstall) on how to manage your camera-connections. Also see [what Oculus has to say](https://www.oculus.com/blog/oculus-roomscale-balancing-bandwidth-on-usb/) on the matter.
 2. Under the "service name" column for the camera you should see "usbccgp" for the camera device and "usbaudio" for the audio device. 
   a. If you don't see "usbccgp" for the camera, right-click on the entry with the purple dot and select "uninstall selected devices", after which, unplug the ps3eye camera, and then plug it back in.
 3. Close usbdeview
