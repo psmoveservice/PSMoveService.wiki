@@ -78,6 +78,7 @@ Some people have reported issues where `PSMoveService.exe` will start but then o
 4. Open USBDeview as admininistrator
 5. Sort the devices by the "VendorID" colomn. 
 6. Look for VendorID 1415 (Nam Tai E&E Products Ltd), ProductID 2000 (PS3Eye)
+7. Peruse the same [tips](https://www.oculus.com/blog/oculus-roomscale-balancing-bandwidth-on-usb/) Oculus provides for not saturating their cameras.
 
 ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Troubleshooting/OldDrivers.jpg)
 
