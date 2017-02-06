@@ -29,6 +29,7 @@ The following sections outline how to setup the PSMoveService for use on Win10 o
 6. [[Color Filter Calibration]] 
 7. [[Tracker Pose Calibration]]
 8. [[Steam VR Setup]]
+9. [[PSNavi Setup]]
 
 #Troubleshooting
 [[Troubleshooting-(Windows)]]
