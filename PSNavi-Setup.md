@@ -120,6 +120,17 @@ Once a PSNavi is assigned to a PSMove controller button pressed on the PSNavi wi
    },  
 ```
 
+#Attaching the PSNavi to the PSMove
+If you want to attach a PSMove controller to a PSNavi Xierion has kindly designed a clip you can 3D print that will hold both controllers.
+
+![](https://github.com/cboulay/PSMoveService/blob/master/docs/PSNavi/NaviClip.jpg?raw=true)
+
+You can download the STL file for the clip [here](https://github.com/cboulay/PSMoveService/raw/master/docs/PSNavi/PSMove.STLs.zip)
+
+If you don't have access to a 3D printer, you can order a clip from [Shapeways](https://www.shapeways.com/) for as little as $16USD (shipping not included).
+
+See [issue #281](https://github.com/cboulay/PSMoveService/issues/281) for full discussion.
+
 #Why is this so complicated
 Whew! You made it all the way to the bottom. So at this point you may be asking yourself: Why do I have to do all this setup for the PSNavi? Why do I need to use ScpToolkit to make this work? Great questions! As I mentioned in the overview, the PSNavi is a wierd controller. Many modern controllers will present a standard Human Interface Device (HID) protocol to the operating system. A controller has a standard set of "HID reports" you can query from the controller. This makes it easy to write code to access the controllers over USB and Bluetooth. 
 
