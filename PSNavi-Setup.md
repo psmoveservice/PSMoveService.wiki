@@ -39,7 +39,7 @@ Before installing ScpToolkit make sure to unplug the Bluetooth dongle you normal
 1. With your dedicated bluetooth dongle you want to use for the PSNavi controllers plugged in, launch [USBDeview](http://www.nirsoft.net/utils/usb_devices_view.html). 
 2. Find the device name, vendor id and product id of the dedicated bluetooth adapter. 
   - For the ASUS BT-400 bluetooth device name is "BCM920702", the vendor id is "0b05" and the product id is "17cb". 
-3. Take a screenshot or write these down. You'll need these in the next step.
+3. save the information for the device as a text file with ctrl+s or take a screenshot. You'll need these in the next step.
 
 ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/PSNavi/BluetoothAdapter.jpg)
 
