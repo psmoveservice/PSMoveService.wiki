@@ -48,7 +48,7 @@ Also go ahead and plug all of the PSNavi controllers into USB now. The ScpToolki
 ##Run the ScpToolkit Installer
 Go ahead and launch the ScpToolkit_Setup.exe at this point. After the files for the toolkit install you should be presented with the "ScpToolkit Driver Installer". 
 
-1. Make sure "Install Bluetooth driver" and "Install Dualshock 3 driver" and checked and that "Install DualShock4 driver" is **unchecked**.
+1. Make sure "Install Bluetooth driver" and "Install Dualshock 3 driver" are checked and that "Install DualShock4 driver" is **unchecked**.
 2. Check the down arrow next to "Choose Bluetooth dongles to install"
 3. Check the entry that corresponds to the bluetooth adapter information you saved from earlier
   - In my case: BCM920702 (VID:0B05, PID:17cb) 
@@ -60,7 +60,7 @@ Go ahead and launch the ScpToolkit_Setup.exe at this point. After the files for 
 
 ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/PSNavi/ScpToolkitInstall.jpg)
 
-##Lauch the SCPMonitor
+##Launch the SCPMonitor
 After the install completes you should see the "SCPMonitor" icon in your task tray:
 
 ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/PSNavi/SCPTrayIcons.jpg)
