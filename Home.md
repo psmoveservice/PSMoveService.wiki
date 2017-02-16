@@ -30,6 +30,7 @@ The following sections outline how to setup the PSMoveService for use on Win10 o
 7. [[Tracker Pose Calibration]]
 8. [[Steam VR Setup]]
 9. [[PSNavi Setup]]
+10. [[PSVR Positional Tracking setup]]
 
 #Troubleshooting
 [[Troubleshooting-(Windows)]]
