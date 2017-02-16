@@ -35,7 +35,7 @@ Now you need to attach this controller to the PSVR or to your head. How you do i
 
 ##Step 3: Running SteamVR
 
-You can now run SteamVR. You should see 2 controllers in the SteamVR pannel. If you see 3, you forgot to filter the 3rd controller (check wiki). If you see none, check if positional tracking by putting on the PSVR. If it works, there might be a small problem with the PSMoveService-SteamVR link. Try to restart the service, or your computer, and make sure you have enabled the use of multiple drivers in steamvr.vrsettings (and check that the file is formatted properly). If even positional tracking doesn't work, PSMoveService is not working. Check if it's running and if it detects the controllers. If not, again, try to restart.
+You can now run SteamVR. You should see 2 controllers in the SteamVR pannel. If you see 3, you forgot to filter the 3rd controller (check wiki). If you see none, check if positional tracking is working by putting on the PSVR and the 3rd controller. If it works, there might be a small problem with the PSMoveService-SteamVR link. Try to restart the service, or your computer, and make sure you have enabled the use of multiple drivers in steamvr.vrsettings (and check that the file is formatted properly). If even positional tracking doesn't work, PSMoveService is not working. Check if it's running and if it detects the controllers. If not, again, try to restart.
 
 ###Note
 
