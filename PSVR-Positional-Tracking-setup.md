@@ -10,7 +10,7 @@ Go through the install process, and make sure the PSVR Windows drivers are corre
 
 Open TrinusPSVR, and check if the SteamVR drivers are installed properly. This should be done automatically. If not, there might be a problem with the Steam install path. One of the solutions might be to re-install Steam at its default location.
 
-Make sure the PSVR is properly connected to your computer (explained in the **How-to** tab). Also make sure the PSVR is one (white LED on the processing unit), as Trinus PSVR cannot start the headset. If it's red, just press the power button on the PSVR cable.
+Make sure the PSVR is properly connected to your computer (explained in the **How-to** tab). Also make sure the PSVR is on (white LED on the processing unit), as Trinus PSVR cannot start the headset. If it's red, just press the power button on the PSVR cable.
 
 Before pressing **Start** in the **Main** tab, put the PSVR on a flat surface, like the floor or a well balanced table. This is because the PSVR gyroscope has some drift which is normally corrected by the PS4 camera, but here the only thing that can be done is to sample the drift for a short while and try to compensate for it. Because of that, do not touch the headset for a couple of seconds when pressing **Start**. Also, note that the compensation is not perfect, and the PSVR will still have a very slow drift, usually to the left. This can be corrected by pressing **Reset** next to **Reset view**, which will take the current orientation as the new reference. It would also be a good idea to bind a keyboard key to this command, as this will be more convenient when resetting the view while in game.
 
@@ -25,7 +25,6 @@ First, in Trinus PSVR, go to **Advanced** tab and in the text field on the right
 Make sure the FreePIE platform is installed (seems required). Download here http://andersmalmgren.github.io/FreePIE/
 
 Download PSMove FreePIE Bridge here https://bitbucket.org/hawkinse/psmovefreepiebridge/downloads
-
 Keep the extracted files in a folder as there is no install.
 
 When starting the program, write 1 as the number of controllers, then the id of the one you want to use (between 0 and 2 if you have 3 controllers connected), and then say no (just **n**) when asking if you want a custom color. Saying no will use the color that was chosen in the PSMoveService config tool, and is thus less error-prone. You can tell which controller is being used because the bulb will light up (SteamVR must not be running for the other controllers' bulb to be off). To avoid doing this every time, a .bat command can be used. Edit TrackThirdControllerExample.bat (right-click on it then **Edit**) and change the last line arguments to be **-t (id of your PSMove) -c -1** and add a last argument -x if you want to hide the console when the program is running. If you make sure to always connect your controllers in the same order, this .bat can be used to always use the right controller in a single click.
