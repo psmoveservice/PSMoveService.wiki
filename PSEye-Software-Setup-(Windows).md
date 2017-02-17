@@ -27,7 +27,7 @@ http://files.ipisoft.com/drivers/PlayStation3_Eye_iPi-x64.msi
 
 http://files.ipisoft.com/drivers/PlayStation3_Eye_iPi-x86.msi 
 
-Result in 'Device Manager'
+Result in 'Device Manager', tested successfully in Windows 10 x64:
 
 ![](http://i.imgur.com/4Kdyp96.jpg)
 
