@@ -26,7 +26,8 @@ Result in 'Device Manager'
 
 ![](http://i.imgur.com/4Kdyp96.jpg)
 
-Source info: http://docs.ipisoft.com/User_Guide_for_Multiple_PS_Eye_Cameras_Configuration 
+Source info: 
+http://docs.ipisoft.com/User_Guide_for_Multiple_PS_Eye_Cameras_Configuration 
 
 ##Pre-Install
 Download UsbDeview from [Nirsoft.net](http://www.nirsoft.net/utils/usbdeview-x64.zip). This is a handy utility for showing all connected usb devices attached to your system and what drivers they are running. Once downloaded, launch `usbdeview.exe`.
