@@ -18,6 +18,7 @@ The instructions below apply to our customized version of the [PS3EYEDriver wrap
 The instalation is very simple, just download the driver for your Windows OS architecture and all PSEYE Cameras should be recognized.
 
 Downloads:
+
 64-bit OS:
 
 http://files.ipisoft.com/drivers/PlayStation3_Eye_iPi-x64.msi 
