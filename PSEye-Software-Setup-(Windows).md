@@ -19,9 +19,11 @@ The instalation is very simple, just download the driver for your Windows OS arc
 
 Downloads:
 64-bit OS http://files.ipisoft.com/drivers/PlayStation3_Eye_iPi-x64.msi 
+
 32-bit OS http://files.ipisoft.com/drivers/PlayStation3_Eye_iPi-x86.msi 
 
 Result in 'Device Manager'
+
 ![](http://i.imgur.com/4Kdyp96.jpg)
 
 Source info: http://docs.ipisoft.com/User_Guide_for_Multiple_PS_Eye_Cameras_Configuration 
