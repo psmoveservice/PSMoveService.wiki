@@ -4,7 +4,11 @@ There are many different ways to get the PS Eye working on a Windows PC. This is
 
 Driver | Cost | Notes
 --- | --- | ---
-**IPISoft PS3EYEDriver** | Free | Exposes the camera as a DirectShow object so can be used easily by this and other software (e.g. Skype, I think, no guarantees). Supports multiple cameras. The most easy PSEYE driver setup ! Downloads 64-bit OS http://files.ipisoft.com/drivers/PlayStation3_Eye_iPi-x64.msi  and 32-bit OS http://files.ipisoft.com/drivers/PlayStation3_Eye_iPi-x86.msi Source info http://docs.ipisoft.com/User_Guide_for_Multiple_PS_Eye_Cameras_Configuration
+**IPISoft PS3EYEDriver** | Free | Exposes the camera as a DirectShow object so can be used easily by this and other software (e.g. Skype, I think, no guarantees). Supports multiple cameras. 
+The most easy PSEYE driver setup ! 
+Downloads 64-bit OS http://files.ipisoft.com/drivers/PlayStation3_Eye_iPi-x64.msi  
+and 32-bit OS http://files.ipisoft.com/drivers/PlayStation3_Eye_iPi-x86.msi 
+Source info http://docs.ipisoft.com/User_Guide_for_Multiple_PS_Eye_Cameras_Configuration
 **PS3EYEDriver** | Free | Wraps libusb. Open source and continues to be worked on so sometimes can be flaky. Supports as many cameras as there is bandwidth for. Instructions are below.
 **CL Eye Platform Driver** | $2.99 USD | Exposes the camera as a DirectShow object so can be used easily by this and other software (e.g. Skype, I think, no guarantees). Only supports one camera.
 **CL Eye Platform SDK** | $4.99 USD | Supports multiple cameras. Only works if you use your own (non-redistributable, developer version) CLEyeMulticam.dll. Delete the dll that comes with PSMoveService to use the DLL that gets installed with the SDK.
