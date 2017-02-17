@@ -10,12 +10,13 @@ Driver | Cost | Notes
 **CL Eye Platform SDK** | $4.99 USD | Supports multiple cameras. Only works if you use your own (non-redistributable, developer version) CLEyeMulticam.dll. Delete the dll that comes with PSMoveService to use the DLL that gets installed with the SDK.
 **CL Eye redistributable + registered camera** | $?? USD * n_cameras | Apparently, after you register your cameras, the redistributable CLEyeMulticam.dll that we supply works. I don't think I ever correctly registered my camera so I don't know if it actually works.
 
-The instructions below apply to our customized version of the [PS3EYEDriver wrapper](https://github.com/HipsterSloth/PS3EYEDriver/tree/psmoveservice) around [libusb](http://libusb.info/). For this service to work you will need to use a PS Eye camera and that camera will need to be installed on your system using libusb. Installation steps follow below.
-
 #Setup the camera drivers
-## IPIsoft PSEYE Driver Installation
 
-The instalation is very simple, just download the driver for your Windows OS architecture and all PSEYE Cameras should be recognized. IPISoft is a software for Motion Capture Full Body system, so the designed of this pseye driver and the main objective is not for the use with the PSMoveService (opensource software), do not spam the support of IPISoft with questions about this driver, use at your own risk.
+## Option A) IPIsoft PSEYE Driver Installation
+
+**NOTE: If you have already install libusb based drivers, please uninstall those drivers first in Windows device manager**
+
+This installation option is very simple. Just download the driver for your Windows OS architecture and all PSEYE Cameras should be recognized. IPISoft is software for Motion Capture Full Body system. This PS3Eye driver driver was not originally intended to be used with PSMoveService (opensource software), though it does appear to work. Therefore, please do not spam the support of IPISoft with questions about this driver. Use at your own risk.
 
 Downloads:
 
@@ -34,9 +35,12 @@ Result in 'Device Manager', tested successfully in Windows 10 x64:
 Source info: 
 http://docs.ipisoft.com/User_Guide_for_Multiple_PS_Eye_Cameras_Configuration 
 
-Note: If you want to use other free driver continue reading the installation tasks bellow.
+## Option B) Libusb PSEYE Driver Installation
 
-##Pre-Install
+The instructions below apply to our customized version of the [PS3EYEDriver wrapper](https://github.com/HipsterSloth/PS3EYEDriver/tree/psmoveservice) around [libusb](http://libusb.info/). 
+
+### Libusb Driver Pre-Install
+
 Download UsbDeview from [Nirsoft.net](http://www.nirsoft.net/utils/usbdeview-x64.zip). This is a handy utility for showing all connected usb devices attached to your system and what drivers they are running. Once downloaded, launch `usbdeview.exe`.
 
 1. After you have plugged in the PS Eye camera you should see entries for the camera and the microphone of the ps3 eye.
@@ -47,7 +51,7 @@ Download UsbDeview from [Nirsoft.net](http://www.nirsoft.net/utils/usbdeview-x64
 
 ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/USBCameraPreInstall.jpg)
 
-## Installing the libusb drivers
+### Libusb Driver Install
 Download the Zadig usb utility from [here](http://zadig.akeo.ie/). This is another handy usb utility for installing custom usb drivers. In our case we're going to use it to install the libusb driver over the top of the default Windows driver for the PS Eye camera. Once downloaded, Launch `zadig_2.2.exe`. 
 
 1. From the options menu launch select "List all devices"
@@ -58,7 +62,7 @@ Download the Zadig usb utility from [here](http://zadig.akeo.ie/). This is anoth
 
 ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ZadigInstall.jpg)
 
-##Post-Install
+### Libusb Driver Post-Install
 1. Launch `usbdeview.exe` again.
 2. You should now see an entry in the "service name" column for the PS3Eye camera that says "libusb0"
   a. If you don't see "libusb0" for the camera, right-click on the entry with the purple dot and select "uninstall selected devices", then unplug the ps3eye camera, then plug it back in, and try reinstalling the lib usb driver.
@@ -66,7 +70,7 @@ Download the Zadig usb utility from [here](http://zadig.akeo.ie/). This is anoth
 
 ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/USBCameraPostInstall.jpg)
 
-### Testing
+## Testing
 Now that the camera drivers are installed you should be able to run `test_camera.exe` and see a video feed (640x480/60Hz) for each camera you have plugged in (up to 3 cameras max).
 
 If `test_camera.exe` closes immediately, or the video feed is stuck on a solid color, don't panic. This is sadly a common occurrence, especially on a initial setup. It's quite likely that you have to [do some driver shenanigans in zadig](https://github.com/cboulay/PSMoveService/wiki/Troubleshooting-%28Windows%29#cameras-arent-showing-up-using-libusb-driver) to make this work. 
