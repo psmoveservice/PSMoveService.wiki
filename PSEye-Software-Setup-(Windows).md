@@ -15,7 +15,7 @@ The instructions below apply to our customized version of the [PS3EYEDriver wrap
 #Setup the camera drivers
 ## IPIsoft PSEYE Driver Installation
 
-The instalation is very simple, just download the driver for your Windows OS architecture and all PSEYE Cameras should be recognized. IPISoft is a software for Motion Capture Full Body system, so the designed of this pseye driver and the main objective is not for the use with the PSMoveService that is a opensource software, do not spam the support of IPISoft with questions about this driver, use at your own risk.
+The instalation is very simple, just download the driver for your Windows OS architecture and all PSEYE Cameras should be recognized. IPISoft is a software for Motion Capture Full Body system, so the designed of this pseye driver and the main objective is not for the use with the PSMoveService (opensource software), do not spam the support of IPISoft with questions about this driver, use at your own risk.
 
 Downloads:
 
