@@ -30,6 +30,11 @@ Proceed to [Binding a PSNavi to a PSMove](https://github.com/cboulay/PSMoveServi
 #Connecting over Bluetooth
 Connecting over bluetooth is a bit more involved because we have to use the 3rd party controller tool [ScpToolkit](https://github.com/nefarius/ScpToolkit). The ScpToolkit makes DualShock3 and PSNavi controllers appears to windows as an XBox360 controller. However in order for ScpToolkit to manage controllers over bluetooth **you need a second dedicated bluetooth adapter**. I recommend getting a second ASUS BT-400 for this purpose.
 
+##Bluetooth Setup video
+If you prefer a video setup guide, Chris Daley made this handy video for configuring the PSNavi controller over Bluetooth. He goes over the same steps listed below.
+
+[<img src="https://github.com/cboulay/PSMoveService/blob/master/docs/PSNavi/setup_video.jpg?raw=true">](https://www.youtube.com/watch?v=EClXaqKN5ao)
+
 ##Downloading ScpToolkit
 You want to download the [1.6.238.16010 version](https://github.com/nefarius/ScpToolkit/releases/tag/v1.6.238.16010) of the ScpToolkit. PSNavi support apparently is [broken](https://github.com/nefarius/ScpToolkit/issues/505) in the 1.7+ versions.
 
