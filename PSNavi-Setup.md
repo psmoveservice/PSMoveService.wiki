@@ -144,3 +144,12 @@ Because the PSNavi controller doesn't have a proper interface you have to write 
 The Bluetooth side however is a nightmare. Bluetooth is actually a [suite of protocols](https://en.wikipedia.org/wiki/List_of_Bluetooth_protocols). Bluetooth communication to a PSNavi is manged by the "Asynchronous Connection-less" or ACL radio link in conjunction with the "Logical link control and adaptation protocol" or L2CAP. In order to communicate with a bluetooth device directly this way (something the OS usually manages for you with HID interfaces), you have to completely take control of a bluetooth adapter and then deal with the ACL and L2CAP protocol management. This is a TON of new code to be adding to PSMoveService just to support one controller type. And I have yet to find a good lightweight cross platform library for bluetooth.
 
 ScpToolkit already does all of the bluetooth connection management. And on top of that, because it emulates the XBox360 controller you can use the PSNavi controller in other games. From my point of it made a lot more sense to just leverage ScpToolkit instead of trying to made PSMoveService an all in one service. And honestly, if I hadn't done it this way it probably would have been another few months before I got PSNavi support implemented.
+
+#Steam Native Button Configuration
+Since the PSNavi is now recognised as an XBox controller Steam will try to use it independently which will interfere in the menu and possibly some games. To remove these button assignments [follow this guide](https://www.howtogeek.com/234427/how-to-remap-buttons-on-your-steam-controller/) to edit the configuration under 
+`Settings -> Base Configuration -> Big Picture configuration -> DEFAULT`.
+
+The PS button may also not work correctly as it is used by the XBox Game Bar. If this is the case open the Game Bar with the PS button (or Win+G), select settings and un-check "Open Game Bar using **X** on a controller". Sometimes this assignment disrupts the button's function even when the Game Bar is not enabled so Game DVR must first be turned on in the XBox app under 
+`Settings -> Game DVR -> Record game clips and screenshots using Game DVR`.
+
+![](https://cloud.githubusercontent.com/assets/15001389/23162053/6ade5ca0-f824-11e6-8e0e-5e30137136f9.png)
