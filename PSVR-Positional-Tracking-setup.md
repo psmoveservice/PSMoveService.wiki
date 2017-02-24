@@ -20,7 +20,7 @@ At this stage, the PSVR is ready to be used with head-tracking only.
 ##Step 2: Install and set-up PSMove FreePIE Bridge and enable positional tracking
 (Steps for PSMove FreePIE Bridge version 11)
 
-First, in Trinus PSVR, go to **Advanced** tab and in the text field on the right set **posIndex** to 0. The first few rows of the text field should now be:
+First, in Trinus PSVR, go to **Advanced** tab and, if needed, set **posIndex** to 0 in the text field on the right. Also make sure that the **FreePIE Input for SteamVR** checkbox is ticked. The first few rows of the text field should now be:
 ```
 {
 "head":{
