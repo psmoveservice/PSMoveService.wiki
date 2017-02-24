@@ -20,15 +20,28 @@ At this stage, the PSVR is ready to be used with head-tracking only.
 ##Step 2: Install and set-up PSMove FreePIE Bridge and enable positional tracking
 (Steps for PSMove FreePIE Bridge version 11)
 
-First, in Trinus PSVR, go to **Advanced** tab and in the text field on the right set **posIndex** to 0. This will tell Trinus to read the first element of the FreePIE array as positional data. The software used below will take care of putting the positional data of one of the controllers in this FreePIE array.
+First, in Trinus PSVR, go to **Advanced** tab and in the text field on the right set **posIndex** to 0. The first few rows of the text field should now be:
+```
+{
+"head":{
+"rotIndex":-1,
+"posIndex":0,
+"posScale":0.1,
+"enabled":true
+},
+```
+This will tell Trinus to read the first element of the FreePIE array as positional data. The software used below will take care of putting the positional data of one of the controllers in this FreePIE array.
 
 Make sure the FreePIE platform is installed (seems required). Download here http://andersmalmgren.github.io/FreePIE/
 
 Download PSMove FreePIE Bridge here https://bitbucket.org/hawkinse/psmovefreepiebridge/downloads  
 Keep the extracted files in a folder as there is no install.
 
-When starting the program, write 1 as the number of controllers, then the id of the one you want to use (between 0 and 2 if you have 3 controllers connected), and then say no (just **n**) when asking if you want a custom color. Saying no will use the color that was chosen in the PSMoveService config tool, and is thus less error-prone. You can tell which controller is being used because the bulb will light up (SteamVR must not be running for the other controllers' bulb to be off). To avoid doing this every time, a .bat command can be used. Edit TrackThirdControllerExample.bat (right-click on it then **Edit**) and change the last line arguments to be **-t (id of your PSMove) -c -1**. If you make sure to always connect your controllers in the same order, this .bat can be used to always use the right controller in a single click.  
-You can usually just just put **PSMoveFreepieBridge.exe -t 2 -c -1** in the bat file.
+When starting the program, write 1 as the number of controllers, then the id of the one you want to use (between 0 and 2 if you have 3 controllers connected), and then say no (just **n**) when asking if you want a custom color. Saying no will use the color that was chosen in the PSMoveService config tool, and is thus less error-prone. You can tell which controller is being used because the bulb will light up (SteamVR must not be running for the other controllers' bulb to be off). To avoid doing this every time, a .bat command can be used. Edit TrackThirdControllerExample.bat (right-click on it then **Edit**). You will want to replace the last line with:
+```
+PSMoveFreepieBridge.exe -t x -c -1
+```
+Where **x** is the id of the PSMove controller you want to use. If you make sure to always connect the 3 controllers in the same order, running this .bat should allow positional tracking to be enabled in a single click.
 
 If all went well, the 3rd PSMove is now working as a positional tracker! If it's not working, try to restart all 3 programs, and make sure the configurations of all of them are correct (following this guide and the others).
 Now you need to attach this controller to the PSVR or to your head. How you do it is up to you, but try to place it in a way such that the bulb is always visible from the cameras.
@@ -39,4 +52,8 @@ You can now run SteamVR. You should see 2 controllers in the SteamVR pannel. If 
 
 ###Note
 
-While testing is still underway, you can try to add the line **"use_orientation_in_alignment" : false** in the psmove_settings field in steamvr.vrsettings because this setting takes into account the fact that tracking comes from the same coordinate space than the PSMove controllers, and thus should allow for a more accurate positioning of the controllers in the VR space.
+While testing is still underway, you can try to add the following line to steamvr.vrsettings, in **psmove_settings**:
+```
+"use_orientation_in_alignment" : false
+```
+This setting takes into account the fact that tracking comes from the same coordinate space than the PSMove controllers, and thus should allow for a more accurate positioning of the controllers in the VR space.
