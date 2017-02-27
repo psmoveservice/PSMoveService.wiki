@@ -100,6 +100,17 @@ Additionally, if you want to have continuous motion over the touchpad, rather th
    },
 ```
 
+Or for touch pad operations like scrolling where it's touched but isn't pressed, use "touchpad_touched" to map the touch and press onto two separate buttons:
+
+```
+   "psmove" : {
+      "move" : "touchpad_touched",
+      "cross" : "touchpad",
+      "meters_per_touchpad_units" : 0.075,
+      "use_spatial_offset_after_touchpad_press_as_touchpad_axis":true
+   },
+```
+
 ###Controller Model Offsets
 There are some game where you want to offset the controller position. This can happen in particular for games where you need one controller to get close to another controller. The most common case is to extend the controller position along the controllers +Y axis like so:
 
