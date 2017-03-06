@@ -23,4 +23,4 @@ If you want a reasonable range of tracking at your dev station, we've found that
     ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ICanSeeYou.jpg)
 
 #Proceed to Step 3
-[[HMD-Config]]
+[[PSEye-Software-Setup-(Windows)]]
