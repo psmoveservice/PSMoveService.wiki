@@ -89,7 +89,15 @@ To map the four corners of the touchpad to buttons, you can add the following to
       "square" : "touchpad_down"
    }, 
 ```
-
+or diagonals:
+```
+   "psmove_touchpad_directions" : {
+      "circle" : "touchpad_down-right",
+      "cross" : "touchpad_down-left",
+      "square" : "touchpad_up-left",
+      "triangle" : "touchpad_up-right"
+   },
+```
 Additionally, if you want to have continuous motion over the touchpad, rather than just snapping to the four corners, you can map the motion of the controller to motion on the touchpad when the touch pad button is held down. In order to do this, you first need to have a psmove button mapped to the "touchpad" button (the "move" button is the most common one to use). Then you need to set the "use_spatial_offset_after_touchpad_press_as_touchpad_axis" flag to true (don't put true in quotes!). You can optionally set the "meters_per_touchpad_units" scale to set how much controller movement corresponds to how much touchpad movement:
 
 ```
@@ -100,7 +108,7 @@ Additionally, if you want to have continuous motion over the touchpad, rather th
    },
 ```
 
-Or for touch pad operations like scrolling where it's touched but isn't pressed, use "touchpad_touched" to map the touch and press onto two separate buttons:
+Or for touchpad operations like scrolling where it's touched but isn't pressed, use "touchpad_touched" to map the touch and press onto two separate buttons:
 
 ```
    "psmove" : {
@@ -108,6 +116,15 @@ Or for touch pad operations like scrolling where it's touched but isn't pressed,
       "cross" : "touchpad",
       "meters_per_touchpad_units" : 0.075,
       "use_spatial_offset_after_touchpad_press_as_touchpad_axis":true
+   },
+```
+For controller specific mapping use the following sections where # is the controller Id number (remember it starts from zero):
+```
+   "psmove_#" : {
+      // mappings
+   },
+   "psmove_touchpad_directions_#" : {
+      // mappings
    },
 ```
 
