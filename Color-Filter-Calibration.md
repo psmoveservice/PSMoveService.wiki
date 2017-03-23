@@ -1,4 +1,4 @@
-#Overview
+# Overview
 In order to track the PS Move controller with a camera, we need to subtract the colored bulb from the rest of the background. This is done by:
 
   1. Fetching the source RGB image from the camera
@@ -15,7 +15,7 @@ Additionally, the exposure and gain camera settings need adjustment depending on
 
   ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ColorFilter/GainExposure.jpg)
 
-#Manual Color Calibration
+# Manual Color Calibration
 The calibration flow works like this:
 
   1. For each camera listed in "Tracker Settings" menu, select the "Calibrate Tracking Colors" option
@@ -34,8 +34,30 @@ The calibration flow works like this:
   8. Once you have all the colors calibrated, you can optionally save this camera's settings into a profile with the "Save Default Profile Button". This default profile is saved in `C:\Users\<username>\AppData\Roaming\PSMoveService\TrackerManagerConfig.json`
   9. When configuring the next camera you can load the saved profile with the "Apply Default Profile" button. This will likely give a reasonable set of defaults for the next camera if it's lighting conditions are similar.
 
-#Why isn't this automatic?
+# Why isn't this automatic?
 Ideally this color calibration would be done automatically. PSMoveAPI, the library that inspired this project, does an automatic blink calibration every time tracking is enabled. This process would try and compute an ideal exposure and saturation settings. Unfortunately it was difficult to get this to work in certain lighting conditions with some tracking colors and it was difficult to know how it was failing. So the approach we're starting with in the PSMoveService is to set the HSV filter and camera settings manually and verify that they filter the tracking color correctly. Once we are happy with the manual calibration, we'll move on to making an automatic calibration option work.
 
-#Proceed to the next step
+# Semi automatic calibration
+
+  ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ColorFilter/SemiAutoCalibration.jpg)
+
+There are now three options for semi automation: color, controller and tracker. These options effect the behaviour of right clicking on the video feed. When an automation option is enabled that property will be cycled after right clicking.
+
+### Color
+
+The color of the active controller will be set to magenta then it will cycle through all six color presets. While it cycles the color the filter will be set to the color under the mouse cursor so keep the controller and mouse still.
+
+### Controller
+
+The active controller will be switched to the next available controller. This is triggered after the color filter(s) for the current active controller is(are) set.  
+
+### Tracker
+
+The active tracker (camera) will be switched to the next available one. This is triggered after the color filter(s) for the last controller has(have) been set.
+
+# Keyboard Shortcuts
+
+The settings windows can be hidden by pressing the space bar for when they are in the way. This hides all the controls but the important ones can still be used by pressing the key which is indicated in their names with the square brackets.
+
+# Proceed to the next step
 [[Tracker-Pose-Calibration]]
