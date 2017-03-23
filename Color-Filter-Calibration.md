@@ -59,5 +59,15 @@ The active tracker (camera) will be switched to the next available one. This is 
 
 The settings windows can be hidden by pressing the space bar for when they are in the way. This hides all the controls but the important ones can still be used by pressing the key which is indicated in their names with the square brackets.
 
+# Tracker resolution and frame rate
+
+  ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ColorFilter/FrameWidthRate.jpg)
+
+The trackers are set to capture 640x480 (VGA) frames at 40 frames per second by default. This should be good for most cases but these settings can easily be changed to help improve performance (usually to reduce the USB bandwidth requirement). As a rule of thumb one USB root hub has enough bandwidth for two VGA feeds at 60 fps each (or three at 40fps each, etc ...). 
+
+The 320x240 option (QVGA) is not meant for normal use. It is intended to be used with 5+ cameras (which is not currently possible) and other experimentation.
+
+Frame rates available for VGA range from 2 to 75 fps and from 2 to 187 fps for QVGA. These settings (along with most others) are saved in the cameras' PS3EyeTrackerConfig_ps3eye_bX_pX.json files. If they are set too high the config tool will hang and so it won't be possible to lower them. In this situation manually edit the json files with a text editor instead (or simply delete the json files).
+
 # Proceed to the next step
 [[Tracker-Pose-Calibration]]
