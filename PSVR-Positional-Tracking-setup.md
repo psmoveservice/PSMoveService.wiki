@@ -1,7 +1,7 @@
-###Note
+### Note
 This guide assumes that you have followed all of the other setup guides for PSMoveService, and that you have 3 PSMove controllers, and that the tracking works properly when checking **Test tracking** in the config tool. We need 3 controllers because in its current form, PSMoveService cannot track the PSVR, so a 3rd PSMove has to be used for positional tracking instead.
 
-##Step 1: Install and set-up Trinus PSVR
+## Step 1: Install and set-up Trinus PSVR
 (Steps for Trinus PSVR version 0.5.3)
 
 Download the software at https://www.trinusvirtualreality.com/psvr/
@@ -17,7 +17,7 @@ Before pressing **Start** in the **Main** tab, put the PSVR on a flat surface, l
 At this stage, the PSVR is ready to be used with head-tracking only.
 
 
-##Step 2: Install and set-up PSMove FreePIE Bridge and enable positional tracking
+## Step 2: Install and set-up PSMove FreePIE Bridge and enable positional tracking
 (Steps for PSMove FreePIE Bridge version 11)
 
 First, in Trinus PSVR, go to **Advanced** tab and, if needed, set **posIndex** to 0 in the text field on the right. Also make sure that the **FreePIE Input for SteamVR** checkbox is ticked. The first few rows of the text field should now be:
@@ -46,11 +46,11 @@ Where **x** is the id of the PSMove controller you want to use. If you make sure
 If all went well, the 3rd PSMove is now working as a positional tracker! If it's not working, try to restart all 3 programs, and make sure the configurations of all of them are correct (following this guide and the others).
 Now you need to attach this controller to the PSVR or to your head. How you do it is up to you, but try to place it in a way such that the bulb is always visible from the cameras.
 
-##Step 3: Running SteamVR
+## Step 3: Running SteamVR
 
 You can now run SteamVR. You should see 2 controllers in the SteamVR pannel. If you see 3, you forgot to filter the 3rd controller (check wiki). If you see none, check if positional tracking is working by putting on the PSVR and the 3rd controller. If it works, there might be a small problem with the PSMoveService-SteamVR link. Try to restart the service, or your computer, and make sure you have enabled the use of multiple drivers in steamvr.vrsettings (and check that the file is formatted properly). If even positional tracking doesn't work, PSMoveService is not working. Check if it's running and if it detects the controllers. If not, again, try to restart.
 
-###Note
+### Note
 
 While testing is still underway, you can try to add the following line to steamvr.vrsettings, in **psmove_settings**:
 ```
