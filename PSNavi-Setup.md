@@ -1,7 +1,7 @@
 # Overview
 The PSNavi is kind of a strange controller. It's technically half of a PS3 controller. It has Thumbstick(L3), trigger(L2), shoulder (L1), DPad, PS, Cross and Circle buttons but does not have rumble or a lightbar. While it's not a commonly used controller for standard console gaming it is a very useful controller for VR because it fits in one hand nicely and can be used to make up for the fact that a PSMove controller doesn't have a thumbstick. 
 
-    [[images/PSNavi/ControllerOverview.jpg]]
+[[images/PSNavi/ControllerOverview.jpg]]
 
 Unfortunately getting the PSNavi to work on Windows is more complicated than with the PSMove or the DualShock4 because the PSNavi doesn't behave like a proper HID (Human Interface Device). I'll go into more details about that in the [Why is this so complicated](https://github.com/cboulay/PSMoveService/wiki#why-is-this-so-complicated) section. 
 
@@ -19,11 +19,11 @@ In order for PSMoveService to communicate with the PSNavi over USB we need to as
 
 At this point PSMoveService should be able to see your PSNavi controller. If you launch PSMoveService you should now see this in your console output:
 
-    [[images/PSNavi/test_navi_controller.jpg]]
+[[images/PSNavi/test_navi_controller.jpg]]
 
 If you launch the PSMoveConfigTool you should see now see an entry for the navi in the controllers list. Because the controller is connected over USB you should also see the "Device Serial" and the "Assigned Host Serial" filled in.
 
-    [[images/PSNavi/ConfigToolUSBController.jpg]]
+[[images/PSNavi/ConfigToolUSBController.jpg]]
 
 Proceed to [Binding a PSNavi to a PSMove](https://github.com/cboulay/PSMoveService/wiki#binding-a-psnavi-to-a-psmove).
 
@@ -33,7 +33,7 @@ Connecting over bluetooth is a bit more involved because we have to use the 3rd 
 ## Bluetooth Setup video
 If you prefer a video setup guide, Chris Daley made this handy video for configuring the PSNavi controller over Bluetooth. He goes over the same steps listed below.
 
-[<img src="images/PSNavi/setup_video.jpg">](https://www.youtube.com/watch?v=EClXaqKN5ao)
+[<img src="https://github.com/cboulay/PSMoveService/wiki/images/PSNavi/setup_video.jpg">](https://www.youtube.com/watch?v=EClXaqKN5ao)
 
 ## Downloading ScpToolkit
 You want to download the [1.6.238.16010 version](https://github.com/nefarius/ScpToolkit/releases/tag/v1.6.238.16010) of the ScpToolkit. PSNavi support apparently is [broken](https://github.com/nefarius/ScpToolkit/issues/505) in the 1.7+ versions.
@@ -46,7 +46,7 @@ Before installing ScpToolkit make sure to unplug the Bluetooth dongle you normal
   - For the ASUS BT-400 bluetooth device name is "BCM920702", the vendor id is "0b05" and the product id is "17cb". 
 3. save the information for the device as a text file with ctrl+s or take a screenshot. You'll need these in the next step.
 
-    [[images/PSNavi/BluetoothAdapter.jpg]]
+[[images/PSNavi/BluetoothAdapter.jpg]]
 
 Also go ahead and plug all of the PSNavi controllers into USB now. The ScpToolkit will bind all plugged in controllers to Bluetooth during install.
 
@@ -63,47 +63,47 @@ Go ahead and launch the ScpToolkit_Setup.exe at this point. After the files for 
 6. Hit the "install" button
 7. You should see a torrent of status pop-ups fly by about devices being found and connected
 
-    [[images/PSNavi/ScpToolkitInstall.jpg]]
+[[images/PSNavi/ScpToolkitInstall.jpg]]
 
 ## Launch the SCPMonitor
 After the install completes you should see the "SCPMonitor" icon in your task tray:
 
-    [[images/PSNavi/SCPTrayIcons.jpg]]
+[[images/PSNavi/SCPTrayIcons.jpg]]
 
 If you don't, just search your start menu for "ScpToolkit Monitor (Legacy)" and launch it. Once it's launch you should see your bluetooth adapter (listed as "Host Address") and the controllers (listed as "DS3") connected via USB:
 
-    [[images/PSNavi/SCPMonitorUSB.jpg]]
+[[images/PSNavi/SCPMonitorUSB.jpg]]
 
 Go ahead and unplug the PSNavi controllers from USB now and then press the PS button on each controller. You should see the red LED at the bottom of the PSNavi blink for a few seconds and then go solid. At this point you should see the controller listed as Bluetooth instead of USB in the SCP Monitor tool:
 
-    [[images/PSNavi/SCPMonitorBT.jpg]]
+[[images/PSNavi/SCPMonitorBT.jpg]]
 
 ## Verify XBox360 Controller Emulation
 As mentioned before, ScpToolkit makes the PSNavi controllers appear to applications like you have an XBox360 controller plugged in. We can verify that this is working by opening the controller test utility in the Windows control panel:
 
-    [[images/PSNavi/WindowsControlPanel.jpg]]
+[[images/PSNavi/WindowsControlPanel.jpg]]
 
 Then look for the "Controller (XBOX 360 for Windows)" entries:
 
-    [[images/PSNavi/WindowsControllerList.jpg]]
+[[images/PSNavi/WindowsControllerList.jpg]]
 
 Selecting the properties for the controller should give you a button test screen that you can use to verify that the controller emulation is working:
 
-    [[images/PSNavi/XBoxContollerTest.jpg]]
+[[images/PSNavi/XBoxContollerTest.jpg]]
 
 ## Enable Gamepad Support in PSMoveService
 Because the Gamepad API I'm using in PSMoveService doesn't seem to play nicely with the DualShock4 controller connecting and disconnecting (causes crashes in low level Win10 code) I don't have gamepad support enabled by default. This can be turned on by setting "gamepad_api_enabled" to true in `%appdata%\PSMoveService\ControllerManagerConfig.json`:
 
-    [[images/PSNavi/EnableGamepadAPI.jpg]]
+[[images/PSNavi/EnableGamepadAPI.jpg]]
 
 Now when you launch PSMoveService the output window should show the controllers listed:
 
-    [[images/PSNavi/test_navi_controller_bt.jpg]]
+[[images/PSNavi/test_navi_controller_bt.jpg]]
 
 # Binding a PSNavi to a PSMove
 As mentioned in the overview, a PSNavi controller by itself isn't very useful because it isn't an optically track-able controller. However when attached to a PSMove controller in some way it becomes a very useful add-on. However we have to tell PSMoveService which PSMove controller is attached to which PSNavi controller. This is done in the controller settings for each PSNavi controller. There is a "Parent Controller" drop down that lets you assign the device serial of the PSMove controller you want to act as parent:
 
-    [[images/PSNavi/AssignParentController.jpg]]
+[[images/PSNavi/AssignParentController.jpg]]
 
 # SteamVR Button Mappings
 Once a PSNavi is assigned to a PSMove controller button pressed on the PSNavi will get sent to the PSMove controller in SteamVR. As far as SteamVR is concerned it will be as if the PSMove controller has all the buttons that the PSNavi has. Just like the PSMove controller, we can assign SteamVR button mappings for the PSNavi buttons in `steamvr.vrsettings`:
@@ -128,7 +128,7 @@ Once a PSNavi is assigned to a PSMove controller button pressed on the PSNavi wi
 # Attaching the PSNavi to the PSMove
 If you want to attach a PSMove controller to a PSNavi Xierion has kindly designed a clip you can 3D print that will hold both controllers.
 
-    [[images/PSNavi/NaviClip.jpg]]
+[[images/PSNavi/NaviClip.jpg]]
 
 You can download the STL file for the clip [here](https://github.com/cboulay/PSMoveService/raw/master/misc/3dprintable_clips/PSMove.STLs.zip)
 
