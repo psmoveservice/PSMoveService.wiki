@@ -8,12 +8,12 @@ Welcome to the PSMoveService wiki!
 
 For all releases >= Alpha5.0, YouTuber [DaleyTech](https://www.youtube.com/channel/UCBTwc8lXPJFYY6TqXOMYZ4g) made this great setup that covers both PSMoveService setup and configuration with a RiftCat headset.
 
-[<img src="https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/setup_video2_image.jpg">](https://www.youtube.com/watch?v=QEraN1r_5Nw)
+[<img src="https://github.com/HipsterSloth/PSMoveSteamVRBridge/wiki/images/setup_video2_image.jpg">](https://www.youtube.com/watch?v=QEraN1r_5Nw)
 
 For all releases < Alpha5.0 setup video,
 there is YouTuber's [VirtuallyChris](https://www.youtube.com/channel/UCeHc0xNYWSSoS1aBZ_xmDbw) original setup video. Though most of the info in there is still relevant (with the exception of the HMD calibration step which no longer exists).
 
-[<img src="https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/setup_video_image.png">](https://www.youtube.com/watch?v=XiLYa1EZL04)
+[<img src="https://github.com/HipsterSloth/PSMoveSteamVRBridge/wiki/images/setup_video_image.png">](https://www.youtube.com/watch?v=XiLYa1EZL04)
 
 All of the steps in boths video are also listed in the following section, but it's probably best to watch the video for the release you downloaded first to get a sense of what's involved.
 
