@@ -1,10 +1,10 @@
 Welcome to the PSMoveService wiki!
 
-#Getting a build
+# Getting a build
  * [Prebuilt Releases](https://github.com/cboulay/PSMoveService/releases)
  * [[Building from source]]
 
-#Initial Setup Video
+# Initial Setup Video
 
 For all releases >= Alpha5.0, YouTuber [DaleyTech](https://www.youtube.com/channel/UCBTwc8lXPJFYY6TqXOMYZ4g) made this great setup that covers both PSMoveService setup and configuration with a RiftCat headset.
 
@@ -28,11 +28,15 @@ The following sections outline how to setup the PSMoveService for use on Win10 o
 5. [[PSMove Magnetometer Calibration]] 
 6. [[Color Filter Calibration]] 
 7. [[Tracker Pose Calibration]]
-8. [[Steam VR Setup]]
 9. [[PSNavi Setup]]
 10. [[PSVR Positional Tracking setup]]
 
-#Troubleshooting
+# Usage with other VR Systems
+* [[FreePIE Setup]]
+* [[Steam VR Setup]]
+* [[RiftCat Setup]]
+
+# Troubleshooting
 [[Troubleshooting-(Windows)]]
 
 # Programmer's Notes
