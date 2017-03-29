@@ -4,11 +4,7 @@ This page describes how we recommend setting up the Oculus and PS3 Eye camera at
 # Setting up the tripod
 If you want a reasonable range of tracking at your dev station, we've found that you want your PS Eye and Oculus tracking cameras mounted high above your desk, pointing downward.
 
-![text](wiki/images/TripodSetup.jpg)
-
-![text](images/TripodSetup.jpg)
-
-[[images/TripodSetup.jpg]]
+    [[images/TripodSetup.jpg]]
 
 1. Detach the mounting bracket from the top of the tripod
 2. Screw in Oculus tracking camera
