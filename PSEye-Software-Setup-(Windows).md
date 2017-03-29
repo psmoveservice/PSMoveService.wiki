@@ -49,7 +49,7 @@ Download UsbDeview from [Nirsoft.net](http://www.nirsoft.net/utils/usbdeview-x64
   a. If you don't see "usbccgp" for the camera, right-click on the entry with the purple dot and select "uninstall selected devices", after which, unplug the ps3eye camera, and then plug it back in.
 3. Close usbdeview
 
-  [[images/USBCameraPreInstall.jpg]]
+[[images/USBCameraPreInstall.jpg]]
 
 ### Libusb Driver Install
 Download the Zadig usb utility from [here](http://zadig.akeo.ie/). This is another handy usb utility for installing custom usb drivers. In our case we're going to use it to install the libusb driver over the top of the default Windows driver for the PS Eye camera. Once downloaded, Launch `zadig_2.2.exe`. 
@@ -60,7 +60,7 @@ Download the Zadig usb utility from [here](http://zadig.akeo.ie/). This is anoth
 4. Click the Install Driver option
 5. There should be a few second delay and then it should say "driver installed successfully"
 
-    [[images/ZadigInstall.jpg]]
+[[images/ZadigInstall.jpg]]
 
 ### Libusb Driver Post-Install
 1. Launch `usbdeview.exe` again.
@@ -68,7 +68,7 @@ Download the Zadig usb utility from [here](http://zadig.akeo.ie/). This is anoth
   a. If you don't see "libusb0" for the camera, right-click on the entry with the purple dot and select "uninstall selected devices", then unplug the ps3eye camera, then plug it back in, and try reinstalling the lib usb driver.
 3. Close usbdeview
 
-    [[images/USBCameraPostInstall.jpg]]
+[[images/USBCameraPostInstall.jpg]]
 
 ## Testing
 Now that the camera drivers are installed you should be able to run `test_camera.exe` and see a video feed (640x480/60Hz) for each camera you have plugged in (up to 3 cameras max).
@@ -81,7 +81,7 @@ Then launch the `PSMoveConfigTool.exe` and open the "Tracker Settings" and "Test
 
 Also when the PS Eye camera is recording you should see the red LED turn on. Sometimes this light will get stuck on in the event of an application crash. Most of the time it won't matter, but you can reset the camera simply by unplugging it and then plugging it back in again.
 
-    [[images/Recording.jpg]]
+[[images/Recording.jpg]]
 
 # Proceed to the next step
 [[PSMove-Bluetooth-Pairing]]
