@@ -16,7 +16,7 @@ TODO...
 
 This is the algorithm I used in [my fork](https://github.com/cboulay/psmoveapi) of [psmoveapi](https://github.com/thp/psmoveapi). The sphere can be thought of as a base of a cone whose vertex is at the camera focal point. The camera's sensor plane can be thought of as a slice through the cone, creating an ellipse. We fit an ellipse to the blob. Then we can determine the sphere's 3D position by using similar triangles to relate known quantities (camera FOV, focal length, ellipse centre, major and minor axes) to unknown quantities. The image below presents the variables then the code below that outlines how to solve for unknown variables.
 
-    [[images/MoveTracker.png]]
+[[images/MoveTracker.png]]
 
 ```C++
 // TODO: OpenCV3 C++ synatx
@@ -106,7 +106,7 @@ Y_cm = L_cm * Y_px / L_px;
 
 Warning: The below algorithm is not exactly what we're using. It's close but there are some critical differences. You can see the [production code here](https://github.com/cboulay/PSMoveService/blob/bf932a20fa6cf0a74aad40b60acfa0dfcd9fa6e9/src/psmovemath/MathAlignment.cpp#L582-L666).
 
-    [[images/cone_fit.png]]
+[[images/cone_fit.png]]
 
 The PSMove sphere can be thought of as the base of a cone nappe with its apex at the camera's focal point (0, 0, 0). Let B (b_x, b_y, b_z) be the vector from the camera focal point to the middle of the sphere. B' is the unit vector parallel to B.
 
