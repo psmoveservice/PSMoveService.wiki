@@ -86,7 +86,7 @@ The config tool needs several calibration and setup tools ported over from psmov
     + Port over the tracking blink calibration 
     + Add as a config tool for a selected tracker in the config tool
     
-#OpenVR Plugin
+# OpenVR Plugin
 In order to make the PSMoveService broadly usable I think it makes the most sense to create an OpenVR plugin. This will expose the psmove controllers and the ps3eye trackers to SteamVR. Fortunately Valve has already provided a reference driver for the Razer Hydra so it should be pretty straight forward to adapt a plugin that connects to PSMoveService instead.
 
   * Implement `vr::IServerTrackedDeviceProvider`
@@ -98,7 +98,7 @@ In order to make the PSMoveService broadly usable I think it makes the most sens
     + Does the bulk of the work updating and posting data about the controllers
     + See [vr::ITrackedDeviceServerDriver-Overview](https://github.com/ValveSoftware/openvr/wiki/vr::ITrackedDeviceServerDriver-Overview)
 
-#Comments by cboulay
+# Comments by cboulay
 1. I do prefer that the fusion and prediction live in the service.
 -My use case will have multiple clients (UE4, data logger) and I want their position estimation to come from the exact same model yet the clients will not know about each other.
 -Updating the state-space model is non-trivial (in terms of cycles) and shouldn't be in the main client thread. We don't really want an extra thread in the client, so putting it in the service process is easiest.

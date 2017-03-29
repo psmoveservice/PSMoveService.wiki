@@ -80,16 +80,16 @@ Some people have reported issues where `PSMoveService.exe` will start but then o
 6. Look for VendorID 1415 (Nam Tai E&E Products Ltd), ProductID 2000 (PS3Eye)
 7. Peruse the same [tips](https://www.oculus.com/blog/oculus-roomscale-balancing-bandwidth-on-usb/) Oculus provides for not saturating their cameras.
 
-![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Troubleshooting/OldDrivers.jpg)
+[[images/Troubleshooting/OldDrivers.jpg]]
 
 7. Select all of the VID 1415/PID 2000 entries then right click and select "Uninstall Selected Devices"
 
-![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Troubleshooting/Uninstall.jpg)
+[[images/Troubleshooting/Uninstall.jpg]]
 
 8. Close USBDeview and plug the PS3Eye camera back in
 9. Re-open USBDeview, sort by VendorID again and look for the 1415 vendor ID
 
-![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Troubleshooting/AfterCleanup.jpg)
+[[images/Troubleshooting/AfterCleanup.jpg]]
 
 10. There should only be 4 entries now and the service names should be "usbccgp", "WinUSB", and "usbaudio". These are the default Windows drivers.
 11. Open [Zadig](http://zadig.akeo.ie/) usb driver utility
@@ -97,13 +97,13 @@ Some people have reported issues where `PSMoveService.exe` will start but then o
 13. From the device list drop down select "USB Camera-B4.09.24.1 (Interface 0)"
 14. From the driver drop down select "libusb-win32 (v 1.2.6.0)"
 
-![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ZadigInstall.jpg)
+[[images/ZadigInstall.jpg]]
 
 15. Click the Install Driver option
 16. There should be a few second delay and then it should say "driver installed successfully"
 17. Go back to USBDeview and look at the "Service Name" entry for "USB Camera-B4.09.24.1 (Interface 0)". It should now say "libusb0" and not "WinUSB".
 
-![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Troubleshooting/Reinstalled.jpg)
+[[images/Troubleshooting/Reinstalled.jpg]]
 
 18. Finally, try re-running `PSMoveService.exe` and then launching 'PSMoveConfigTool.exe' to test the video feed.
 

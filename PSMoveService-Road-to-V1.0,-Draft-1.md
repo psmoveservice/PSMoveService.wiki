@@ -6,7 +6,7 @@ This outlines at a high level the set of work to do to get PSMoveService to a 1.
 ## PSMoveService
 The device management and processing framework is basically in place on the service. We just need the respective device views to actually do the tracking computation.
 
-###TrackerView
+### TrackerView
   * **Network Request** Set tracker camera control parameters (exposure, brightness, etc)
   * **Network Request** Turn on/off tracking for a controller    
     + Flags a controller as tracked      
@@ -67,7 +67,7 @@ The config tool needs several calibration and setup tools ported over from psmov
     + Add as a config tool for a selected tracker in the config tool
     + Select through a set of exposure presets
     
-#OpenVR Plugin
+# OpenVR Plugin
 In order to make the PSMoveService broadly usable I think it makes the most sense to create an OpenVR plugin. This will expose the psmove controllers and the ps3eye trackers to SteamVR. Fortunately Valve has already provided a reference driver for the Razer Hydra so it should be pretty straight forward to adapt a plugin that connects to PSMoveService instead. 
 
   * Implement `vr::IServerTrackedDeviceProvider`

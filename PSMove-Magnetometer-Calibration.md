@@ -1,25 +1,26 @@
-#Magnetometer Calibration
+# Magnetometer Calibration
 In order to reliably track the orientation of the controller, we need to calibrate the magnetometer (a compass) on the PS Move and record the direction of your local magnetic field. This needs to be done every time you reorient the forward direction of your VR tracking space (which is usually a one-time setup per controller).
 
 1. Launch the `PSMoveConfigTool` and then open the "Controller Settings" > "Calibrate Magnetometer" dialog
 
-  ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Magnetometer/CalibrateButton.jpg)
+  [[images/Magnetometer/CalibrateButton.jpg]]
 
 2. Spin the controller around until the calibration number is 250+
 
-  ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Magnetometer/Extents.jpg)
+  [[images/Magnetometer/Extents.jpg]]
   
 3. Press the move button to proceed to the next step. You should then see this:
 
-  ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Magnetometer/IdentityPose.jpg)
+  [[images/Magnetometer/IdentityPose.jpg]]
 
 4. Set the controller down vertically on a flat surface facing the forward direction of your VR tracking volume (typically towards your monitor). This will be the reference pose for the controller in your local magnetic field. Note that the PS Eye isn't actually used in this step of the calibration process.
 
-  ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Magnetometer/StabilizationDiagram.png)
+  [[images/Magnetometer/StabilizationDiagram.png]]
 
 5. Once the controller is stable, a timer (approximately one second long) will count down and then sample the magnetometer. If the controller gets bumped, the timer will restart.
 6. Once the sampling is done you can test the orientation calibration.
-  ![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Magnetometer/TestOrientation.jpg)
+
+  [[images/Magnetometer/TestOrientation.jpg]]
   
 7. The calibration data will be saved into the controller settings file located at `C:\Users\<username>\AppData\Roaming\PSMoveService\xx_xx_xx_xx_xx_xx.json` where `xx_xx_xx_xx_xx_xx` is the MAC address of the controller displayed in the controller settings panel.
 
@@ -61,8 +62,8 @@ A typical set of magnetometer calibration values looks something like this (thou
         }
 ```
 
-###Implementation Details
+### Implementation Details
 If you are curious about how the orientation of the controller is computed, you can find details about that on the [[Sensor-Fusion]] wiki page.
 
-#Proceed to the next step
+# Proceed to the next step
 [[Color-Filter-Calibration]]

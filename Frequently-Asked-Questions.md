@@ -1,19 +1,19 @@
 Frequently Asked Questions
 
-##General
-###How can I install this?
+## General
+### How can I install this?
 Check out the [wiki](https://github.com/cboulay/PSMoveService/wiki) for detailed setup instructions.
 
-###How can I help?
+### How can I help?
 Thanks for offering! The best place to look is the [Issues](https://github.com/cboulay/PSMoveService/issues) page and look for issues labeled "help wanted". Generally any issue is up for grabs, but if it doesn't have a "help wanted" label, post to the issue asking first if it's ok to work on it so that you don't end up colliding with someone else's work. Similarly, if you start work on an issue, post to the issue that you are doing so and take the "help wanted" label off the issue. Feel free to post questions to the issues. Project owners get e-mailed when the issues change.
 
-###Where is the best place to ask a question?
+### Where is the best place to ask a question?
 If the FAQ, the wiki, or the list of resolved issues fail to answer your question join us in the the [PSMoveService Google Group](https://groups.google.com/forum/#!forum/psmoveservice). There are several people there who have experience debugging problems with the PSMoveService. With your help, we can make the troubleshooting wiki more extensive!
 
-###How can I request a feature?
+### How can I request a feature?
 I would recommend starting a discussion on the [PSMoveService Google Group](https://groups.google.com/forum/#!forum/psmoveservice) first about the feature. It'll get more visibility there. And it's possible that someone might already have a solution for you. If after some discussion it sounds like there is some new work needed we'll have you file a new issue on the [issues](https://github.com/cboulay/PSMoveService/issues) page. If it's not a request I can get to right away, I'll throw a "help wanted" label on it.
 
-###How can I report a bug?
+### How can I report a bug?
 Always post bugs to the [Issues](https://github.com/cboulay/PSMoveService/issues) page and apply the "bug" label. Ideally the more information a bug has the easier it is for us to fix. Depending on the kind of bug any of the following might be useful to include in the writeup and/or attach in a zip:
 
   * Steps on what you did that led to the crash
@@ -23,8 +23,7 @@ Always post bugs to the [Issues](https://github.com/cboulay/PSMoveService/issues
   * Screenshot
   * Video
 
-
-##MultiCam
+## MultiCam
 ### With multi-cam support is it possible to set it up similar to the Lighthouse system for full 360 degree tracking?
 Yes and no. The multicam calibration tool, older version shown [here](https://www.youtube.com/watch?v=33cWRaCC9hU), allows you to compute the positions of multiple PS EYE cameras connected to your PC. When two cameras see a controller you can triangulate the position to get better depth-sensing. More cameras also give you better tracking area, which is a bit narrow for the PS EYE (75 degree FOV). However there are some definite limitations:
 
@@ -34,16 +33,12 @@ Yes and no. The multicam calibration tool, older version shown [here](https://ww
 
 So basically all of this is to say, yes it possible to get full 360 degree tracking, but it's not a trivial amount of setup. Even once it works, it won't be anywhere near as good as the Vive. So make sure to calibrate your expectations accordingly.
 
-###Can I use this to build a VR arena or other large volume tracking solution?
-Long story short: not without a substantial amount of additional work. See discussion [here](https://github.com/cboulay/psmove-ue4/issues/24) for the challenges and other commercial solutions for solving large volume tracking.
+### Can I use this to build a VR arena or other large volume tracking solution?
+Long story short: not without a substantial amount of additional work. See discussion [](https://github.com/cboulay/psmove-ue4/issues/24) for the challenges and other commercial solutions for solving large volume tracking.
 
-##VR Platforms
-###Is there a plugin for SteamVR?
-Yes. Check out the [[Steam-VR-Setup]] setup page on the wiki.
+## VR Platforms
+### Is there a plugin for SteamVR?
+Yes. Check out the [PSMoveSteamVRBridge](https://github.com/HipsterSloth/PSMoveSteamVRBridge) project on GitHub.
 
-###Is there a plugin for OSVR?
+### Is there a plugin for OSVR?
 No. Perhaps you could help write it? I have a task for it here: https://github.com/cboulay/PSMoveService/issues/44
-
-##Unity
-
-##UE4

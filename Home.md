@@ -17,7 +17,7 @@ there is YouTuber's [VirtuallyChris](https://www.youtube.com/channel/UCeHc0xNYWS
 
 All of the steps in boths video are also listed in the following section, but it's probably best to watch the video for the release you downloaded first to get a sense of what's involved.
 
-#Initial Setup Documentation
+# Initial Setup Documentation
 The following sections outline how to setup the PSMoveService for use on Win10 or OS X.
 
 1. [[Hardware-Purchase-List]]

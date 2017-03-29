@@ -1,8 +1,6 @@
 
 ***
 
-**Since PS Move Service will soon support the PS Navigation Controller i'm opening this:**
-
 Space reserved for information, accessories and mods to Unite the PS Move and Navigation Controller.
 
 So you can have the buttons and analog sticks from the Navigation Controller and the Sensors of the Move in the same hand.
@@ -35,7 +33,7 @@ If someone get the 3D print project and share we could print it all over the wor
 
 
 
-The first DIY prototype i saw on internet was on found in a Spanish language forum about VR: 
+The first DIY prototype I saw on internet was on found in a Spanish language forum about VR: 
 
 http://www.realovirtual.com/foro/topic/4522/emular-razer-hydra-stem-usando-2-psmove-2-navigation
 

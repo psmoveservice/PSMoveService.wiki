@@ -131,11 +131,11 @@ For controller specific mapping use the following sections where # is the contro
 ### Controller Model Offsets
 There are some game where you want to offset the controller position. This can happen in particular for games where you need one controller to get close to another controller. The most common case is to extend the controller position along the controllers +Y axis like so:
 
-![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ControllerExtendY.png)
+    [[images/ControllerExtendY.png]]
 
 The other case is extending the controller along the +Z axis like so:
 
-![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/ControllerExtendZ.jpg)
+    [[images/ControllerExtendZ.jpg]]
 
 These can be done with the `psmove_extend_y` and `psmove_extend_z` values in the `psmove_settings` section. Units are in meters.
 
@@ -149,7 +149,7 @@ These can be done with the `psmove_extend_y` and `psmove_extend_z` values in the
 ### HMD Controller (3rd controller) filtering
 Some people use a third psmove controller for head tracking (GearVR or Cardboard) in conjunction with FreePIE. In this instance you don't want SteamVR to use the controller used for the HMD since some games will arbitrarily pick a controller to use for a hand. If this is a case for you, you can use `psmove_filter_hmd_serial` to tell SteamVR to ignore a controller with a given serial number. The "serial number" is actually the Bluetooth MAC address of the controller. You can find the serial number for a given controller in the controller settings page
 
-![](https://raw.githubusercontent.com/cboulay/PSMoveService/master/docs/Controller_MAC_Address.jpg)
+    [[images/Controller_MAC_Address.jpg]]
 
 You can then put this serial number into the steamvr.vrsettings block:
 
@@ -233,7 +233,7 @@ You can also use "vrcmd --pollposes" (followed by an index number to limit the o
 3. Run SteamVR. The additional base station and controller icons in the SteamVR status window should now be gone.
 
 ## Launching SteamVR
-If all the setup worked correctly when you launch SteamVR you should see a tracking camera icon for each ps3eye camera attached and a controller icon for each controller attached in the SteamVR status window (minus one controller if you are filtering one out to use for HMD tracking). When you put on your headset you'll be greeted with a green intstructional  [overlay](https://github.com/cboulay/PSMoveService/blob/master/src/openvr_plugin/resources/overlays/need_alignment_gesture.png?raw=true) asking you to hold the controller to your face and then press start+select. This will align the HMD and PSMove tracking spaces (hopefully). Every time you restart SteamVR you'll be re-prompted with this overlay. You can also redo the select+start alignment at any time.
+If all the setup worked correctly when you launch SteamVR you should see a tracking camera icon for each ps3eye camera attached and a controller icon for each controller attached in the SteamVR status window (minus one controller if you are filtering one out to use for HMD tracking). When you put on your headset you'll be greeted with a green intstructional  [overlay](https://github.com/HipsterSloth/PSMoveSteamVRBridge/blob/master/src/openvr_plugin/resources/overlays/need_alignment_gesture.png?raw=true) asking you to hold the controller to your face and then press start+select. This will align the HMD and PSMove tracking spaces (hopefully). Every time you restart SteamVR you'll be re-prompted with this overlay. You can also redo the select+start alignment at any time.
 
 ## Orientation Re-centering
 If you want to recent a controller that has drifted orientation, point the controller down the forward direction of the calibration mat (the -Z direction) and hold the select button for a quarter second.
