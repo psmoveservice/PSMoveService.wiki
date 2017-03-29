@@ -40,9 +40,9 @@ The following sections outline how to setup the PSMoveService for use on Win10 o
 [[Troubleshooting-(Windows)]]
 
 # Programmer's Notes
-[[PSMoveService:-Programmer's-Notes]]
+[[PSMoveService:-Programmer-Notes]]
 
-[[ClientPSMoveAPI:-Programmer's-notes]]
+[[ClientPSMoveAPI:-Programmer-notes]]
 
 [[PSMoveProtocol]]
 
