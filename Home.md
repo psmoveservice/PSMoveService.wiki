@@ -33,7 +33,7 @@ The following sections outline how to setup the PSMoveService for use on Win10 o
 
 # Usage with other VR Systems
 * [[FreePIE Setup]]
-* [[Steam VR Setup]]
+* [Steam VR Setup](https://github.com/HipsterSloth/PSMoveSteamVRBridge/wiki/Steam-VR-Setup)
 * [[RiftCat Setup]]
 
 # Troubleshooting
