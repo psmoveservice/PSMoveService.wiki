@@ -105,26 +105,6 @@ As mentioned in the overview, a PSNavi controller by itself isn't very useful be
 
 [[images/PSNavi/AssignParentController.jpg]]
 
-# SteamVR Button Mappings
-Once a PSNavi is assigned to a PSMove controller button pressed on the PSNavi will get sent to the PSMove controller in SteamVR. As far as SteamVR is concerned it will be as if the PSMove controller has all the buttons that the PSNavi has. Just like the PSMove controller, we can assign SteamVR button mappings for the PSNavi buttons in `steamvr.vrsettings`:
-
-```
-   "psnavi_button" : {
-      "l1" : "grip",
-      "l2" : "trigger",   
-      "l3" : "touchpad",
-      "circle" : "application_menu",
-      "cross" : "system",
-      "trigger" : "trigger"   
-   },
-   "psnavi_touchpad" : {
-      "dpad_down" : "touchpad_down",
-      "dpad_left" : "touchpad_left",
-      "dpad_right" : "touchpad_right",
-      "dpad_up" : "touchpad_up"   
-   },  
-```
-
 # Attaching the PSNavi to the PSMove
 If you want to attach a PSMove controller to a PSNavi Xierion has kindly designed a clip you can 3D print that will hold both controllers.
 
