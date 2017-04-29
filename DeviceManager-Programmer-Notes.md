@@ -56,6 +56,29 @@ DeviceTypeManager
         // IDeviceHotplugListener
         void handle_device_connected(enum DeviceClass device_class, const std::string &device_path) override;
         void handle_device_disconnected(enum DeviceClass device_class, const std::string &device_path) override;    
+
+ServerDeviceView
+    Functions
+        virtual bool open(const class DeviceEnumerator *enumerator);
+        virtual void close();
+
+        virtual bool poll();
+        virtual void publish();
+        
+        bool matchesDeviceEnumerator(const class DeviceEnumerator *enumerator) const;   
+        virtual IDeviceInterface* getDevice() const=0;
+        
+        // Returns true if device opened successfully
+        bool getIsOpen() const;
+        
+    Members
+        bool m_bHasUnpublishedState;
+        int m_pollNoDataCount;
+        int m_sequence_number;
+        std::chrono::time_point<std::chrono::high_resolution_clock> m_lastNewDataTimestamp;
+        int m_deviceID;
+        
+IDeviceInterface
 ```
 
 [[Device Enumerator Programmer Notes]]
