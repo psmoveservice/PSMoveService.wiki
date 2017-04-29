@@ -138,5 +138,9 @@ ServerTrackerView
         class SharedVideoFrameReadWriteAccessor *m_shared_memory_accesor;
         int m_shared_memory_video_stream_count;
         class OpenCVBufferState *m_opencv_buffer_state;
-        ITrackerInterface *m_device;    
+        ITrackerInterface *m_device;
+
+ITrackerInterface
+
+PS3EyeTracker
 ```
