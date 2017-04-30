@@ -1,49 +1,55 @@
-## Device Manager
-```
-DeviceManager
-    Members
-        DeviceManagerConfigPtr m_config;
+# Device Manager
+This parent class contains and updates all of specific device managers for PSMoveService. It also is the front end for OS specific device queries. 
 
-        // OS specific implementation of hotplug notification
-        eDevicePlatformApiType m_platform_api_type;
-        IPlatformDeviceAPI *m_platform_api;
+## Members
 
-        // List of registered hot-plug listeners
-        std::vector<DeviceHotplugListener> m_listeners;
-        
-        class ControllerManager *m_controller_manager;
-        class TrackerManager *m_tracker_manager;
-        class HMDManager *m_hmd_manager;        
-        
-    Functions
-        bool startup(); /**< Initialize the interfaces for each specific manager. */
-        void update();  /**< Poll all connected devices for each specific manager. */
-        
-        bool get_device_property(
-            const DeviceClass deviceClass,
-            const int vendor_id,
-            const int product_id,
-            const char *property_name,
-            char *buffer,
-            const int buffer_size);        
+### DeviceManagerConfig
 
-        void handle_device_connected(enum DeviceClass device_class, const std::string &device_path) override;
-        void handle_device_disconnected(enum DeviceClass device_class, const std::string &device_path) override;    
-        
-DeviceTypeManager
-    Members
-        std::chrono::time_point<std::chrono::high_resolution_clock> m_last_reconnect_time;
-        std::chrono::time_point<std::chrono::high_resolution_clock> m_last_poll_time;
-        ServerDeviceViewPtr *m_deviceViews;
-        bool m_bIsDeviceListDirty;    
-        
-    Functions
-        virtual bool startup();
-        virtual void shutdown();
+### IPlatformDeviceAPI 
+// OS specific implementation of hotplug notification
 
-        void poll();
-        virtual void publish();
+### Controller Manager
 
+### Tracker Manager
+
+### HMD Manager
+
+## Functions
+
+### startup()
+/**< Initialize the interfaces for each specific manager. */
+
+### update()
+/**< Poll all connected devices for each specific manager. */
+
+### get_device_property()
+
+## handle_device_connected() / handle_device_disconnected()
+        
+# DeviceTypeManager
+
+## Members
+
+### Last Reconnect Time
+
+### Last Poll Time
+
+### Device Views
+ServerDeviceViewPtr
+
+### Device List Dirty Flag
+        
+## Functions
+
+### startup()
+
+### shutdown()
+
+### poll()
+
+### publish()
+
+### ServerDeviceViewPtr getDeviceViewPtr(int device_id)
         /**
         Returns an upcast device view ptr. Useful for generic functions that are
         simple wrappers around the device functions:
@@ -51,34 +57,66 @@ DeviceTypeManager
         For anything that requires knowledge of the device, use the class-specific
         Server<Type>ViewPtr get<Type>ViewPtr(int device_id) functions instead.
         */
-        ServerDeviceViewPtr getDeviceViewPtr(int device_id);
 
-        // IDeviceHotplugListener
-        void handle_device_connected(enum DeviceClass device_class, const std::string &device_path) override;
-        void handle_device_disconnected(enum DeviceClass device_class, const std::string &device_path) override;    
+### handle_device_connected() / handle_device_disconnected()
 
-ServerDeviceView
-    Functions
-        virtual bool open(const class DeviceEnumerator *enumerator);
-        virtual void close();
+# ServerDeviceView
 
-        virtual bool poll();
-        virtual void publish();
-        
-        bool matchesDeviceEnumerator(const class DeviceEnumerator *enumerator) const;   
-        virtual IDeviceInterface* getDevice() const=0;
-        
-        // Returns true if device opened successfully
-        bool getIsOpen() const;
-        
-    Members
-        bool m_bHasUnpublishedState;
-        int m_pollNoDataCount;
-        int m_sequence_number;
-        std::chrono::time_point<std::chrono::high_resolution_clock> m_lastNewDataTimestamp;
-        int m_deviceID;
-        
-IDeviceInterface
-```
+## Members
 
+### Has Unpublished State Flag
+
+### Poll No Data Count
+
+### Sequence Number
+
+### Last New Data Timestamp
+
+### Device ID
+
+## Functions
+
+### open()
+ const class DeviceEnumerator *enumerator
+
+### close()
+
+### poll()
+
+### publish()
+
+### matchesDeviceEnumerator()
+const class DeviceEnumerator *enumerator
+
+### getDevice()
+        virtual IDeviceInterface*         
+        
+        
+# IDeviceInterface
+
+## Functions
+
+### matchesDeviceEnumerator()
+Takes DeviceEnumerator
+Return true if device path matches
+    
+### open()
+    // Opens the HID device for the device at the given enumerator
+        
+### getIsReadyToPoll() 
+
+### poll()
+    // Polls for new device data
+        
+### getMaxPollFailureCount()
+    // Get the number of milliseconds we're willing to accept no data from the device before we disconnect it
+   
+### getDeviceType()
+    // Returns what type of device CommonDeviceState::eDeviceType
+
+### getState()
+    virtual const CommonDeviceState * getState(int lookBack = 0) const = 0; 
+    // Fetch the device state at the given sample index.
+    // A lookBack of 0 corresponds to the most recent data.
+	
 [[Device Enumerator Programmer Notes]]
