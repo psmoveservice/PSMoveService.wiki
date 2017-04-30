@@ -15,7 +15,7 @@ This class handles incoming requests from connecting clients. These requests inc
 More details can be found in [[ServerRequestHandler Programmer Notes]]
 
 ## DeviceManager
-This parent class contains and updates all of specific device managers for PSMoveService. It also is the front end for OS specific device queries.
+This container class updates all of the specific device managers for PSMoveService. It also is the front end for OS specific device queries.
 
 More details can be found in [[DeviceManager Programmer Notes]]
 
