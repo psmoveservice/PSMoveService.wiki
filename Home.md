@@ -32,9 +32,8 @@ The following sections outline how to setup the PSMoveService for use on Win10 o
 10. [[PSVR Positional Tracking setup]]
 
 # Usage with other VR Systems
-* [[FreePIE Setup]]
+* [Virtual HMD FreePIE Setup](https://github.com/cboulay/PSMoveService/wiki/Virtual-HMDs)
 * [Steam VR Setup](https://github.com/HipsterSloth/PSMoveSteamVRBridge/wiki/Steam-VR-Setup)
-* [[RiftCat Setup]]
 
 # Troubleshooting
 [[Troubleshooting-(Windows)]]
