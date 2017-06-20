@@ -15,6 +15,7 @@ Ideally you could track the ping pong ball without having to have a third psmove
 There are two main parts to making this work. The first step is tell PSMoveService that we have a virtual HMD that we want to track. We need to tell PSMoveService that there is a Virtual HMD since it has no way to automatically know that there is a ping pong ball that it needs to track.
 
 1. Open `%appdata%\PSMoveService\HMDManagerConfig.json`
+    * If this file doesn't exist for you, open and close PSMoveService. That should create the missing file.
 1. Set "virtual_hmd_count" to "1"
 1. Launching PSMoveService will create `%appdata%\PSMoveService\VirtualHMD__0.json` config file
 1. Edit `%appdata%\PSMoveService\VirtualHMD__0.json` and set the "bulb_radius" to the appropriate size
