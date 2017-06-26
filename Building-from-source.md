@@ -165,6 +165,8 @@ Tested with Ubuntu 16.04 AMD64
     * `sudo ldconfig` to refresh shared library cache.
 1. SDL2
     * `sudo apt-get install libsdl2-dev`
+1. Eigen3
+    * `sudo apt-get install libeigen3-dev`
 
 ### Generate project files
 
