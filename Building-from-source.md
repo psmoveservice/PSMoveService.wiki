@@ -127,9 +127,17 @@ Tested with Ubuntu 16.04 AMD64
 ### Prerequisites
 
 1. Build tools
-    * `sudo apt-get install build-essential cmake git checkinstall autoconf automake libtool`
+    * `sudo apt-get install build-essential cmake git checkinstall pkg-config autoconf automake libtool`
 1. OpenCV 3.1 (Directions culled from [here](https://github.com/BVLC/caffe/wiki/OpenCV-3.2-Installation-Guide-on-Ubuntu-16.04))
-    * `sudo apt-get install libopencv-dev libgtk-3-dev libdc1394-22 libdc1394-22-dev libjpeg-dev libpng12-dev libtiff5-dev libavcodec-dev libavformat-dev libswscale-dev libxine2-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libv4l-dev libtbb-dev qtbase5-dev libfaac-dev libmp3lame-dev libopencore-amrnb-dev libopencore-amrwb-dev libtheora-dev libvorbis-dev libxvidcore-dev x264 v4l-utils unzip`
+    * ```
+sudo apt-get install --assume-yes unzip ffmpeg qtbase5-dev python-dev python3-dev python-numpy python3-numpy
+sudo apt-get install --assume-yes libopencv-dev libgtk-3-dev libdc1394-22 libdc1394-22-dev libjpeg-dev libpng12-dev libtiff5-dev libjasper-dev
+sudo apt-get install --assume-yes libavcodec-dev libavformat-dev libswscale-dev libxine2-dev libgstreamer0.10-dev libgstreamer-plugins-base0.10-dev
+sudo apt-get install --assume-yes libv4l-dev libtbb-dev libfaac-dev libmp3lame-dev libopencore-amrnb-dev libopencore-amrwb-dev libtheora-dev
+sudo apt-get install --assume-yes libvorbis-dev libxvidcore-dev v4l-utils python-vtk
+sudo apt-get install --assume-yes liblapacke-dev libopenblas-dev
+sudo apt-get install --assume-yes libgdal-dev
+```
         * TODO: Trim this list
     * `cd ~` #change to a directory where you can download opencv
     * `git clone --branch 3.1.0 https://github.com/opencv/opencv.git`
