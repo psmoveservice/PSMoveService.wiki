@@ -131,13 +131,14 @@ Tested with Ubuntu 16.04 AMD64
 1. OpenCV 3.2 prerequisites (Directions culled from [here](https://github.com/BVLC/caffe/wiki/OpenCV-3.2-Installation-Guide-on-Ubuntu-16.04))
     * `sudo apt-get install --assume-yes unzip ffmpeg qtbase5-dev python-dev python3-dev python-numpy python3-numpy libopencv-dev libgtk-3-dev libdc1394-22 libdc1394-22-dev libjpeg-dev libpng12-dev libtiff5-dev libjasper-dev libavcodec-dev libavformat-dev libswscale-dev libxine2-dev libgstreamer0.10-dev libgstreamer-plugins-base0.10-dev libv4l-dev libtbb-dev libfaac-dev libmp3lame-dev libopencore-amrnb-dev libopencore-amrwb-dev libtheora-dev libvorbis-dev libxvidcore-dev v4l-utils python-vtk liblapacke-dev libopenblas-dev libgdal-dev`
         * TODO: Trim this list to only things we need for OpenCV modules we need.
+1. OpenCV 3.2
     * `cd ~` #change to a directory where you can download opencv
     * `git clone --branch 3.2.0 --depth 1 https://github.com/opencv/opencv.git`
     * `mkdir opencv/build && cd opencv/build`
     * Run cmake. Use the first option if you might use OpenCV for other projects. Use the second option if you are only using OpenCV with PSMoveService.
         * `cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=/usr/local -DFORCE_VTK=ON -DWITH_TBB=ON -DWITH_V4L=ON -DWITH_QT=ON -DWITH_OPENGL=ON -DWITH_CUBLAS=ON -DCUDA_NVCC_FLAGS="-D_FORCE_INLINES" -DWITH_GDAL=ON -DWITH_XINE=ON -DBUILD_EXAMPLES=ON ..`
         * `cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=/usr/local -DBUILD_DOCS=OFF -DBUILD_PERF_TESTS=OFF -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTS=OFF -DBUILD_WITH_DEBUG_INFO=OFF -DBUILD_opencv_apps=OFF -DBUILD_opencv_ml=OFF -DBUILD_opencv_objdetect=OFF -DBUILD_opencv_photo=OFF -DBUILD_opencv_python2=OFF -DBUILD_opencv_python3=OFF -DBUILD_opencv_ts=OFF -DBUILD_opencv_video=OFF -DWITH_FFMPEG=OFF -DWITH_JASPER=OFF -DWITH_OPENEXR=OFF -DWITH_TIFF=OFF ..`
-    * `make`
+    * `make -j $(($(nproc) + 1))`
     * `sudo checkinstall`
         * Alternatively:
             * `sudo make install`
@@ -148,19 +149,20 @@ Tested with Ubuntu 16.04 AMD64
     * apt-get didn't work for me because the supplied static libs were not compiled with -fPIC
         * If it would work, we'd use this: `sudo apt-get install libboost-all-dev` (this gets 1.58 at the time of this writing)
     * Manual way...
-        * `wget -O ~/boost.tar.bz2 "http://downloads.sourceforge.net/project/boost/boost/1.61.0/boost_1_61_0.tar.bz2"`
+        * `wget -O ~/boost.tar.bz2 "https://dl.bintray.com/boostorg/release/1.64.0/source/boost_1_64_0.tar.bz2"`
         * `tar xvfj boost.tar.bz2`
-        * `cd boost_1_61_0`
+        * `cd boost_1_64_0`
         * `./bootstrap.sh CXXFLAGS=-fPIC`
         * TODO: Select only needed modules.
         * `sudo ./b2 cxxflags=-fPIC link=static threading=multi -a install`
 1. Protobuf (Directions culled from [here](https://github.com/google/protobuf/blob/master/src/README.md))
+    * `sudo apt-get install autoconf automake libtool curl make g++ unzip`
     * `cd ~`
-    * `git clone --branch v3.0.0-beta-4 https://github.com/google/protobuf.git`
+    * `git clone --branch v3.3.0 --depth 1 https://github.com/google/protobuf.git`
     * `cd protobuf`
     * `./autogen.sh`
     * `./configure --enable-shared --with-pic`
-    * `make`
+    * `make -j $(($(nproc) + 1))`
     * `make check`
     * `sudo make install`
     * `sudo ldconfig` to refresh shared library cache.
