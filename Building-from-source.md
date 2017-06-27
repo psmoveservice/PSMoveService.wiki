@@ -167,6 +167,8 @@ Tested with Ubuntu 16.04 AMD64
     * `sudo apt-get install libsdl2-dev`
 1. Eigen3
     * `sudo apt-get install libeigen3-dev`
+1. Bluetooth Dev
+    * `sudo apt-get install libbluetooth-dev`
 
 ### Generate project files
 
