@@ -92,7 +92,7 @@ Selecting the properties for the controller should give you a button test screen
 [[images/PSNavi/XBoxContollerTest.jpg]]
 
 ## Enable Gamepad Support in PSMoveService
-Because the Gamepad API I'm using in PSMoveService doesn't seem to play nicely with the DualShock4 controller connecting and disconnecting (causes crashes in low level Win10 code) I don't have gamepad support enabled by default. This can be turned on by setting "gamepad_api_enabled" to true in `%appdata%\PSMoveService\ControllerManagerConfig.json`:
+Because the Gamepad API I'm using in PSMoveService doesn't seem to play nicely with the DualShock4 controller connecting and disconnecting (causes crashes in low level Win10 code) I don't have gamepad support enabled by default. This can be turned on by setting "gamepad_api_enabled" to true in `%appdata%\PSMoveService\DeviceManagerConfig.json`:
 
 [[images/PSNavi/EnableGamepadAPI.jpg]]
 
