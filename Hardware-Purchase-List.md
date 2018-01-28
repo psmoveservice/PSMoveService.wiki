@@ -8,6 +8,8 @@ http://www.amazon.com/Playstation-Move-Motion-Controller-3/dp/B002I0J51U
 
 PS Move controllers can usually be found used for super-cheap at retro gaming stores. Just be aware that if you get a used controller, the internal battery may be on its last legs.
 
+Update: The models of PSMove controllers that came with the first round of PSVR do not have magnetometers. The models of PSMove controllers that are produced in 2017 or later with micro-usb port have a different protocol and currently are not supported by PSMoveService.
+
 ### Move Controller Charging Station
 
 http://www.amazon.com/PlayStation-Move-Charging-Station-3/dp/B003O6G114
