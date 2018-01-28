@@ -23,7 +23,7 @@ The following sections outline how to setup the PSMoveService for use on Win10 o
 1. [[Hardware-Purchase-List]]
 2. [[Camera-Hardware-Setup]]
 3. [[PSEye-Software-Setup-(Windows)]] 
-  + No setup necessary for OS X or Linux
+    + No setup necessary for OS X or Linux
 4. [[PSMove Bluetooth Pairing]] 
 5. [[PSMove Magnetometer Calibration]] 
 6. [[Color Filter Calibration]] 
