@@ -32,6 +32,28 @@ First, make sure you have a bluetooth adapter installed on your PC. I've typical
 
 7. You only ever have to pair a controller to a bluetooth adapter once (ever). If you unplug the bluetooth adapter or restart your machine the PS Move will disconnect and the red LED will turn off. Simply press the PS button again and it will reconnect to your PC, no re-pairing needed.
 
+### ZCM2 Controller Pairing
+If you are pairing a newer model PSMove controller with the Micro-USB port (the ZCM2 version for the PS4) there is an additional authentication process that happens. While the pairing occurs you might see the following window popup:
+
+![image](https://user-images.githubusercontent.com/16793853/45923171-1e24d380-be93-11e8-908d-9093ca6b8135.png)
+
+Click on that. Hopefully that will bring up this window:
+
+![image](https://user-images.githubusercontent.com/16793853/45923174-2da41c80-be93-11e8-9cf6-8c432650a20e.png)
+
+Select "Allow" from that window.  Whether this process succeeds or not tends to be timing dependent. But after enough tries it has always worked for me.
+
+### ZCM2 Toubleshooting Notes:
+- If the red light stays on but the pairing progress bar gets stuck, turn off the controller by holding down on the PS button for 5-10 seconds until the red light goes off. Then cancel pairing process and retry it.
+- If you can't seem to get the pairing to get the red light to stay on, cancel the pairing process, close PSMoveService, then try pressing the PS button again. This sometimes brings up the windows "Pair Device" window again. Click "Allow". This usually wont stick, but I've found this makes the pairing process in the config tool work the next time I try.
+
+### ZCM2 Gyro Calibration
+When you first connect the PS4 controller is grabs some calibration data from the controller. Part of data is the gyro drift calibration. The drift values tend to be pretty close to what they should be, but you can do better by manually recording how much the gyro will drift over a period of time. 
+
+After you have the PS4 controller connected, go to the controller settings window and launch the "Calibrate Gyroscope" tool:
+
+![image](https://user-images.githubusercontent.com/16793853/45923213-917b1500-be94-11e8-8d5d-f580933e5cad.png)
+
 # Unpairing a Controller
 If you want to pair the controller to a new PC you should unpair the controller first. Simply plug the controller you want to unpair into USB. The "unpair controller" button should appear. Once the controller is unpaired you should see the red LED turn off.
 
