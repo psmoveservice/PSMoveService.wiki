@@ -60,6 +60,9 @@ Download the Zadig usb utility from [here](http://zadig.akeo.ie/). This is anoth
 4. Click the Install Driver option
 5. There should be a few second delay and then it should say "driver installed successfully"
 
+Note: Computer reboot might be require to complete installation.
+Note 2: Having an error message from the timeout expiration might not mean the driver was not install properly.
+
 [[images/ZadigInstall.jpg]]
 
 ### Libusb Driver Post-Install
