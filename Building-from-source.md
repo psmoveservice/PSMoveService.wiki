@@ -21,7 +21,7 @@ Before you get started, think about whether you want to build for 32-bit or 64-b
 ### Prerequisites
 1. [CMake](https://cmake.org/download/)
     * 3.6.1 works as of this writing.
-1. Compiler - [Visual Studio 14 2015](https://visualstudio.microsoft.com/vs/older-downloads/)
+1. Compiler - [Visual Studio 2015](https://visualstudio.microsoft.com/vs/older-downloads/)
 1. Boost
     * From [here](https://sourceforge.net/projects/boost/files/boost-binaries/1.61.0/), get boost_1_61_0-msvc-14.0-64.exe.
     * Also get boost_1_61_0-msvc-14.0-32.exe if you plan to make 32-bit builds.
