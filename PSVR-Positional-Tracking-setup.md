@@ -43,6 +43,10 @@ PSMoveFreepieBridge.exe -t x -c -1
 ```
 Where **x** is the id of the PSMove controller you want to use. If you make sure to always connect the 3 controllers in the same order, running this .bat should allow positional tracking to be enabled in a single click.
 
+If you want to use a virtual HMD instead of a controller, use this instead:
+```
+PSMoveFreepieBridge.exe -hmd 0 -c -1
+```
 If all went well, the 3rd PSMove is now working as a positional tracker! If it's not working, try to restart all 3 programs, and make sure the configurations of all of them are correct (following this guide and the others).
 Now you need to attach this controller to the PSVR or to your head. How you do it is up to you, but try to place it in a way such that the bulb is always visible from the cameras.
 
