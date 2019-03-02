@@ -132,9 +132,9 @@ Tested with Ubuntu 18.04 AMD64. Not quite ready.
     * `sudo apt-get install libopencv-dev libsdl2-dev libeigen3-dev libbluetooth-dev libhidapi-dev`
 1. Third party libraries that must be built locally because we need static libs compiled with -fPIC
     * boost:
-        * `wget -O boost.tar.bz2 "https://dl.bintray.com/boostorg/release/1.67.0/source/boost_1_67_0.tar.bz2"`
+        * `wget -O boost.tar.bz2 "https://dl.bintray.com/boostorg/release/1.64.0/source/boost_1_64_0.tar.bz2"`
         * `tar xvfj boost.tar.bz2`
-        * `cd boost_1_67_0`
+        * `cd boost_1_64_0`
         * `./bootstrap.sh CXXFLAGS=-fPIC`
         * TODO: Select only needed modules.
         * `sudo ./b2 cxxflags=-fPIC link=static threading=multi -a install`
