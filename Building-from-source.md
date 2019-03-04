@@ -129,9 +129,10 @@ Tested with Ubuntu 18.04 AMD64. Not quite ready.
 1. Build tools
     * `sudo apt-get install build-essential cmake git checkinstall pkg-config autoconf automake libtool`
 1. Third party libraries from apt-get
-    * `sudo apt-get install libopencv-dev libsdl2-dev libeigen3-dev libbluetooth-dev libhidapi-dev`
+    * `sudo apt-get install libopencv-dev libsdl2-dev libeigen3-dev libbluetooth-dev libhidapi-dev libusb-1.0`
 1. Third party libraries that must be built locally because we need static libs compiled with -fPIC
     * boost:
+        * cd to a folder with a lot of space
         * `wget -O boost.tar.bz2 "https://dl.bintray.com/boostorg/release/1.64.0/source/boost_1_64_0.tar.bz2"`
         * `tar xvfj boost.tar.bz2`
         * `cd boost_1_64_0`
@@ -140,6 +141,7 @@ Tested with Ubuntu 18.04 AMD64. Not quite ready.
         * `sudo ./b2 cxxflags=-fPIC link=static threading=multi -a install`
     * protobuf:
         * `cd PSMoveService/thirdparty/protobuf`
+        * Update protobuf: `git fetch && git pull origin master` (or something... sorry I don't remember the exact command)
         * `./autogen.sh`
         * `./configure --enable-shared --with-pic`
         * `make -j $(($(nproc) + 1))`
@@ -151,4 +153,4 @@ Tested with Ubuntu 18.04 AMD64. Not quite ready.
 1. `cd ~/PSMoveService
 1. `mkdir build && cd build`
 1. `cmake ..`
-1. `make ..`
+1. `make .`
