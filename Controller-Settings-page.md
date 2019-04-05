@@ -34,3 +34,12 @@ Orientation Filter: what filter to use for gyroscopic tracking. Options are:
 * OrientationKalman: Uses Kalman filtering to compensate for gyroscope drift.
 Prediction Time: 
 Reset Filter Defaults: reset values to their defaults.
+### Controller Calibration
+Calibrate Magnetometer: Calibrate the built-in magnetometer. This button is disabled if the selected controller does not have a magnetometer.
+Calibrate Gyroscope: Calibrate the built-in gyroscope.
+For more information on the filter algorithms, check the [Sensor Fusion](https://github.com/psmoveservice/PSMoveService/wiki/Sensor-Fusion) page.
+### Controller Tests
+Orientation: shows a virtual controller, allowing you to check the orientation vs. the real-world move wand. Hold Start+Select while pointing the Move wand in the -Z axis to recentere.
+Test Accelerometer: Shows a virtual controller with a vector displaying the direction and magnitude of the force experienced by the internal accelerometer. Note that the vector arrow is reversed. (that is, when the controller is resting on a surface, the vector should point _up_, not down.)
+Test Rumble: allows you to test that the controller's rumble functionality is working by pulling the trigger. The tracking bulb will light up red relative to the expected rumble strength.
+Test Buttons: shows a display with the status of all buttons on the selected controller.
