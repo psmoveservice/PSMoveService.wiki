@@ -32,7 +32,10 @@ Orientation Filter: what filter to use for gyroscopic tracking. Options are:
 * ComplimentaryOpticalARG: attempts to use the IMU and optical bulb as two tracking points to help compensate for gyroscope drift.
 > Currently not working.
 * OrientationKalman: Uses Kalman filtering to compensate for gyroscope drift.
+
 Prediction Time: 
+
+
 Reset Filter Defaults: reset values to their defaults.
 ### Controller Calibration
 Calibrate Magnetometer: Calibrate the built-in magnetometer. This button is disabled if the selected controller does not have a magnetometer.
